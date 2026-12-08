@@ -21,6 +21,7 @@
   document.querySelectorAll("[data-nav-i]").forEach((el) => (el.innerHTML = ICONS[el.dataset.navI] || ""));
 
   const state = {
+    tab: "core",
     cpu: 10,
     memPct: 16,
     memText: "615.32 MB / 3.82 GB",
@@ -29,6 +30,13 @@
     downBps: 197,
     upBps: 127,
     totalGb: "25.01 GB",
+    settings: {
+      title: "ISMAIL WEBPANEL",
+      host: "mr.ismailbugti.ggff.net",
+      banner: "ISMAIL BUGTI PREMIUM VPS",
+      tgToken: "",
+      tgChatId: ""
+    },
     services: [
       { id: "haproxy", name: "HAProxy Flame Router", desc: "Public 80 / 443 Multiplexer", mem: "running 43.89 MB", state: "running", icon: "gear" },
       { id: "nginx", name: "Nginx Router & TLS", desc: "ACME & Panel HTTPS", mem: "running 38.62 MB", state: "running", icon: "gear" },
@@ -44,10 +52,20 @@
     ],
     xrayUsers: [
       { name: "ismail_vless_01", proto: "VLESS-WS-TLS", uuid: "c9a84112-8b72-41e0-9f1a-0192837465aa", expiry: "2027-01-15" }
+    ],
+    logs: [
+      "[CORE] ISMAIL WEBPANEL v1.0 started",
+      "[SSH] WebSocket listener active on 80 / 443",
+      "[XRAY] Multi-engine core ready"
     ]
   };
 
   const $ = (id) => document.getElementById(id);
+
+  function addLog(msg) {
+    const t = new Date().toTimeString().split(" ")[0];
+    state.logs.unshift(`[${t}] ${msg}`);
+  }
 
   function toast(msg) {
     const t = document.createElement("div");
@@ -55,6 +73,13 @@
     t.textContent = msg;
     $("toasts").appendChild(t);
     setTimeout(() => t.remove(), 3200);
+  }
+
+  function copyText(txt, label = "Copied") {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(() => {});
+    }
+    toast(`${label}: ${txt}`);
   }
 
   setInterval(() => {
@@ -74,6 +99,7 @@
     $("meAv").textContent = u[0].toUpperCase();
     $("login").hidden = true;
     $("app").hidden = false;
+    addLog(`Admin "${u}" logged in`);
     renderView("core");
     toast(`Session ignited for ${u}`);
   });
@@ -98,34 +124,116 @@
     };
   });
 
+  function openModal(html) {
+    $("sheet").innerHTML = html;
+    $("sheetWrap").hidden = false;
+  }
+  function closeModal() {
+    $("sheetWrap").hidden = true;
+  }
+  $("sheetWrap").onclick = (e) => {
+    if (e.target === $("sheetWrap")) closeModal();
+  };
+
+  window.openSshModal = () => {
+    openModal(`
+      <h3 style="font-family:var(--font-display)">Create SSH Account</h3>
+      <label class="field"><span>USERNAME</span><input id="sshU" placeholder="e.g. ismail_02" /></label>
+      <label class="field"><span>PASSWORD</span><input id="sshP" placeholder="e.g. 5544" /></label>
+      <label class="field"><span>MAX CONNECTIONS</span><input id="sshL" type="number" value="1" /></label>
+      <label class="field"><span>EXPIRY DATE</span><input id="sshE" value="2027-01-10" /></label>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+        <button class="btn sm" onclick="document.getElementById('sheetWrap').hidden=true">Cancel</button>
+        <button class="btn btn-flame sm" id="createSshBtn">Create</button>
+      </div>
+    `);
+    $("createSshBtn").onclick = () => {
+      const user = $("sshU").value.trim();
+      const pass = $("sshP").value.trim();
+      const limit = Number($("sshL").value) || 1;
+      const expiry = $("sshE").value.trim() || "2027-01-10";
+      if (!user || !pass) return toast("Username and password required.");
+      state.sshUsers.push({ user, pass, expiry, limit, status: "ACTIVE" });
+      addLog(`Created SSH user "${user}"`);
+      closeModal();
+      renderView("tunnels");
+      toast(`SSH account "${user}" added`);
+    };
+  };
+
+  window.deleteSshUser = (idx) => {
+    const removed = state.sshUsers[idx];
+    state.sshUsers.splice(idx, 1);
+    addLog(`Removed SSH user "${removed ? removed.user : idx}"`);
+    renderView("tunnels");
+    toast("SSH account deleted");
+  };
+
+  window.openXrayModal = () => {
+    const genUuid = (crypto.randomUUID ? crypto.randomUUID() : "7a12b34c-5d6e-4f70-8a9b-0123456789ab");
+    openModal(`
+      <h3 style="font-family:var(--font-display)">Create Xray Account</h3>
+      <label class="field"><span>REMARK / NAME</span><input id="xrN" placeholder="e.g. ismail_vless_02" /></label>
+      <label class="field"><span>PROTOCOL</span>
+        <select id="xrP">
+          <option>VLESS-WS-TLS</option>
+          <option>VMESS-WS</option>
+          <option>TROJAN-TLS</option>
+        </select>
+      </label>
+      <label class="field"><span>UUID</span><input id="xrU" value="${genUuid}" /></label>
+      <label class="field"><span>EXPIRY DATE</span><input id="xrE" value="2027-01-20" /></label>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+        <button class="btn sm" onclick="document.getElementById('sheetWrap').hidden=true">Cancel</button>
+        <button class="btn btn-flame sm" id="createXrBtn">Create</button>
+      </div>
+    `);
+    $("createXrBtn").onclick = () => {
+      const name = $("xrN").value.trim();
+      const proto = $("xrP").value;
+      const uuid = $("xrU").value.trim();
+      const expiry = $("xrE").value.trim() || "2027-01-20";
+      if (!name || !uuid) return toast("Remark and UUID required.");
+      state.xrayUsers.push({ name, proto, uuid, expiry });
+      addLog(`Created Xray user "${name}" (${proto})`);
+      closeModal();
+      renderView("xray");
+      toast(`Xray account "${name}" created`);
+    };
+  };
+
+  window.deleteXrayUser = (idx) => {
+    const removed = state.xrayUsers[idx];
+    state.xrayUsers.splice(idx, 1);
+    addLog(`Removed Xray user "${removed ? removed.name : idx}"`);
+    renderView("xray");
+    toast("Xray account deleted");
+  };
+
   window.openServiceSheet = (id) => {
     const svc = state.services.find((s) => s.id === id);
     if (!svc) return;
-    $("sheet").innerHTML = `
+    openModal(`
       <h3 style="font-family:var(--font-display)">${svc.name}</h3>
       <p class="tiny muted">${svc.desc}</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
         <button class="btn btn-flame" onclick="setSvcState('${svc.id}','running')">Start</button>
         <button class="btn" onclick="setSvcState('${svc.id}','running')">Restart</button>
-        <button class="btn" onclick="setSvcState('${svc.id}','stopped')">Stop</button>
+        <button class="btn danger" onclick="setSvcState('${svc.id}','stopped')">Stop</button>
         <button class="btn" onclick="toast('${svc.name}: ${svc.mem}');document.getElementById('sheetWrap').hidden=true">Logs</button>
       </div>
-    `;
-    $("sheetWrap").hidden = false;
+    `);
   };
 
   window.setSvcState = (id, nextState) => {
     const svc = state.services.find((s) => s.id === id);
     if (!svc) return;
     svc.state = nextState;
-    svc.mem = nextState === "running" ? "running 24.10 MB" : "-";
-    $("sheetWrap").hidden = true;
-    renderView("core");
-    toast(`${svc.name} -> ${nextState}`);
-  };
-
-  $("sheetWrap").onclick = (e) => {
-    if (e.target === $("sheetWrap")) $("sheetWrap").hidden = true;
+    svc.mem = nextState === "running" ? "running 26.40 MB" : "-";
+    addLog(`Service "${svc.name}" set to ${nextState}`);
+    closeModal();
+    renderView(state.tab);
+    toast(`${svc.name}: ${nextState}`);
   };
 
   function drawReactor() {
@@ -161,6 +269,7 @@
   }
 
   function renderView(tab) {
+    state.tab = tab;
     const bh = $("bayHead");
     const v = $("view");
 
@@ -248,36 +357,228 @@
       $("syncBtn").onclick = () => {
         state.downBps = Math.floor(140 + Math.random() * 240);
         state.upBps = Math.floor(90 + Math.random() * 180);
+        addLog("Telemetry synced");
         renderView("core");
         toast("Telemetry synced");
       };
-      $("launcherBtn").onclick = () => toast("Flame Launcher triggered");
+      $("launcherBtn").onclick = () => {
+        addLog("Flame Launcher triggered");
+        toast("Flame Launcher triggered");
+      };
     } else if (tab === "tunnels") {
-      bh.innerHTML = `<div><div class="bay-title">SSH Accounts</div><div class="bay-sub">Manage SSH &amp; Dropbear users</div></div>`;
-      v.innerHTML = `<div class="card table-wrap"><table><thead><tr><th>User</th><th>Pass</th><th>Expiry</th><th>Limit</th><th>Status</th></tr></thead><tbody>${state.sshUsers.map((u) => `<tr><td>${u.user}</td><td class="mono">${u.pass}</td><td class="mono">${u.expiry}</td><td>${u.limit}</td><td>${u.status}</td></tr>`).join("")}</tbody></table></div>`;
+      bh.innerHTML = `
+        <div>
+          <div class="kicker">TUNNEL ACCOUNTS</div>
+          <div class="bay-title">SSH Accounts</div>
+          <div class="bay-sub">Create and manage SSH / Dropbear / WebSocket users</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn-launcher" onclick="openSshModal()">+ New SSH User</button>
+        </div>
+      `;
+      v.innerHTML = `
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>User</th><th>Pass</th><th>Expiry</th><th>Limit</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${state.sshUsers.map((u, i) => `
+                <tr>
+                  <td><b>${u.user}</b></td>
+                  <td class="mono">${u.pass}</td>
+                  <td class="mono">${u.expiry}</td>
+                  <td>${u.limit}</td>
+                  <td><span class="st-run">${u.status}</span></td>
+                  <td><button class="btn sm danger" onclick="deleteSshUser(${i})">Delete</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
     } else if (tab === "xray") {
-      bh.innerHTML = `<div><div class="bay-title">Xray Accounts</div><div class="bay-sub">VLESS / VMess / Trojan accounts</div></div>`;
-      v.innerHTML = `<div class="card table-wrap"><table><thead><tr><th>Name</th><th>Protocol</th><th>UUID</th><th>Expiry</th></tr></thead><tbody>${state.xrayUsers.map((x) => `<tr><td>${x.name}</td><td>${x.proto}</td><td class="mono tiny">${x.uuid}</td><td class="mono">${x.expiry}</td></tr>`).join("")}</tbody></table></div>`;
+      bh.innerHTML = `
+        <div>
+          <div class="kicker">XRAY CORE</div>
+          <div class="bay-title">Xray Accounts</div>
+          <div class="bay-sub">VLESS, VMess &amp; Trojan UUID accounts</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn-launcher" onclick="openXrayModal()">+ New Xray User</button>
+        </div>
+      `;
+      v.innerHTML = `
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Protocol</th><th>UUID</th><th>Expiry</th><th>Action</th></tr></thead>
+            <tbody>
+              ${state.xrayUsers.map((x, i) => `
+                <tr>
+                  <td><b>${x.name}</b></td>
+                  <td class="mono">${x.proto}</td>
+                  <td class="mono tiny" style="cursor:pointer" onclick="copyText('${x.uuid}','UUID')">${x.uuid}</td>
+                  <td class="mono">${x.expiry}</td>
+                  <td><button class="btn sm danger" onclick="deleteXrayUser(${i})">Delete</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else if (tab === "engine") {
+      bh.innerHTML = `
+        <div>
+          <div class="kicker">DAEMON CONTROL</div>
+          <div class="bay-title">Engine</div>
+          <div class="bay-sub">Start, restart, or stop core VPS services</div>
+        </div>
+      `;
+      v.innerHTML = `
+        <div class="card">
+          ${state.services.map((s) => `
+            <div class="row-between">
+              <div>
+                <b>${s.name}</b>
+                <div class="tiny mono ${s.state === "running" ? "st-run" : "st-stop"}">${s.state} · ${s.mem}</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn sm btn-flame" onclick="setSvcState('${s.id}','running')">Restart</button>
+                <button class="btn sm danger" onclick="setSvcState('${s.id}','stopped')">Stop</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (tab === "telemetry") {
+      bh.innerHTML = `
+        <div>
+          <div class="kicker">HOST HARDWARE</div>
+          <div class="bay-title">VPS Info</div>
+          <div class="bay-sub">System specifications &amp; network ports</div>
+        </div>
+      `;
+      v.innerHTML = `
+        <div class="card">
+          <div class="row-between"><span class="muted">OS</span><b>Ubuntu 24.04 LTS x86_64</b></div>
+          <div class="row-between"><span class="muted">SSH Banner</span><span class="mono">SSH-2.0-ISMAIL-Server</span></div>
+          <div class="row-between"><span class="muted">Host / CDN</span><span class="mono">${state.settings.host}</span></div>
+          <div class="row-between"><span class="muted">Active Ports</span><span class="mono">22, 80, 109, 143, 443</span></div>
+        </div>
+      `;
+    } else if (tab === "forge") {
+      bh.innerHTML = `
+        <div>
+          <div class="kicker">PANEL CONFIG</div>
+          <div class="bay-title">Settings</div>
+          <div class="bay-sub">Customize panel title, host domain, and banner</div>
+        </div>
+      `;
+      v.innerHTML = `
+        <div class="card">
+          <label class="field"><span>PANEL TITLE</span><input id="cfgTitle" value="${state.settings.title}" /></label>
+          <label class="field"><span>DOMAIN / HOST</span><input id="cfgHost" value="${state.settings.host}" /></label>
+          <label class="field"><span>SSH BANNER</span><input id="cfgBanner" value="${state.settings.banner}" /></label>
+          <button class="btn btn-flame" id="saveCfgBtn">Save Settings</button>
+        </div>
+      `;
+      $("saveCfgBtn").onclick = () => {
+        state.settings.title = $("cfgTitle").value.trim() || "ISMAIL WEBPANEL";
+        state.settings.host = $("cfgHost").value.trim();
+        state.settings.banner = $("cfgBanner").value.trim();
+        addLog("Updated panel settings");
+        toast("Settings saved");
+      };
+    } else if (tab === "admins") {
+      bh.innerHTML = `
+        <div>
+          <div class="kicker">ACCESS CONTROL</div>
+          <div class="bay-title">Admins</div>
+          <div class="bay-sub">Panel owner &amp; operator accounts</div>
+        </div>
+      `;
+      v.innerHTML = `
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Admin</th><th>Role</th><th>Status</th></tr></thead>
+            <tbody><tr><td><b>ISMAIL BUGTI</b></td><td class="mono">SUPER</td><td><span class="st-run">active</span></td></tr></tbody>
+          </table>
+        </div>
+      `;
+    } else if (tab === "signals") {
+      bh.innerHTML = `
+        <div>
+          <div class="kicker">ALERTS &amp; BOT</div>
+          <div class="bay-title">Telegram</div>
+          <div class="bay-sub">Configure Telegram bot token and chat ID</div>
+        </div>
+      `;
+      v.innerHTML = `
+        <div class="card">
+          <label class="field"><span>BOT TOKEN</span><input id="tgTok" placeholder="123456789:AA..." value="${state.settings.tgToken}" /></label>
+          <label class="field"><span>CHAT ID</span><input id="tgChat" placeholder="Enter chat ID" value="${state.settings.tgChatId}" /></label>
+          <button class="btn btn-flame" id="saveTgBtn">Save Telegram Config</button>
+        </div>
+      `;
+      $("saveTgBtn").onclick = () => {
+        state.settings.tgToken = $("tgTok").value.trim();
+        state.settings.tgChatId = $("tgChat").value.trim();
+        addLog("Updated Telegram bot config");
+        toast("Telegram config saved");
+      };
     } else {
-      bh.innerHTML = `<div><div class="bay-title">${tab.toUpperCase()}</div><div class="bay-sub">ISMAIL WEBPANEL module ready</div></div>`;
-      v.innerHTML = `<div class="card"><p class="muted">Module <b>${tab}</b> is connected to ISMAIL WEBPANEL.</p></div>`;
+      bh.innerHTML = `
+        <div>
+          <div class="kicker">EVENT LOGS</div>
+          <div class="bay-title">List</div>
+          <div class="bay-sub">Recent actions inside ISMAIL WEBPANEL</div>
+        </div>
+      `;
+      v.innerHTML = `
+        <div class="card mono tiny">
+          ${state.logs.map((l) => `<div style="padding:6px 0;border-bottom:1px solid var(--border-subtle)">${l}</div>`).join("")}
+        </div>
+      `;
     }
   }
 
-  // Command palette
-  const items = ["core", "tunnels", "xray", "engine", "telemetry", "forge", "admins", "signals", "audit"];
+  const items = [
+    { k: "core", label: "Core Dashboard" },
+    { k: "tunnels", label: "SSH Accounts" },
+    { k: "xray", label: "Xray Accounts" },
+    { k: "engine", label: "Engine Control" },
+    { k: "telemetry", label: "VPS Info" },
+    { k: "forge", label: "Settings" },
+    { k: "admins", label: "Admins" },
+    { k: "signals", label: "Telegram Bot" },
+    { k: "audit", label: "Activity List" }
+  ];
+
+  function renderPalette(q) {
+    const f = items.filter((it) => it.label.toLowerCase().includes(q.toLowerCase()) || it.k.includes(q.toLowerCase()));
+    $("paletteList").innerHTML = f.map((it) => `<li data-k="${it.k}"><span>${it.label}</span><span class="mono tiny muted">${it.k}</span></li>`).join("");
+    $("paletteList").querySelectorAll("li").forEach((li) => {
+      li.onclick = () => {
+        const go = li.dataset.k;
+        document.querySelectorAll(".sb-item").forEach((b) => b.classList.toggle("on", b.dataset.go === go));
+        $("paletteWrap").hidden = true;
+        renderView(go);
+      };
+    });
+  }
+
   $("btnPalette").onclick = () => {
     $("paletteWrap").hidden = false;
     $("paletteInput").value = "";
-    $("paletteList").innerHTML = items.map((k) => `<li onclick="document.querySelector('[data-go=${k}]').click();document.getElementById('paletteWrap').hidden=true">${k}</li>`).join("");
+    renderPalette("");
     $("paletteInput").focus();
   };
+  $("paletteInput").oninput = (e) => renderPalette(e.target.value);
   $("paletteWrap").onclick = (e) => {
     if (e.target === $("paletteWrap")) $("paletteWrap").hidden = true;
   };
   $("btnMe").onclick = () => {
     $("app").hidden = true;
     $("login").hidden = false;
+    toast("Session locked");
   };
 
   // Embers & Sidebar Fire
