@@ -186,6 +186,18 @@ html, body {
   box-shadow: 0 6px 24px rgba(255, 95, 0, 0.35);
 }
 
+.btn.sm {
+  padding: 7px 11px;
+  font-size: 0.78rem;
+  border-radius: 9px;
+}
+
+.btn.danger {
+  border-color: rgba(255, 42, 42, 0.45);
+  color: #ff8080;
+  background: rgba(255, 42, 42, 0.1);
+}
+
 .btn.wide {
   width: 100%;
   padding: 13px 16px;
@@ -482,6 +494,7 @@ html, body {
 
 .head-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-top: 4px;
@@ -719,9 +732,25 @@ html, body {
 
 .card {
   background: rgba(16, 12, 12, 0.92);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border);
   border-radius: 18px;
   padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.row-between:last-child {
+  border-bottom: none;
 }
 
 .table-wrap {
@@ -731,13 +760,14 @@ html, body {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
 }
 
 th, td {
   padding: 11px 8px;
   text-align: left;
   border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
 }
 
 th {
