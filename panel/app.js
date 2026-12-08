@@ -12,19 +12,27 @@
     admins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ff8800" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ff8800" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     bolt: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#ff9900"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    send: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ff7700" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>'
+    send: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ff7700" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    power: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
+    qrGrid: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+    signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ff9900" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
+    pulse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>'
   };
 
-  // Inject scoped styles for SSH & Xray cards, steppers, quota bars, and info/QR modals
   if (!document.getElementById("ismail-pro-styles")) {
     const st = document.createElement("style");
     st.id = "ismail-pro-styles";
     st.textContent = `
+      #sheetWrap{overflow-y:auto;padding:16px}
+      #sheet{max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
       .ip-pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
       .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:rgba(24,14,11,.92);border:1px solid rgba(255,120,30,.22);color:#fff2e8;font-size:13px;font-weight:600;cursor:pointer}
-      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:13px;background:linear-gradient(135deg,#ff2424 0%,#ff6b00 55%,#ffa200 100%);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(255,90,0,.3)}
+      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:13px;background:linear-gradient(135deg,#ff2424 0%,#ff6b00 55%,#ffa200 100%);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(255,90,0,.3);display:inline-flex;align-items:center;justify-content:center;gap:8px}
       .ip-proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
       .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(20,12,10,.9);color:#b89f91;font-weight:800;font-size:12px;letter-spacing:.7px;cursor:pointer}
       .ip-proto-btn.on{background:linear-gradient(135deg,#ff2424,#ff7700);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(255,85,0,.28)}
@@ -42,7 +50,7 @@
       .ip-tag-off{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:#b59c8e}
       .ip-tag-on{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,175,0,.18);color:#ffc14d;font-weight:700}
       .ip-sub-meta{font-size:12px;color:#b59c8e;margin-top:3px}
-      .ip-uuid-row{display:flex;align-items:center;gap:6px;font-family:monospace;font-size:12px;color:#d6bfb2;margin-top:4px}
+      .ip-uuid-row{display:flex;align-items:center;gap:8px;font-family:monospace;font-size:12px;color:#d6bfb2;margin-top:5px}
       .ip-quota-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.7px;margin-bottom:6px}
       .ip-bar-bg{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
       .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#ff2424,#ff7700,#ffc400)}
@@ -52,18 +60,20 @@
       .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#a88f82;margin-bottom:3px}
       .ip-mini-val{font-size:13px;font-weight:700;color:#fff5ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .ip-btn-row{display:flex;align-items:center;gap:8px}
-      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:11px;background:linear-gradient(135deg,#ff2424,#ff7700);color:#fff;font-weight:800;font-size:13px;cursor:pointer}
-      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,95,70,.28);background:rgba(32,16,13,.95);color:#ff9e8c;font-weight:700;font-size:13px;cursor:pointer}
-      .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.09);background:rgba(26,15,12,.95);color:#d7bfb2;font-size:14px;cursor:pointer;display:grid;place-items:center}
+      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:11px;background:linear-gradient(135deg,#ff2424,#ff7700);color:#fff;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,95,70,.28);background:rgba(32,16,13,.95);color:#ff9e8c;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.09);background:rgba(26,15,12,.95);color:#d7bfb2;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
+      .ip-sq-btn:hover{border-color:rgba(255,125,25,.45);color:#fff}
       .ip-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
       .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(14,8,7,.95);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:7px 6px}
       .ip-step-btn{width:26px;height:26px;border:none;border-radius:7px;background:rgba(255,115,0,.18);color:#ffa44f;font-weight:800;font-size:15px;cursor:pointer}
-      .ip-info-hero{background:linear-gradient(135deg,#ff2424,#ff7700,#ffa200);border-radius:13px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800;margin:10px 0}
+      .ip-info-hero{background:linear-gradient(135deg,#ff2424,#ff7700,#ffa200);border-radius:13px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800;margin:4px 0}
       .ip-kv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:13px}
       .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#a88f82}
-      .ip-payload{background:#0b0605;border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#ffd7b3;word-break:break-all;margin:8px 0 12px}
-      .ip-qr-box{background:#fff;padding:10px;border-radius:14px;width:184px;height:184px;margin:8px auto;display:grid;place-items:center}
-      .ip-uri-item{background:rgba(16,9,8,.95);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+      .ip-kv-val-wrap{display:inline-flex;align-items:center;gap:8px}
+      .ip-payload{background:#0b0605;border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#ffd7b3;word-break:break-all;margin:4px 0}
+      .ip-qr-box{background:#fff;padding:10px;border-radius:14px;width:180px;height:180px;margin:4px auto;display:grid;place-items:center}
+      .ip-uri-item{background:rgba(16,9,8,.95);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
     `;
     document.head.appendChild(st);
   }
@@ -198,7 +208,7 @@
     return d.toISOString().slice(0, 10);
   }
 
-  function getSshPayload(u) {
+  function getSshPayload() {
     const path = state.settings.wsPath || "/ismail";
     const host = state.settings.host || "mr.ismailbugti.ggff.net";
     return `GET ${path} HTTP/1.1[crlf]Host: ${host}[crlf]Upgrade: websocket[crlf]Connection: Upgrade[crlf][crlf]`;
@@ -219,7 +229,7 @@
       `SSH SSL: 443`,
       `SSH WS: 80 -> ${path}`,
       `SSH WS SSL: 443 -> ${path}`,
-      `PAYLOAD: ${getSshPayload(u)}`
+      `PAYLOAD: ${getSshPayload()}`
     ].join("\n");
   }
 
@@ -284,7 +294,7 @@
         if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#090605"/>`);
       }
     }
-    return `<svg viewBox="0 0 ${n} ${n}" width="160" height="160" shape-rendering="crispEdges">${rects.join("")}</svg>`;
+    return `<svg viewBox="0 0 ${n} ${n}" width="156" height="156" shape-rendering="crispEdges">${rects.join("")}</svg>`;
   }
 
   setInterval(() => {
@@ -332,6 +342,7 @@
   function openModal(html) {
     $("sheet").innerHTML = html;
     $("sheetWrap").hidden = false;
+    $("sheet").scrollTop = 0;
   }
   function closeModal() {
     $("sheetWrap").hidden = true;
@@ -347,7 +358,7 @@
     if (!u) return;
     const host = state.settings.host || "mr.ismailbugti.ggff.net";
     const path = state.settings.wsPath || "/ismail";
-    const payload = getSshPayload(u);
+    const payload = getSshPayload();
 
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
@@ -355,7 +366,7 @@
           <div class="kicker">ACCOUNT INFO</div>
           <h3 style="font-family:var(--font-display);margin:2px 0 0">SSH Account: ${u.user}</h3>
         </div>
-        <button class="btn sm" onclick="closeModal()">✕</button>
+        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
 
       <div class="ip-info-hero">
@@ -363,28 +374,43 @@
         <span style="font-size:12px;letter-spacing:.7px">SSH · WS · SSL</span>
       </div>
 
-      <div style="border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:10px;margin-bottom:10px">
-        <div class="ip-kv"><span class="ip-kv-k">USERNAME</span><span><b>${u.user}</b> <button class="btn sm" onclick="copyText('${u.user}','Username')">📋</button></span></div>
-        <div class="ip-kv"><span class="ip-kv-k">PASSWORD</span><span><b>${u.pass}</b> <button class="btn sm" onclick="copyText('${u.pass}','Password')">📋</button></span></div>
-        <div class="ip-kv"><span class="ip-kv-k">HOST / SNI</span><span class="mono tiny"><b>${host}</b> <button class="btn sm" onclick="copyText('${host}','Host')">📋</button></span></div>
-        <div class="ip-kv"><span class="ip-kv-k">EXPIRY</span><span>${u.expiry} (${u.days}d)</span></div>
-        <div class="ip-kv"><span class="ip-kv-k">LIMITS (GB &amp; IP)</span><span><b>${u.limitGb === 0 ? "∞ GB" : u.limitGb + " GB"} · ${u.limit === 0 ? "∞ Users" : u.limit + " Users"}</b></span></div>
+      <div style="border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:8px">
+        <div class="ip-kv">
+          <span class="ip-kv-k">USERNAME</span>
+          <span class="ip-kv-val-wrap"><b>${u.user}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${u.user}','Username')">${ICONS.copy}</button></span>
+        </div>
+        <div class="ip-kv">
+          <span class="ip-kv-k">PASSWORD</span>
+          <span class="ip-kv-val-wrap"><b>${u.pass}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${u.pass}','Password')">${ICONS.copy}</button></span>
+        </div>
+        <div class="ip-kv">
+          <span class="ip-kv-k">HOST / SNI</span>
+          <span class="ip-kv-val-wrap mono tiny"><b>${host}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${host}','Host')">${ICONS.copy}</button></span>
+        </div>
+        <div class="ip-kv">
+          <span class="ip-kv-k">EXPIRY</span>
+          <span>${u.expiry} (${u.days}d)</span>
+        </div>
+        <div class="ip-kv">
+          <span class="ip-kv-k">LIMITS</span>
+          <span><b>${u.limitGb === 0 ? "∞ GB" : u.limitGb + " GB"} · ${u.limit === 0 ? "∞ Users" : u.limit + " Users"}</b></span>
+        </div>
       </div>
 
-      <div class="kicker">PORTS &amp; ROUTING</div>
-      <div style="border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:10px;margin-bottom:10px">
+      <div class="kicker" style="margin-top:4px">PORTS &amp; ROUTING</div>
+      <div style="border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:8px">
         <div class="ip-kv"><span class="ip-kv-k">SSH DIRECT</span><span class="mono">22, 109, 143</span></div>
         <div class="ip-kv"><span class="ip-kv-k">SSH SSL</span><span class="mono">443</span></div>
         <div class="ip-kv"><span class="ip-kv-k">SSH WS</span><span class="mono">80 → ${path}</span></div>
         <div class="ip-kv"><span class="ip-kv-k">SSH WS SSL</span><span class="mono">443 → ${path}</span></div>
       </div>
 
-      <div class="kicker">HTTP INJECTOR / CUSTOM PAYLOAD</div>
+      <div class="kicker" style="margin-top:4px">HTTP INJECTOR / CUSTOM PAYLOAD</div>
       <div class="ip-payload">${payload}</div>
 
-      <div style="display:flex;gap:8px">
-        <button class="btn" style="flex:1" id="btnCopySshPayload">📋 Copy Payload</button>
-        <button class="btn btn-flame" style="flex:1" id="btnCopySshFull">📋 Copy Full Account</button>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="btn" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px" type="button" id="btnCopySshPayload">${ICONS.copy} Copy Payload</button>
+        <button class="btn btn-flame" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px" type="button" id="btnCopySshFull">${ICONS.copy} Copy Full Account</button>
       </div>
     `);
 
@@ -407,7 +433,7 @@
             <div class="kicker">SSH PROVISIONER</div>
             <h3 style="font-family:var(--font-display);margin:2px 0 0">${existing ? "Edit SSH Account" : "Create SSH Account"}</h3>
           </div>
-          <button class="btn sm" onclick="closeModal()">✕</button>
+          <button class="ip-sq-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
         </div>
 
         <label class="field">
@@ -448,8 +474,8 @@
         </div>
 
         <div style="display:flex;gap:8px;margin-top:8px">
-          <button class="btn" style="flex:1" onclick="closeModal()">Cancel</button>
-          <button class="btn btn-flame" style="flex:1" id="createSshBtn">${existing ? "Save Changes" : "Create SSH Account"}</button>
+          <button class="btn" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-flame" style="flex:1" type="button" id="createSshBtn">${existing ? "Save Changes" : "Create SSH Account"}</button>
         </div>
       `);
 
@@ -531,26 +557,26 @@
           <div class="kicker">XRAY URIS &amp; QR</div>
           <h3 style="font-family:var(--font-display);margin:2px 0 0">${x.name} · ${x.proto}</h3>
         </div>
-        <button class="btn sm" onclick="closeModal()">✕</button>
+        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
 
       <div class="ip-qr-box">${makeQrSvg(active.uri)}</div>
-      <div style="text-align:center;font-size:12px;color:#ffc46b;font-weight:700;margin-bottom:12px">${active.label}</div>
+      <div style="text-align:center;font-size:12px;color:#ffc46b;font-weight:700">${active.label}</div>
 
       ${configs.map((cfg, i) => `
         <div class="ip-uri-item">
           <div style="min-width:0;flex:1">
             <div style="font-size:12px;font-weight:700;margin-bottom:2px">${cfg.label}</div>
-            <div class="mono tiny muted" style="word-break:break-all">${cfg.uri.slice(0, 48)}...</div>
+            <div class="mono tiny muted" style="word-break:break-all">${cfg.uri.slice(0, 46)}...</div>
           </div>
           <div style="display:flex;gap:6px">
-            <button class="ip-sq-btn" title="Show QR" onclick="openXrayQr(${idx}, ${i})">▦</button>
-            <button class="ip-sq-btn" title="Copy Link" onclick="copyText('${cfg.uri}', '${x.proto} Link')">📋</button>
+            <button class="ip-sq-btn" type="button" title="Show QR" onclick="openXrayQr(${idx}, ${i})">${ICONS.qrGrid}</button>
+            <button class="ip-sq-btn" type="button" title="Copy Link" onclick="copyText('${cfg.uri}', '${x.proto} Link')">${ICONS.copy}</button>
           </div>
         </div>
       `).join("")}
 
-      <button class="ip-full-fire" style="margin-top:6px" id="copyAllXrayBtn">📋 Copy All 5 Config Links</button>
+      <button class="ip-full-fire" style="margin-top:4px" type="button" id="copyAllXrayBtn">${ICONS.copy} Copy All 5 Config Links</button>
     `);
 
     $("copyAllXrayBtn").onclick = () => {
@@ -574,7 +600,7 @@
             <div class="kicker">XRAY HOT-PROVISION</div>
             <h3 style="font-family:var(--font-display);margin:2px 0 0">${existing ? "Edit" : "Create"} ${proto} Client</h3>
           </div>
-          <button class="btn sm" onclick="closeModal()">✕</button>
+          <button class="ip-sq-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -620,8 +646,8 @@
         </div>
 
         <div style="display:flex;gap:8px;margin-top:8px">
-          <button class="btn" style="flex:1" onclick="closeModal()">Cancel</button>
-          <button class="btn btn-flame" style="flex:1" id="createXrBtn">${existing ? "Save Client" : "Create Client"}</button>
+          <button class="btn" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-flame" style="flex:1" type="button" id="createXrBtn">${existing ? "Save Client" : "Create Client"}</button>
         </div>
       `);
 
@@ -867,13 +893,13 @@
 
       v.innerHTML = `
         <div class="ip-pill-row">
-          <button class="ip-stat-pill" type="button" onclick="toast('Connected IPs: ${liveTotal}')">📶 Connected IPs (${liveTotal})</button>
-          <button class="ip-stat-pill" type="button" onclick="toast('Live SSH Users: ${liveTotal}')">◎ Live Users (${liveTotal})</button>
+          <button class="ip-stat-pill" type="button" onclick="toast('Connected IPs: ${liveTotal}')">${ICONS.signal} Connected IPs (${liveTotal})</button>
+          <button class="ip-stat-pill" type="button" onclick="toast('Live SSH Users: ${liveTotal}')">${ICONS.pulse} Live Users (${liveTotal})</button>
         </div>
 
         <button class="ip-full-fire" type="button" onclick="openSshModal()">+ Create SSH Account</button>
 
-        <input class="ip-search" id="sshSearchBox" type="search" placeholder="🔍 Search SSH account..." value="${state.sshSearch}" />
+        <input class="ip-search" id="sshSearchBox" type="search" placeholder="Search SSH account..." value="${state.sshSearch}" />
 
         <div class="ip-live-badge">
           <span class="ip-live-dot"></span>
@@ -919,9 +945,9 @@
 
               <div class="ip-btn-row">
                 <button class="ip-btn-info" type="button" onclick="openSshInfo(${idx})">Info</button>
-                <button class="ip-btn-dis" type="button" onclick="toggleSshUser(${idx})">⏻ ${u.status === "ACTIVE" ? "Disable" : "Enable"}</button>
-                <button class="ip-sq-btn" type="button" title="Edit" onclick="openSshModal(${idx})">✎</button>
-                <button class="ip-sq-btn" type="button" title="Delete" onclick="deleteSshUser(${idx})">🗑</button>
+                <button class="ip-btn-dis" type="button" onclick="toggleSshUser(${idx})">${ICONS.power} ${u.status === "ACTIVE" ? "Disable" : "Enable"}</button>
+                <button class="ip-sq-btn" type="button" title="Edit" onclick="openSshModal(${idx})">${ICONS.edit}</button>
+                <button class="ip-sq-btn" type="button" title="Delete" onclick="deleteSshUser(${idx})">${ICONS.trash}</button>
               </div>
             </div>
           `;
@@ -951,8 +977,8 @@
 
       v.innerHTML = `
         <div class="ip-pill-row">
-          <button class="ip-stat-pill" type="button" onclick="toast('Connected Xray IPs: ${liveTotal}')">📶 Connected IPs (${liveTotal})</button>
-          <button class="ip-stat-pill" type="button" onclick="toast('Live Xray Users: ${liveTotal}')">◎ Live Users (${liveTotal})</button>
+          <button class="ip-stat-pill" type="button" onclick="toast('Connected Xray IPs: ${liveTotal}')">${ICONS.signal} Connected IPs (${liveTotal})</button>
+          <button class="ip-stat-pill" type="button" onclick="toast('Live Xray Users: ${liveTotal}')">${ICONS.pulse} Live Users (${liveTotal})</button>
         </div>
 
         <button class="ip-full-fire" type="button" onclick="openXrayModal()">+ Create ${state.xrayProto}</button>
@@ -963,7 +989,7 @@
           `).join("")}
         </div>
 
-        <input class="ip-search" id="xraySearchBox" type="search" placeholder="🔍 Search ${state.xrayProto} client..." value="${state.xraySearch}" />
+        <input class="ip-search" id="xraySearchBox" type="search" placeholder="Search ${state.xrayProto} client..." value="${state.xraySearch}" />
 
         <div class="ip-live-badge">
           <span class="ip-live-dot"></span>
@@ -986,7 +1012,7 @@
                   <div class="ip-sub-meta">${x.proto} · cap ${x.userLimit === 0 ? "∞" : x.userLimit} Users · exp ${x.expiry}</div>
                   <div class="ip-uuid-row">
                     <span>${x.uuid.slice(0, 22)}...</span>
-                    <button class="btn sm" type="button" onclick="copyText('${x.uuid}','UUID')">📋</button>
+                    <button class="ip-sq-btn" style="width:30px;height:30px" type="button" onclick="copyText('${x.uuid}','UUID')">${ICONS.copy}</button>
                   </div>
                 </div>
               </div>
@@ -1013,10 +1039,10 @@
               </div>
 
               <div class="ip-btn-row">
-                <button class="ip-btn-info" type="button" onclick="openXrayQr(${idx}, 0)">▦ Links &amp; QR</button>
-                <button class="ip-btn-dis" type="button" onclick="toggleXrayUser(${idx})">⏻ ${x.status === "ACTIVE" ? "Disable" : "Enable"}</button>
-                <button class="ip-sq-btn" type="button" title="Edit" onclick="openXrayModal(${idx})">✎</button>
-                <button class="ip-sq-btn" type="button" title="Delete" onclick="deleteXrayUser(${idx})">🗑</button>
+                <button class="ip-btn-info" type="button" onclick="openXrayQr(${idx}, 0)">${ICONS.qrGrid} Links &amp; QR</button>
+                <button class="ip-btn-dis" type="button" onclick="toggleXrayUser(${idx})">${ICONS.power} ${x.status === "ACTIVE" ? "Disable" : "Enable"}</button>
+                <button class="ip-sq-btn" type="button" title="Edit" onclick="openXrayModal(${idx})">${ICONS.edit}</button>
+                <button class="ip-sq-btn" type="button" title="Delete" onclick="deleteXrayUser(${idx})">${ICONS.trash}</button>
               </div>
             </div>
           `;
