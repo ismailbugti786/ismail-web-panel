@@ -64,8 +64,9 @@
       .ip-btn-dis{flex:1;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,95,70,.28);background:rgba(32,16,13,.95);color:#ff9e8c;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
       .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.09);background:rgba(26,15,12,.95);color:#d7bfb2;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
       .ip-sq-btn:hover{border-color:rgba(255,125,25,.45);color:#fff}
-      .ip-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
-      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(14,8,7,.95);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:7px 6px}
+      .ip-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0;align-items:end}
+      .ip-step-grid .field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:100%}
+      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(14,8,7,.95);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:7px 6px;min-height:40px}
       .ip-step-btn{width:26px;height:26px;border:none;border-radius:7px;background:rgba(255,115,0,.18);color:#ffa44f;font-weight:800;font-size:15px;cursor:pointer}
       .ip-info-hero{background:linear-gradient(135deg,#ff2424,#ff7700,#ffa200);border-radius:13px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800;margin:4px 0}
       .ip-kv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:13px}
@@ -352,7 +353,6 @@
     if (e.target === $("sheetWrap")) closeModal();
   };
 
-  // --- SSH MODALS & ACTIONS ---
   window.openSshInfo = (idx) => {
     const u = state.sshUsers[idx];
     if (!u) return;
@@ -544,7 +544,6 @@
     toast("SSH account deleted");
   };
 
-  // --- XRAY MODALS & ACTIONS ---
   window.openXrayQr = (idx, linkIdx = 0) => {
     const x = state.xrayUsers[idx];
     if (!x) return;
@@ -1221,7 +1220,6 @@
     toast("Session locked");
   };
 
-  // Embers & Sidebar Fire
   const eCan = $("embers"), eCtx = eCan.getContext("2d");
   const fCan = $("sidebarFire"), fCtx = fCan.getContext("2d");
 
