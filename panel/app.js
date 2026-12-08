@@ -1,648 +1,865 @@
-(() => {
-  const ICONS = {
-    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
-    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>',
-    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
-    core: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
-    ssh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>',
-    xray: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-    engine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-    vps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
-    settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>',
-    admins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-    telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
-    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ff8800" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-    bolt: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#ff9900"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    send: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ff7700" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>'
-  };
+const PANEL_CONFIG = {
+  brand: "iSMaiL Web Panel",
+  owner: "ISMAIL BUGTI (MiR iSMaiL BuGTi)",
+  host: "mir.ismailbugti1.ggff.net",
+  wsPath: "/ismail"
+};
 
-  document.querySelectorAll("[data-i]").forEach((el) => (el.innerHTML = ICONS[el.dataset.i] || ""));
-  document.querySelectorAll("[data-nav-i]").forEach((el) => (el.innerHTML = ICONS[el.dataset.navI] || ""));
-
-  const state = {
-    tab: "core",
-    cpu: 10,
-    memPct: 16,
-    memText: "615.32 MB / 3.82 GB",
-    storagePct: 4,
-    storageText: "3.42 GB / 78.16 GB",
-    downBps: 197,
-    upBps: 127,
-    totalGb: "25.01 GB",
-    settings: {
-      title: "ISMAIL WEBPANEL",
-      host: "mr.ismailbugti.ggff.net",
-      banner: "ISMAIL BUGTI PREMIUM VPS",
-      tgToken: "",
-      tgChatId: ""
+const state = {
+  activeTab: "ssh",
+  xrayProtocol: "VLESS",
+  searchQuery: "",
+  sshAccounts: [
+    {
+      id: "ssh-1",
+      username: "ismailbaloch",
+      password: "bugti786",
+      owner: "ismailbugti",
+      host: PANEL_CONFIG.host,
+      wsPath: PANEL_CONFIG.wsPath,
+      days: 29,
+      expiry: "2027-01-06",
+      usedGb: 2.29,
+      limitGb: 100,
+      userLimit: 10,
+      liveUsers: 0,
+      enabled: true
     },
-    services: [
-      { id: "haproxy", name: "HAProxy Flame Router", desc: "Public 80 / 443 Multiplexer", mem: "running 43.89 MB", state: "running", icon: "gear" },
-      { id: "nginx", name: "Nginx Router & TLS", desc: "ACME & Panel HTTPS", mem: "running 38.62 MB", state: "running", icon: "gear" },
-      { id: "dropbear", name: "Dropbear SSH", desc: "Direct Tunnel Ports 109 / 143", mem: "running 1.00 MB", state: "running", icon: "gear" },
-      { id: "wsproxy", name: "iSMaiL WS-Proxy", desc: "GET /ismail 101 + Real-IP Bridge", mem: "running 13.41 MB", state: "running", icon: "gear" },
-      { id: "xray", name: "Xray-Core Multi-Engine", desc: "VLESS · VMess · Trojan · XHTTP", mem: "running 39.84 MB", state: "running", icon: "bolt" },
-      { id: "guard", name: "iSMaiL Guard", desc: "GB Quota · Expiry · IP Enforcer", mem: "running 15.75 MB", state: "running", icon: "gear" },
-      { id: "tgbot", name: "Telegram Bot", desc: "Full User & Server Control", mem: "-", state: "stopped", icon: "send" },
-      { id: "webpanel", name: "iSMaiL Webpanel", desc: "Command Deck", mem: "running 34.61 MB", state: "running", icon: "gear" }
-    ],
-    sshUsers: [
-      { user: "ismail_vip", pass: "7860", expiry: "2027-01-08", limit: 2, status: "ACTIVE" }
-    ],
-    xrayUsers: [
-      { name: "ismail_vless_01", proto: "VLESS-WS-TLS", uuid: "c9a84112-8b72-41e0-9f1a-0192837465aa", expiry: "2027-01-15" }
-    ],
-    logs: [
-      "[CORE] ISMAIL WEBPANEL v1.0 started",
-      "[SSH] WebSocket listener active on 80 / 443",
-      "[XRAY] Multi-engine core ready"
-    ]
-  };
-
-  const $ = (id) => document.getElementById(id);
-
-  function addLog(msg) {
-    const t = new Date().toTimeString().split(" ")[0];
-    state.logs.unshift(`[${t}] ${msg}`);
-  }
-
-  function toast(msg) {
-    const t = document.createElement("div");
-    t.className = "toast";
-    t.textContent = msg;
-    $("toasts").appendChild(t);
-    setTimeout(() => t.remove(), 3200);
-  }
-
-  function copyText(txt, label = "Copied") {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).catch(() => {});
+    {
+      id: "ssh-2",
+      username: "Yasir",
+      password: "pass123",
+      owner: "ismailbugti",
+      host: PANEL_CONFIG.host,
+      wsPath: PANEL_CONFIG.wsPath,
+      days: 28,
+      expiry: "2027-01-05",
+      usedGb: 1.73,
+      limitGb: 100,
+      userLimit: 10,
+      liveUsers: 1,
+      enabled: true
     }
-    toast(`${label}: ${txt}`);
-  }
-
-  setInterval(() => {
-    $("hudClock").textContent = new Date().toTimeString().split(" ")[0];
-  }, 1000);
-
-  $("loginForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const u = (fd.get("username") || "").trim();
-    const p = (fd.get("password") || "").trim();
-    if (!u || !p) {
-      $("loginErr").textContent = "Enter username and password.";
-      return;
+  ],
+  xrayClients: [
+    {
+      id: "xr-1",
+      username: "Umar",
+      protocol: "VLESS",
+      uuid: "d9d20b76-2b10-4c65-8fc1-9920a1b4e701",
+      host: PANEL_CONFIG.host,
+      wsPath: "/ismail-vless",
+      days: 28,
+      expiry: "2027-01-05",
+      usedGb: 5.51,
+      limitGb: 100,
+      userLimit: 10,
+      liveUsers: 0,
+      enabled: true
+    },
+    {
+      id: "xr-2",
+      username: "Wahab",
+      protocol: "VLESS",
+      uuid: "f5b47d7a-a7ca-4adb-9b22-3041c8e2a910",
+      host: PANEL_CONFIG.host,
+      wsPath: "/ismail-vless",
+      days: 28,
+      expiry: "2027-01-05",
+      usedGb: 2.1,
+      limitGb: 100,
+      userLimit: 10,
+      liveUsers: 0,
+      enabled: true
     }
-    $("meName").textContent = u;
-    $("meAv").textContent = u[0].toUpperCase();
-    $("login").hidden = true;
-    $("app").hidden = false;
-    addLog(`Admin "${u}" logged in`);
-    renderView("core");
-    toast(`Session ignited for ${u}`);
-  });
+  ]
+};
 
-  function closeDrawer() {
-    $("sidebar").classList.remove("open");
-    $("sbBackdrop").hidden = true;
+const $ = (sel) => document.querySelector(sel);
+
+function showToast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.add("hidden"), 2200);
+}
+
+async function copyText(text, label = "Copied") {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
   }
-  $("btnMobMenu").onclick = () => {
-    $("sidebar").classList.add("open");
-    $("sbBackdrop").hidden = false;
-  };
-  $("sbClose").onclick = closeDrawer;
-  $("sbBackdrop").onclick = closeDrawer;
+  showToast(`${label} copied`);
+}
 
-  document.querySelectorAll(".sb-item").forEach((btn) => {
-    btn.onclick = () => {
-      document.querySelectorAll(".sb-item").forEach((b) => b.classList.remove("on"));
-      btn.classList.add("on");
-      closeDrawer();
-      renderView(btn.dataset.go);
-    };
-  });
+function formatExpiryDate(days) {
+  const d = new Date(Date.now() + Number(days) * 86400000);
+  return d.toISOString().slice(0, 10);
+}
 
-  function openModal(html) {
-    $("sheet").innerHTML = html;
-    $("sheetWrap").hidden = false;
-  }
-  function closeModal() {
-    $("sheetWrap").hidden = true;
-  }
-  $("sheetWrap").onclick = (e) => {
-    if (e.target === $("sheetWrap")) closeModal();
-  };
+function buildSshPayload(acc) {
+  return `GET ${acc.wsPath} HTTP/1.1[crlf]Host: ${acc.host}[crlf]Upgrade: websocket[crlf]Connection: Upgrade[crlf][crlf]`;
+}
 
-  window.openSshModal = () => {
-    openModal(`
-      <h3 style="font-family:var(--font-display)">Create SSH Account</h3>
-      <label class="field"><span>USERNAME</span><input id="sshU" placeholder="e.g. ismail_02" /></label>
-      <label class="field"><span>PASSWORD</span><input id="sshP" placeholder="e.g. 5544" /></label>
-      <label class="field"><span>MAX CONNECTIONS</span><input id="sshL" type="number" value="1" /></label>
-      <label class="field"><span>EXPIRY DATE</span><input id="sshE" value="2027-01-10" /></label>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
-        <button class="btn sm" onclick="document.getElementById('sheetWrap').hidden=true">Cancel</button>
-        <button class="btn btn-flame sm" id="createSshBtn">Create</button>
-      </div>
-    `);
-    $("createSshBtn").onclick = () => {
-      const user = $("sshU").value.trim();
-      const pass = $("sshP").value.trim();
-      const limit = Number($("sshL").value) || 1;
-      const expiry = $("sshE").value.trim() || "2027-01-10";
-      if (!user || !pass) return toast("Username and password required.");
-      state.sshUsers.push({ user, pass, expiry, limit, status: "ACTIVE" });
-      addLog(`Created SSH user "${user}"`);
-      closeModal();
-      renderView("tunnels");
-      toast(`SSH account "${user}" added`);
-    };
-  };
+function buildSshFullInfo(acc) {
+  return [
+    `=== ${PANEL_CONFIG.brand} — SSH ACCOUNT ===`,
+    `Owner: ${acc.owner}`,
+    `Username: ${acc.username}`,
+    `Password: ${acc.password}`,
+    `Host / SNI: ${acc.host}`,
+    `Expiry: ${acc.expiry} (${acc.days}d)`,
+    `GB Limit: ${acc.usedGb} GB / ${acc.limitGb === 0 ? "Unlimited" : acc.limitGb + " GB"}`,
+    `IP / User Limit: ${acc.userLimit === 0 ? "Unlimited" : acc.userLimit + " Users"}`,
+    `SSH Direct: 22, 109, 143`,
+    `SSH SSL: 443`,
+    `SSH WS: 80 -> ${acc.wsPath}`,
+    `SSH WS SSL: 443 -> ${acc.wsPath}`,
+    `Payload: ${buildSshPayload(acc)}`
+  ].join("\n");
+}
 
-  window.deleteSshUser = (idx) => {
-    const removed = state.sshUsers[idx];
-    state.sshUsers.splice(idx, 1);
-    addLog(`Removed SSH user "${removed ? removed.user : idx}"`);
-    renderView("tunnels");
-    toast("SSH account deleted");
-  };
-
-  window.openXrayModal = () => {
-    const genUuid = (crypto.randomUUID ? crypto.randomUUID() : "7a12b34c-5d6e-4f70-8a9b-0123456789ab");
-    openModal(`
-      <h3 style="font-family:var(--font-display)">Create Xray Account</h3>
-      <label class="field"><span>REMARK / NAME</span><input id="xrN" placeholder="e.g. ismail_vless_02" /></label>
-      <label class="field"><span>PROTOCOL</span>
-        <select id="xrP">
-          <option>VLESS-WS-TLS</option>
-          <option>VMESS-WS</option>
-          <option>TROJAN-TLS</option>
-        </select>
-      </label>
-      <label class="field"><span>UUID</span><input id="xrU" value="${genUuid}" /></label>
-      <label class="field"><span>EXPIRY DATE</span><input id="xrE" value="2027-01-20" /></label>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
-        <button class="btn sm" onclick="document.getElementById('sheetWrap').hidden=true">Cancel</button>
-        <button class="btn btn-flame sm" id="createXrBtn">Create</button>
-      </div>
-    `);
-    $("createXrBtn").onclick = () => {
-      const name = $("xrN").value.trim();
-      const proto = $("xrP").value;
-      const uuid = $("xrU").value.trim();
-      const expiry = $("xrE").value.trim() || "2027-01-20";
-      if (!name || !uuid) return toast("Remark and UUID required.");
-      state.xrayUsers.push({ name, proto, uuid, expiry });
-      addLog(`Created Xray user "${name}" (${proto})`);
-      closeModal();
-      renderView("xray");
-      toast(`Xray account "${name}" created`);
-    };
-  };
-
-  window.deleteXrayUser = (idx) => {
-    const removed = state.xrayUsers[idx];
-    state.xrayUsers.splice(idx, 1);
-    addLog(`Removed Xray user "${removed ? removed.name : idx}"`);
-    renderView("xray");
-    toast("Xray account deleted");
-  };
-
-  window.openServiceSheet = (id) => {
-    const svc = state.services.find((s) => s.id === id);
-    if (!svc) return;
-    openModal(`
-      <h3 style="font-family:var(--font-display)">${svc.name}</h3>
-      <p class="tiny muted">${svc.desc}</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
-        <button class="btn btn-flame" onclick="setSvcState('${svc.id}','running')">Start</button>
-        <button class="btn" onclick="setSvcState('${svc.id}','running')">Restart</button>
-        <button class="btn danger" onclick="setSvcState('${svc.id}','stopped')">Stop</button>
-        <button class="btn" onclick="toast('${svc.name}: ${svc.mem}');document.getElementById('sheetWrap').hidden=true">Logs</button>
-      </div>
-    `);
-  };
-
-  window.setSvcState = (id, nextState) => {
-    const svc = state.services.find((s) => s.id === id);
-    if (!svc) return;
-    svc.state = nextState;
-    svc.mem = nextState === "running" ? "running 26.40 MB" : "-";
-    addLog(`Service "${svc.name}" set to ${nextState}`);
-    closeModal();
-    renderView(state.tab);
-    toast(`${svc.name}: ${nextState}`);
-  };
-
-  function drawReactor() {
-    const c = $("reactorCanvas");
-    if (!c) return;
-    const ctx = c.getContext("2d");
-    const cx = 120, cy = 120;
-    ctx.clearRect(0, 0, 240, 240);
-
-    const rings = [
-      { r: 102, color: "#ff2424", frac: 0.28 },
-      { r: 88, color: "#ff7700", frac: 0.22 },
-      { r: 74, color: "#ffc400", frac: 0.16 },
-      { r: 60, color: "#ff4500", frac: 0.12 }
-    ];
-
-    rings.forEach((rg, idx) => {
-      ctx.beginPath();
-      ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(255,255,255,0.06)";
-      ctx.lineWidth = 7;
-      ctx.stroke();
-
-      const start = -Math.PI * 0.35 + idx * 0.12;
-      const end = start + Math.PI * 2 * rg.frac;
-      ctx.beginPath();
-      ctx.arc(cx, cy, rg.r, start, end);
-      ctx.strokeStyle = rg.color;
-      ctx.lineWidth = 7;
-      ctx.lineCap = "round";
-      ctx.stroke();
-    });
-  }
-
-  function renderView(tab) {
-    state.tab = tab;
-    const bh = $("bayHead");
-    const v = $("view");
-
-    if (tab === "core") {
-      bh.innerHTML = `
-        <div>
-          <div class="kicker">COMMAND DECK · LIVE TELEMETRY</div>
-          <div class="bay-title">Core</div>
-          <div class="bay-sub">Real-time reactor load, multiplexed 80/443 health &amp; interactive service tiles</div>
-        </div>
-        <div class="head-actions">
-          <button class="btn-sync" id="syncBtn">↻ Sync</button>
-          <button class="btn-launcher" id="launcherBtn">🔥 Flame Launcher</button>
-        </div>
-      `;
-
-      v.innerHTML = `
-        <section class="reactor-card">
-          <div class="reactor-ring-wrap">
-            <canvas id="reactorCanvas" width="240" height="240" style="position:absolute;inset:0"></canvas>
-            <div class="reactor-center">
-              <div class="reactor-pct">${state.cpu}<span>%</span></div>
-              <div class="reactor-lbl">OPTIMAL</div>
-            </div>
-          </div>
-
-          <div class="metrics-grid">
-            <div>
-              <div class="m-head">
-                <span class="m-dot-wrap"><i class="m-dot red"></i><span>CPU CORE</span></span>
-                <span class="mono">${state.cpu}%</span>
-              </div>
-              <div class="m-sub">load 0.30 · 0.12 · 0.03</div>
-            </div>
-            <div>
-              <div class="m-head">
-                <span class="m-dot-wrap"><i class="m-dot orange"></i><span>MEMORY</span></span>
-                <span class="mono">${state.memPct}%</span>
-              </div>
-              <div class="m-sub">${state.memText}</div>
-            </div>
-            <div>
-              <div class="m-head">
-                <span class="m-dot-wrap"><i class="m-dot yellow"></i><span>STORAGE</span></span>
-                <span class="mono">${state.storagePct}%</span>
-              </div>
-              <div class="m-sub">${state.storageText}</div>
-            </div>
-            <div>
-              <div class="m-head">
-                <span class="m-dot-wrap"><i class="m-dot yellow"></i><span>THROUGHPUT</span></span>
-                <span class="mono" style="text-align:right">↓<br>${state.downBps} B/s</span>
-              </div>
-              <div class="m-sub">↑ ${state.upBps} B/s · total ${state.totalGb}</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="matrix-card">
-          <div class="matrix-head">
-            <div class="matrix-title">EMBER<br/>SERVICE<br/>MATRIX</div>
-            <div class="matrix-hint">Click any tile to flip for Start / Restart / Stop / Logs</div>
-          </div>
-          <div class="svc-tiles">
-            ${state.services.map((s) => `
-              <div class="svc-tile" onclick="openServiceSheet('${s.id}')">
-                <div>
-                  <div class="svc-top">
-                    <span class="svc-name">${s.name}</span>
-                    <span>${ICONS[s.icon] || ""}</span>
-                  </div>
-                  <div class="svc-desc">${s.desc}</div>
-                </div>
-                <div class="svc-foot">
-                  <span class="${s.state === "running" ? "st-run" : "st-stop"}">${s.state}</span>
-                  <span class="muted">${s.mem.replace(/^running\s*/, "")}</span>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-      `;
-
-      drawReactor();
-      $("syncBtn").onclick = () => {
-        state.downBps = Math.floor(140 + Math.random() * 240);
-        state.upBps = Math.floor(90 + Math.random() * 180);
-        addLog("Telemetry synced");
-        renderView("core");
-        toast("Telemetry synced");
-      };
-      $("launcherBtn").onclick = () => {
-        addLog("Flame Launcher triggered");
-        toast("Flame Launcher triggered");
-      };
-    } else if (tab === "tunnels") {
-      bh.innerHTML = `
-        <div>
-          <div class="kicker">TUNNEL ACCOUNTS</div>
-          <div class="bay-title">SSH Accounts</div>
-          <div class="bay-sub">Create and manage SSH / Dropbear / WebSocket users</div>
-        </div>
-        <div class="head-actions">
-          <button class="btn-launcher" onclick="openSshModal()">+ New SSH User</button>
-        </div>
-      `;
-      v.innerHTML = `
-        <div class="card table-wrap">
-          <table>
-            <thead><tr><th>User</th><th>Pass</th><th>Expiry</th><th>Limit</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody>
-              ${state.sshUsers.map((u, i) => `
-                <tr>
-                  <td><b>${u.user}</b></td>
-                  <td class="mono">${u.pass}</td>
-                  <td class="mono">${u.expiry}</td>
-                  <td>${u.limit}</td>
-                  <td><span class="st-run">${u.status}</span></td>
-                  <td><button class="btn sm danger" onclick="deleteSshUser(${i})">Delete</button></td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
-    } else if (tab === "xray") {
-      bh.innerHTML = `
-        <div>
-          <div class="kicker">XRAY CORE</div>
-          <div class="bay-title">Xray Accounts</div>
-          <div class="bay-sub">VLESS, VMess &amp; Trojan UUID accounts</div>
-        </div>
-        <div class="head-actions">
-          <button class="btn-launcher" onclick="openXrayModal()">+ New Xray User</button>
-        </div>
-      `;
-      v.innerHTML = `
-        <div class="card table-wrap">
-          <table>
-            <thead><tr><th>Name</th><th>Protocol</th><th>UUID</th><th>Expiry</th><th>Action</th></tr></thead>
-            <tbody>
-              ${state.xrayUsers.map((x, i) => `
-                <tr>
-                  <td><b>${x.name}</b></td>
-                  <td class="mono">${x.proto}</td>
-                  <td class="mono tiny" style="cursor:pointer" onclick="copyText('${x.uuid}','UUID')">${x.uuid}</td>
-                  <td class="mono">${x.expiry}</td>
-                  <td><button class="btn sm danger" onclick="deleteXrayUser(${i})">Delete</button></td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
-    } else if (tab === "engine") {
-      bh.innerHTML = `
-        <div>
-          <div class="kicker">DAEMON CONTROL</div>
-          <div class="bay-title">Engine</div>
-          <div class="bay-sub">Start, restart, or stop core VPS services</div>
-        </div>
-      `;
-      v.innerHTML = `
-        <div class="card">
-          ${state.services.map((s) => `
-            <div class="row-between">
-              <div>
-                <b>${s.name}</b>
-                <div class="tiny mono ${s.state === "running" ? "st-run" : "st-stop"}">${s.state} · ${s.mem}</div>
-              </div>
-              <div style="display:flex;gap:6px">
-                <button class="btn sm btn-flame" onclick="setSvcState('${s.id}','running')">Restart</button>
-                <button class="btn sm danger" onclick="setSvcState('${s.id}','stopped')">Stop</button>
-              </div>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    } else if (tab === "telemetry") {
-      bh.innerHTML = `
-        <div>
-          <div class="kicker">HOST HARDWARE</div>
-          <div class="bay-title">VPS Info</div>
-          <div class="bay-sub">System specifications &amp; network ports</div>
-        </div>
-      `;
-      v.innerHTML = `
-        <div class="card">
-          <div class="row-between"><span class="muted">OS</span><b>Ubuntu 24.04 LTS x86_64</b></div>
-          <div class="row-between"><span class="muted">SSH Banner</span><span class="mono">SSH-2.0-ISMAIL-Server</span></div>
-          <div class="row-between"><span class="muted">Host / CDN</span><span class="mono">${state.settings.host}</span></div>
-          <div class="row-between"><span class="muted">Active Ports</span><span class="mono">22, 80, 109, 143, 443</span></div>
-        </div>
-      `;
-    } else if (tab === "forge") {
-      bh.innerHTML = `
-        <div>
-          <div class="kicker">PANEL CONFIG</div>
-          <div class="bay-title">Settings</div>
-          <div class="bay-sub">Customize panel title, host domain, and banner</div>
-        </div>
-      `;
-      v.innerHTML = `
-        <div class="card">
-          <label class="field"><span>PANEL TITLE</span><input id="cfgTitle" value="${state.settings.title}" /></label>
-          <label class="field"><span>DOMAIN / HOST</span><input id="cfgHost" value="${state.settings.host}" /></label>
-          <label class="field"><span>SSH BANNER</span><input id="cfgBanner" value="${state.settings.banner}" /></label>
-          <button class="btn btn-flame" id="saveCfgBtn">Save Settings</button>
-        </div>
-      `;
-      $("saveCfgBtn").onclick = () => {
-        state.settings.title = $("cfgTitle").value.trim() || "ISMAIL WEBPANEL";
-        state.settings.host = $("cfgHost").value.trim();
-        state.settings.banner = $("cfgBanner").value.trim();
-        addLog("Updated panel settings");
-        toast("Settings saved");
-      };
-    } else if (tab === "admins") {
-      bh.innerHTML = `
-        <div>
-          <div class="kicker">ACCESS CONTROL</div>
-          <div class="bay-title">Admins</div>
-          <div class="bay-sub">Panel owner &amp; operator accounts</div>
-        </div>
-      `;
-      v.innerHTML = `
-        <div class="card table-wrap">
-          <table>
-            <thead><tr><th>Admin</th><th>Role</th><th>Status</th></tr></thead>
-            <tbody><tr><td><b>ISMAIL BUGTI</b></td><td class="mono">SUPER</td><td><span class="st-run">active</span></td></tr></tbody>
-          </table>
-        </div>
-      `;
-    } else if (tab === "signals") {
-      bh.innerHTML = `
-        <div>
-          <div class="kicker">ALERTS &amp; BOT</div>
-          <div class="bay-title">Telegram</div>
-          <div class="bay-sub">Configure Telegram bot token and chat ID</div>
-        </div>
-      `;
-      v.innerHTML = `
-        <div class="card">
-          <label class="field"><span>BOT TOKEN</span><input id="tgTok" placeholder="123456789:AA..." value="${state.settings.tgToken}" /></label>
-          <label class="field"><span>CHAT ID</span><input id="tgChat" placeholder="Enter chat ID" value="${state.settings.tgChatId}" /></label>
-          <button class="btn btn-flame" id="saveTgBtn">Save Telegram Config</button>
-        </div>
-      `;
-      $("saveTgBtn").onclick = () => {
-        state.settings.tgToken = $("tgTok").value.trim();
-        state.settings.tgChatId = $("tgChat").value.trim();
-        addLog("Updated Telegram bot config");
-        toast("Telegram config saved");
-      };
-    } else {
-      bh.innerHTML = `
-        <div>
-          <div class="kicker">EVENT LOGS</div>
-          <div class="bay-title">List</div>
-          <div class="bay-sub">Recent actions inside ISMAIL WEBPANEL</div>
-        </div>
-      `;
-      v.innerHTML = `
-        <div class="card mono tiny">
-          ${state.logs.map((l) => `<div style="padding:6px 0;border-bottom:1px solid var(--border-subtle)">${l}</div>`).join("")}
-        </div>
-      `;
+function buildXrayLinks(client) {
+  const id = client.uuid;
+  const host = client.host;
+  const name = encodeURIComponent(`${client.username}-${client.protocol}`);
+  const path = encodeURIComponent(client.wsPath);
+  return [
+    {
+      label: `${client.protocol} WS Mux TLS (443) [Recommended]`,
+      uri: `vless://${id}@${host}:443?encryption=none&security=tls&type=ws&host=${host}&sni=${host}&path=${path}#${name}-Mux`
+    },
+    {
+      label: `${client.protocol} WS TLS (443)`,
+      uri: `vless://${id}@${host}:443?encryption=none&security=tls&type=ws&host=${host}&sni=${host}&path=${path}#${name}-TLS`
+    },
+    {
+      label: `${client.protocol} WS HTTP (80)`,
+      uri: `vless://${id}@${host}:80?encryption=none&security=none&type=ws&host=${host}&path=${path}#${name}-WS80`
+    },
+    {
+      label: `${client.protocol} XHTTP TLS (443)`,
+      uri: `vless://${id}@${host}:443?encryption=none&security=tls&type=xhttp&host=${host}&sni=${host}&path=${path}#${name}-XHTTP`
+    },
+    {
+      label: `${client.protocol} gRPC TLS (443)`,
+      uri: `vless://${id}@${host}:443?encryption=none&security=tls&type=grpc&serviceName=ismail-grpc&sni=${host}#${name}-gRPC`
     }
-  }
-
-  const items = [
-    { k: "core", label: "Core Dashboard" },
-    { k: "tunnels", label: "SSH Accounts" },
-    { k: "xray", label: "Xray Accounts" },
-    { k: "engine", label: "Engine Control" },
-    { k: "telemetry", label: "VPS Info" },
-    { k: "forge", label: "Settings" },
-    { k: "admins", label: "Admins" },
-    { k: "signals", label: "Telegram Bot" },
-    { k: "audit", label: "Activity List" }
   ];
+}
 
-  function renderPalette(q) {
-    const f = items.filter((it) => it.label.toLowerCase().includes(q.toLowerCase()) || it.k.includes(q.toLowerCase()));
-    $("paletteList").innerHTML = f.map((it) => `<li data-k="${it.k}"><span>${it.label}</span><span class="mono tiny muted">${it.k}</span></li>`).join("");
-    $("paletteList").querySelectorAll("li").forEach((li) => {
-      li.onclick = () => {
-        const go = li.dataset.k;
-        document.querySelectorAll(".sb-item").forEach((b) => b.classList.toggle("on", b.dataset.go === go));
-        $("paletteWrap").hidden = true;
-        renderView(go);
+function renderSimpleQrSvg(text) {
+  const size = 21;
+  const cells = [];
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const isFinder =
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      let dark = false;
+      if (isFinder) {
+        const lr = r >= size - 7 ? r - (size - 7) : r;
+        const lc = c >= size - 7 ? c - (size - 7) : c;
+        dark = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+      } else {
+        dark = ((hash >>> ((r * size + c) % 24)) ^ (r * 7 + c * 13)) % 2 === 0;
+      }
+      if (dark) {
+        cells.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#090605"/>`);
+      }
+    }
+  }
+  return `<svg viewBox="0 0 ${size} ${size}" width="168" height="168" shape-rendering="crispEdges">${cells.join("")}</svg>`;
+}
+
+function openModal(html) {
+  $("#modalBox").innerHTML = html;
+  $("#modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  $("#modalBackdrop").classList.add("hidden");
+  $("#modalBox").innerHTML = "";
+}
+
+function openSshInfoModal(acc) {
+  const payload = buildSshPayload(acc);
+  openModal(`
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow">ACCOUNT INFO</div>
+        <div class="modal-title">SSH Account: ${acc.username}</div>
+      </div>
+      <button class="icon-btn" type="button" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="info-banner-card">
+      <span>${acc.username}</span>
+      <span>SSH · WS · SSL</span>
+    </div>
+
+    <div class="info-kv-list">
+      <div class="info-kv-row">
+        <span class="info-kv-key">USERNAME</span>
+        <div class="info-kv-right">
+          <span>${acc.username}</span>
+          <button class="icon-square-btn" type="button" onclick="copyText('${acc.username}', 'Username')">📋</button>
+        </div>
+      </div>
+      <div class="info-kv-row">
+        <span class="info-kv-key">PASSWORD</span>
+        <div class="info-kv-right">
+          <span>${acc.password}</span>
+          <button class="icon-square-btn" type="button" onclick="copyText('${acc.password}', 'Password')">📋</button>
+        </div>
+      </div>
+      <div class="info-kv-row">
+        <span class="info-kv-key">HOST / SNI</span>
+        <div class="info-kv-right">
+          <span>${acc.host}</span>
+          <button class="icon-square-btn" type="button" onclick="copyText('${acc.host}', 'Host / SNI')">📋</button>
+        </div>
+      </div>
+      <div class="info-kv-row">
+        <span class="info-kv-key">EXPIRY</span>
+        <div class="info-kv-right"><span>${acc.expiry} (${acc.days}d)</span></div>
+      </div>
+      <div class="info-kv-row">
+        <span class="info-kv-key">LIMITS (GB &amp; IP)</span>
+        <div class="info-kv-right">
+          <span>${acc.limitGb === 0 ? "∞ GB" : acc.limitGb + " GB"} · ${acc.userLimit === 0 ? "∞ IPs" : acc.userLimit + " IPs / Users"}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="eyebrow">PORTS &amp; ROUTING</div>
+    <div class="info-kv-list">
+      <div class="info-kv-row"><span class="info-kv-key">SSH DIRECT</span><span>22, 109, 143</span></div>
+      <div class="info-kv-row"><span class="info-kv-key">SSH SSL</span><span>443</span></div>
+      <div class="info-kv-row"><span class="info-kv-key">SSH WS</span><span>80 → ${acc.wsPath}</span></div>
+      <div class="info-kv-row"><span class="info-kv-key">SSH WS SSL</span><span>443 → ${acc.wsPath}</span></div>
+    </div>
+
+    <div class="eyebrow">HTTP INJECTOR / CUSTOM PAYLOAD</div>
+    <div class="payload-box">${payload}</div>
+
+    <div class="modal-footer-row">
+      <button class="btn-dark" style="flex:1" type="button" id="copyPayloadBtn">📋 Copy Payload</button>
+      <button class="btn-fire" style="flex:1" type="button" id="copyFullSshBtn">📋 Copy Full Account</button>
+    </div>
+  `);
+
+  $("#copyPayloadBtn").onclick = () => copyText(payload, "Payload");
+  $("#copyFullSshBtn").onclick = () => copyText(buildSshFullInfo(acc), "Full SSH Account");
+}
+
+function openCreateSshModal() {
+  let days = 30;
+  let gb = 100;
+  let userLimit = 2;
+
+  function draw() {
+    openModal(`
+      <div class="modal-top">
+        <div>
+          <div class="eyebrow">SSH PROVISIONER</div>
+          <div class="modal-title">Create SSH Account</div>
+        </div>
+        <button class="icon-btn" type="button" onclick="closeModal()">✕</button>
+      </div>
+      <form id="createSshForm" class="stack-form">
+        <label class="field-group">
+          <span>USERNAME</span>
+          <input id="sshUserInput" type="text" placeholder="Enter username" required />
+          <span class="field-hint">a-z, A-Z, 0-9, _ - (max 31 chars)</span>
+        </label>
+        <label class="field-group">
+          <span>PASSWORD</span>
+          <input id="sshPassInput" type="text" placeholder="Enter password" required />
+        </label>
+        <div class="stepper-grid">
+          <div class="field-group">
+            <span>DAYS</span>
+            <div class="stepper-box">
+              <button class="stepper-btn" type="button" data-step="days:-1">−</button>
+              <span class="stepper-val">${days}</span>
+              <button class="stepper-btn" type="button" data-step="days:1">+</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <span>GB (0=∞)</span>
+            <div class="stepper-box">
+              <button class="stepper-btn" type="button" data-step="gb:-10">−</button>
+              <span class="stepper-val">${gb}</span>
+              <button class="stepper-btn" type="button" data-step="gb:10">+</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <span>IP LIMIT (0=∞)</span>
+            <div class="stepper-box">
+              <button class="stepper-btn" type="button" data-step="ip:-1">−</button>
+              <span class="stepper-val">${userLimit}</span>
+              <button class="stepper-btn" type="button" data-step="ip:1">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer-row">
+          <button class="btn-dark" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
+          <button class="btn-fire" style="flex:1" type="submit">Create SSH Account</button>
+        </div>
+      </form>
+    `);
+
+    $("#modalBox").querySelectorAll("[data-step]").forEach((btn) => {
+      btn.onclick = () => {
+        const [kind, deltaStr] = btn.dataset.step.split(":");
+        const delta = Number(deltaStr);
+        if (kind === "days") days = Math.max(1, days + delta);
+        if (kind === "gb") gb = Math.max(0, gb + delta);
+        if (kind === "ip") userLimit = Math.max(0, userLimit + delta);
+        draw();
       };
     });
+
+    $("#createSshForm").onsubmit = (e) => {
+      e.preventDefault();
+      const username = $("#sshUserInput").value.trim();
+      const password = $("#sshPassInput").value.trim();
+      if (!username || !password) return;
+      const newAcc = {
+        id: `ssh-${Date.now()}`,
+        username,
+        password,
+        owner: "ismailbugti",
+        host: PANEL_CONFIG.host,
+        wsPath: PANEL_CONFIG.wsPath,
+        days,
+        expiry: formatExpiryDate(days),
+        usedGb: 0,
+        limitGb: gb,
+        userLimit,
+        liveUsers: 0,
+        enabled: true
+      };
+      state.sshAccounts.unshift(newAcc);
+      render();
+      openSshInfoModal(newAcc);
+      showToast(`SSH account ${username} created`);
+    };
   }
 
-  $("btnPalette").onclick = () => {
-    $("paletteWrap").hidden = false;
-    $("paletteInput").value = "";
-    renderPalette("");
-    $("paletteInput").focus();
-  };
-  $("paletteInput").oninput = (e) => renderPalette(e.target.value);
-  $("paletteWrap").onclick = (e) => {
-    if (e.target === $("paletteWrap")) $("paletteWrap").hidden = true;
-  };
-  $("btnMe").onclick = () => {
-    $("app").hidden = true;
-    $("login").hidden = false;
-    toast("Session locked");
-  };
+  draw();
+}
 
-  // Embers & Sidebar Fire
-  const eCan = $("embers"), eCtx = eCan.getContext("2d");
-  const fCan = $("sidebarFire"), fCtx = fCan.getContext("2d");
+function openXrayQrModal(client, activeIndex = 0) {
+  const links = buildXrayLinks(client);
+  const selected = links[activeIndex] || links[0];
 
-  function resize() {
-    eCan.width = window.innerWidth;
-    eCan.height = window.innerHeight;
-    fCan.width = 268;
-    fCan.height = window.innerHeight;
+  openModal(`
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow">XRAY URIS &amp; QR</div>
+        <div class="modal-title">${client.username} · ${client.protocol}</div>
+      </div>
+      <button class="icon-btn" type="button" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="qr-wrap">${renderSimpleQrSvg(selected.uri)}</div>
+    <div style="text-align:center;font-size:12px;color:#ffb86c;font-weight:700;margin-bottom:14px;">
+      ${selected.label}
+    </div>
+
+    ${links
+      .map(
+        (item, idx) => `
+      <div class="uri-card">
+        <div style="min-width:0;flex:1;">
+          <div class="uri-label">${item.label}</div>
+          <div class="uri-preview">${item.uri}</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="icon-square-btn" type="button" title="Show QR" onclick="openXrayQrModalById('${client.id}', ${idx})">▦</button>
+          <button class="icon-square-btn" type="button" title="Copy Link" onclick="copyText('${item.uri}', '${client.protocol} Link')">📋</button>
+        </div>
+      </div>
+    `
+      )
+      .join("")}
+
+    <button class="btn-fire full-width" type="button" onclick="copyText(${JSON.stringify(
+      links.map((l) => l.uri).join("\n")
+    )}, 'All 5 Config Links')">
+      📋 Copy All 5 Config Links
+    </button>
+  `);
+}
+
+window.openXrayQrModalById = (id, idx = 0) => {
+  const found = state.xrayClients.find((c) => c.id === id);
+  if (found) openXrayQrModal(found, idx);
+};
+
+function openCreateXrayModal() {
+  let days = 30;
+  let gb = 100;
+  let userLimit = 2;
+  let protocol = state.xrayProtocol;
+
+  function draw() {
+    openModal(`
+      <div class="modal-top">
+        <div>
+          <div class="eyebrow">XRAY HOT-PROVISION</div>
+          <div class="modal-title">Create ${protocol} Client</div>
+        </div>
+        <button class="icon-btn" type="button" onclick="closeModal()">✕</button>
+      </div>
+      <form id="createXrayForm" class="stack-form">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label class="field-group">
+            <span>USERNAME</span>
+            <input id="xrUserInput" type="text" placeholder="Enter username" required />
+          </label>
+          <label class="field-group">
+            <span>PROTOCOL</span>
+            <select id="xrProtoSelect">
+              <option value="VLESS" ${protocol === "VLESS" ? "selected" : ""}>VLESS</option>
+              <option value="VMESS" ${protocol === "VMESS" ? "selected" : ""}>VMESS</option>
+              <option value="TROJAN" ${protocol === "TROJAN" ? "selected" : ""}>TROJAN</option>
+            </select>
+          </label>
+        </div>
+        <div class="stepper-grid">
+          <div class="field-group">
+            <span>DAYS</span>
+            <div class="stepper-box">
+              <button class="stepper-btn" type="button" data-xstep="days:-1">−</button>
+              <span class="stepper-val">${days}</span>
+              <button class="stepper-btn" type="button" data-xstep="days:1">+</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <span>GB (0=∞)</span>
+            <div class="stepper-box">
+              <button class="stepper-btn" type="button" data-xstep="gb:-10">−</button>
+              <span class="stepper-val">${gb}</span>
+              <button class="stepper-btn" type="button" data-xstep="gb:10">+</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <span>IP LIMIT (0=∞)</span>
+            <div class="stepper-box">
+              <button class="stepper-btn" type="button" data-xstep="ip:-1">−</button>
+              <span class="stepper-val">${userLimit}</span>
+              <button class="stepper-btn" type="button" data-xstep="ip:1">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer-row">
+          <button class="btn-dark" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
+          <button class="btn-fire" style="flex:1" type="submit">Create Client</button>
+        </div>
+      </form>
+    `);
+
+    $("#xrProtoSelect").onchange = (e) => {
+      protocol = e.target.value;
+      draw();
+    };
+
+    $("#modalBox").querySelectorAll("[data-xstep]").forEach((btn) => {
+      btn.onclick = () => {
+        const [kind, deltaStr] = btn.dataset.xstep.split(":");
+        const delta = Number(deltaStr);
+        if (kind === "days") days = Math.max(1, days + delta);
+        if (kind === "gb") gb = Math.max(0, gb + delta);
+        if (kind === "ip") userLimit = Math.max(0, userLimit + delta);
+        draw();
+      };
+    });
+
+    $("#createXrayForm").onsubmit = (e) => {
+      e.preventDefault();
+      const username = $("#xrUserInput").value.trim();
+      if (!username) return;
+      const newClient = {
+        id: `xr-${Date.now()}`,
+        username,
+        protocol,
+        uuid: crypto.randomUUID ? crypto.randomUUID() : `id-${Date.now()}-ismail`,
+        host: PANEL_CONFIG.host,
+        wsPath: `/ismail-${protocol.toLowerCase()}`,
+        days,
+        expiry: formatExpiryDate(days),
+        usedGb: 0,
+        limitGb: gb,
+        userLimit,
+        liveUsers: 0,
+        enabled: true
+      };
+      state.xrayClients.unshift(newClient);
+      render();
+      openXrayQrModal(newClient, 0);
+      showToast(`${protocol} client ${username} created`);
+    };
   }
-  window.addEventListener("resize", resize);
-  resize();
 
-  const sparks = Array.from({ length: 35 }, () => ({
-    x: Math.random() * eCan.width,
-    y: Math.random() * eCan.height,
-    r: Math.random() * 2 + 0.6,
-    vy: -(Math.random() * 0.8 + 0.25),
-    a: Math.random() * 0.65 + 0.2
-  }));
+  draw();
+}
 
-  const tongues = Array.from({ length: 70 }, () => ({
-    x: Math.random() * 268,
-    y: fCan.height + Math.random() * 140,
-    r: Math.random() * 22 + 10,
-    vy: -(Math.random() * 2.6 + 1.4),
-    life: Math.random()
-  }));
+function renderSshTab() {
+  const q = state.searchQuery.toLowerCase();
+  const list = state.sshAccounts.filter(
+    (a) => a.username.toLowerCase().includes(q) || a.owner.toLowerCase().includes(q)
+  );
+  const totalLive = list.reduce((sum, a) => sum + (a.enabled ? a.liveUsers : 0), 0);
 
-  function loop() {
-    eCtx.clearRect(0, 0, eCan.width, eCan.height);
-    for (const s of sparks) {
-      s.y += s.vy;
-      if (s.y < -10) { s.y = eCan.height + 10; s.x = Math.random() * eCan.width; }
-      eCtx.beginPath();
-      eCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      eCtx.fillStyle = `rgba(255, 130, 20, ${s.a})`;
-      eCtx.fill();
+  return `
+    <div class="eyebrow">SSH · WS · SSL</div>
+    <h1 class="page-title">SSH Accounts</h1>
+    <p class="page-subtitle">Direct (22, 109, 143) · SSL (443) · WebSocket (80/443 → ${PANEL_CONFIG.wsPath})</p>
+
+    <div class="action-row">
+      <button class="btn-dark" type="button" onclick="showToast('Connected IPs: ${totalLive}')">📶 Connected IPs (${totalLive})</button>
+      <button class="btn-dark" type="button" onclick="showToast('Live SSH Users: ${totalLive}')">◎ Live Users (${totalLive})</button>
+    </div>
+
+    <button class="btn-fire full-width" type="button" id="openCreateSshBtn">+ Create SSH Account</button>
+
+    <div style="margin-top:14px;">
+      <input class="search-input" type="search" placeholder="🔍 Search SSH account..." value="${state.searchQuery}" id="searchInput" />
+    </div>
+
+    <div class="live-strip">
+      <span class="dot-amber"></span>
+      <span>${list.length} accounts · live 2s</span>
+    </div>
+
+    ${list
+      .map((acc) => {
+        const pct = acc.limitGb > 0 ? Math.min(100, Math.round((acc.usedGb / acc.limitGb) * 100)) : 12;
+        const statusBadge = !acc.enabled
+          ? `<span class="pill-offline">disabled</span>`
+          : acc.liveUsers > 0
+          ? `<span class="pill-online">${acc.liveUsers} online</span>`
+          : `<span class="pill-offline">offline</span>`;
+        return `
+          <article class="account-card">
+            <div class="card-head">
+              <div class="hex-avatar ${acc.liveUsers > 0 ? "hot" : ""}">${acc.username.slice(0, 1).toUpperCase()}</div>
+              <div style="flex:1;min-width:0;">
+                <div class="card-title-row">
+                  <span class="acct-name">${acc.username}</span>
+                  ${statusBadge}
+                </div>
+                <div class="card-meta">owner ${acc.owner} · exp ${acc.expiry} (${acc.days}d)</div>
+              </div>
+            </div>
+
+            <div class="quota-block">
+              <div class="quota-labels">
+                <span>DATA QUOTA</span>
+                <span>${acc.usedGb.toFixed(2)} GB / ${acc.limitGb === 0 ? "∞ GB" : acc.limitGb + " GB"}</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+
+            <div class="stat-pair">
+              <div class="stat-box">
+                <div class="stat-box-label">IP / USER LIMIT</div>
+                <div class="stat-box-val">${acc.userLimit === 0 ? "∞ Users" : acc.userLimit + " Users"}</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-label">LIVE USERS</div>
+                <div class="stat-box-val">${acc.liveUsers}</div>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-primary-pill" type="button" onclick="openSshInfoById('${acc.id}')">Info</button>
+              <button class="btn-secondary-pill" type="button" onclick="toggleSshById('${acc.id}')">${acc.enabled ? "⏻ Disable" : "⏻ Enable"}</button>
+              <button class="icon-square-btn" type="button" title="Copy Info" onclick="copySshById('${acc.id}')">✎</button>
+              <button class="icon-square-btn" type="button" title="Delete" onclick="deleteSshById('${acc.id}')">🗑</button>
+            </div>
+          </article>
+        `;
+      })
+      .join("")}
+  `;
+}
+
+function renderXrayTab() {
+  const q = state.searchQuery.toLowerCase();
+  const list = state.xrayClients.filter(
+    (c) => c.protocol === state.xrayProtocol && c.username.toLowerCase().includes(q)
+  );
+  const totalLive = list.reduce((sum, c) => sum + (c.enabled ? c.liveUsers : 0), 0);
+
+  return `
+    <div class="eyebrow">XRAY CORE</div>
+    <h1 class="page-title">Xray Accounts</h1>
+    <p class="page-subtitle">Zero-downtime VLESS · VMess · Trojan over WS, gRPC &amp; XHTTP on 80 / 443</p>
+
+    <div class="action-row">
+      <button class="btn-dark" type="button" onclick="showToast('Connected Xray IPs: ${totalLive}')">📶 Connected IPs (${totalLive})</button>
+      <button class="btn-dark" type="button" onclick="showToast('Live Xray Users: ${totalLive}')">◎ Live Users (${totalLive})</button>
+    </div>
+
+    <button class="btn-fire full-width" type="button" id="openCreateXrayBtn">+ Create ${state.xrayProtocol}</button>
+
+    <div class="proto-tabs">
+      ${["VLESS", "VMESS", "TROJAN"]
+        .map(
+          (p) =>
+            `<button class="proto-tab ${state.xrayProtocol === p ? "active" : ""}" type="button" data-proto="${p}">${p}</button>`
+        )
+        .join("")}
+    </div>
+
+    <input class="search-input" type="search" placeholder="🔍 Search ${state.xrayProtocol} client..." value="${state.searchQuery}" id="searchInput" />
+
+    <div class="live-strip">
+      <span class="dot-amber"></span>
+      <span>${list.length} clients · live 2s</span>
+    </div>
+
+    ${
+      list.length === 0
+        ? `<div class="account-card"><p class="page-subtitle" style="margin:0;">No ${state.xrayProtocol} clients yet. Click "+ Create ${state.xrayProtocol}" to add one.</p></div>`
+        : list
+            .map((c) => {
+              const pct = c.limitGb > 0 ? Math.min(100, Math.round((c.usedGb / c.limitGb) * 100)) : 10;
+              return `
+          <article class="account-card">
+            <div class="card-head">
+              <div class="hex-avatar ${c.liveUsers > 0 ? "hot" : ""}">${c.username.slice(0, 1).toUpperCase()}</div>
+              <div style="flex:1;min-width:0;">
+                <div class="card-title-row">
+                  <span class="acct-name">${c.username}</span>
+                  <span class="pill-offline">${c.enabled ? "offline" : "disabled"}</span>
+                </div>
+                <div class="card-meta">${c.protocol} · cap ${c.userLimit === 0 ? "∞" : c.userLimit} Users · exp ${c.expiry}</div>
+                <div class="uuid-line">
+                  <span>${c.uuid.slice(0, 22)}...</span>
+                  <button class="mini-copy-btn" type="button" onclick="copyText('${c.uuid}', 'UUID')">📋</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quota-block">
+              <div class="quota-labels">
+                <span>TRAFFIC</span>
+                <span>${c.usedGb.toFixed(2)} GB / ${c.limitGb === 0 ? "∞ GB" : c.limitGb + " GB"}</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+
+            <div class="stat-pair-3">
+              <div class="stat-box">
+                <div class="stat-box-label">LIVE USERS</div>
+                <div class="stat-box-val">${c.liveUsers}</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-label">WS PATH</div>
+                <div class="stat-box-val">${c.wsPath}</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-label">EXPIRY</div>
+                <div class="stat-box-val">${c.days}d</div>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-primary-pill" type="button" onclick="openXrayQrModalById('${c.id}', 0)">▦ Links &amp; QR</button>
+              <button class="btn-secondary-pill" type="button" onclick="toggleXrayById('${c.id}')">${c.enabled ? "⏻ Disable" : "⏻ Enable"}</button>
+              <button class="icon-square-btn" type="button" title="Copy All Links" onclick="copyAllXrayById('${c.id}')">✎</button>
+              <button class="icon-square-btn" type="button" title="Delete" onclick="deleteXrayById('${c.id}')">🗑</button>
+            </div>
+          </article>
+        `;
+            })
+            .join("")
     }
+  `;
+}
 
-    fCtx.clearRect(0, 0, fCan.width, fCan.height);
-    fCtx.globalCompositeOperation = "lighter";
-    for (const t of tongues) {
-      t.y += t.vy;
-      t.x += Math.sin(t.y * 0.03) * 0.8;
-      t.life -= 0.008;
-      if (t.life <= 0 || t.y < fCan.height * 0.22) {
-        t.x = Math.random() * fCan.width;
-        t.y = fCan.height + 12;
-        t.life = 1;
+function renderSummaryTab(title, subtitle) {
+  return `
+    <div class="eyebrow">${PANEL_CONFIG.brand}</div>
+    <h1 class="page-title">${title}</h1>
+    <p class="page-subtitle">${subtitle}</p>
+    <div class="account-card">
+      <div class="stat-pair">
+        <div class="stat-box">
+          <div class="stat-box-label">PANEL OWNER</div>
+          <div class="stat-box-val">${PANEL_CONFIG.owner}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">HOST / DOMAIN</div>
+          <div class="stat-box-val">${PANEL_CONFIG.host}</div>
+        </div>
+      </div>
+      <div class="stat-pair">
+        <div class="stat-box">
+          <div class="stat-box-label">SSH ACCOUNTS</div>
+          <div class="stat-box-val">${state.sshAccounts.length} Active</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">XRAY CLIENTS</div>
+          <div class="stat-box-val">${state.xrayClients.length} Active</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  const main = $("#mainContent");
+  if (state.activeTab === "ssh") {
+    main.innerHTML = renderSshTab();
+    $("#openCreateSshBtn").onclick = openCreateSshModal;
+  } else if (state.activeTab === "xray") {
+    main.innerHTML = renderXrayTab();
+    $("#openCreateXrayBtn").onclick = openCreateXrayModal;
+    main.querySelectorAll("[data-proto]").forEach((btn) => {
+      btn.onclick = () => {
+        state.xrayProtocol = btn.dataset.proto;
+        render();
+      };
+    });
+  } else {
+    main.innerHTML = renderSummaryTab(
+      state.activeTab.toUpperCase(),
+      `Module ready inside ${PANEL_CONFIG.brand} (${PANEL_CONFIG.owner}).`
+    );
+  }
+
+  const searchEl = $("#searchInput");
+  if (searchEl) {
+    searchEl.oninput = (e) => {
+      state.searchQuery = e.target.value;
+      render();
+      const nextSearch = $("#searchInput");
+      if (nextSearch) {
+        nextSearch.focus();
+        nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length);
       }
-      const g = fCtx.createRadialGradient(t.x, t.y, 1, t.x, t.y, t.r);
-      g.addColorStop(0, `rgba(255, 220, 70, ${t.life * 0.45})`);
-      g.addColorStop(0.55, `rgba(255, 85, 0, ${t.life * 0.28})`);
-      g.addColorStop(1, "rgba(255, 20, 0, 0)");
-      fCtx.fillStyle = g;
-      fCtx.beginPath();
-      fCtx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
-      fCtx.fill();
-    }
-    fCtx.globalCompositeOperation = "source-over";
-    requestAnimationFrame(loop);
+    };
   }
-  loop();
-})();
+}
+
+window.openSshInfoById = (id) => {
+  const acc = state.sshAccounts.find((a) => a.id === id);
+  if (acc) openSshInfoModal(acc);
+};
+window.toggleSshById = (id) => {
+  const acc = state.sshAccounts.find((a) => a.id === id);
+  if (acc) {
+    acc.enabled = !acc.enabled;
+    render();
+  }
+};
+window.copySshById = (id) => {
+  const acc = state.sshAccounts.find((a) => a.id === id);
+  if (acc) copyText(buildSshFullInfo(acc), "Full SSH Account");
+};
+window.deleteSshById = (id) => {
+  state.sshAccounts = state.sshAccounts.filter((a) => a.id !== id);
+  render();
+  showToast("SSH account deleted");
+};
+window.toggleXrayById = (id) => {
+  const c = state.xrayClients.find((x) => x.id === id);
+  if (c) {
+    c.enabled = !c.enabled;
+    render();
+  }
+};
+window.copyAllXrayById = (id) => {
+  const c = state.xrayClients.find((x) => x.id === id);
+  if (c) copyText(buildXrayLinks(c).map((l) => l.uri).join("\n"), "All Config Links");
+};
+window.deleteXrayById = (id) => {
+  state.xrayClients = state.xrayClients.filter((x) => x.id !== id);
+  render();
+  showToast("Xray client deleted");
+};
+
+function initEmbers() {
+  const canvas = $("#emberCanvas");
+  const ctx = canvas.getContext("2d");
+  let w = (canvas.width = window.innerWidth);
+  let h = (canvas.height = window.innerHeight);
+  window.addEventListener("resize", () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+  const sparks = Array.from({ length: 28 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: 1.2 + Math.random() * 2.2,
+    vy: 0.35 + Math.random() * 0.9,
+    a: 0.25 + Math.random() * 0.65
+  }));
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    for (const s of sparks) {
+      s.y -= s.vy;
+      if (s.y < -10) {
+        s.y = h + 10;
+        s.x = Math.random() * w;
+      }
+      ctx.fillStyle = `rgba(255, 125, 25, ${s.a})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+$("#loginForm").onsubmit = (e) => {
+  e.preventDefault();
+  $("#loginView").classList.add("hidden");
+  $("#appShell").classList.remove("hidden");
+  render();
+};
+
+const drawer = $("#sideDrawer");
+const backdrop = $("#drawerBackdrop");
+function setDrawer(open) {
+  drawer.classList.toggle("open", open);
+  backdrop.classList.toggle("hidden", !open);
+}
+$("#menuToggleBtn").onclick = () => setDrawer(true);
+$("#closeDrawerBtn").onclick = () => setDrawer(false);
+backdrop.onclick = () => setDrawer(false);
+$("#modalBackdrop").onclick = (e) => {
+  if (e.target.id === "modalBackdrop") closeModal();
+};
+
+document.querySelectorAll(".nav-item").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+    btn.classList.add("active");
+    state.activeTab = btn.dataset.tab;
+    state.searchQuery = "";
+    setDrawer(false);
+    render();
+  };
+});
+
+initEmbers();
+render();
