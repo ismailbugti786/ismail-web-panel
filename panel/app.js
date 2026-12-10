@@ -12,17 +12,18 @@
     admins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00f5d4" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-    bolt: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#a855f7"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#c084fc"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
     send: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     copy: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     power: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>',
     edit: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     trash: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
     qrGrid: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
-    signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#00f5d4" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
-    pulse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#a855f7" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>',
-    refresh: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>'
+    signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
+    pulse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#c084fc" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>',
+    refresh: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>',
+    link: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
   };
 
   if (!document.getElementById("ismail-pro-styles")) {
@@ -32,51 +33,51 @@
       #sheetWrap{overflow-y:auto;padding:16px}
       #sheet{max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
       .ip-pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:rgba(16,14,34,.9);border:1px solid rgba(56,189,248,.28);color:#f8fafc;font-size:13px;font-weight:600;cursor:pointer}
-      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#38bdf8 48%,#a855f7 100%);color:#05060d;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(56,189,248,.3);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:13px;background:rgba(18,22,48,.86);border:1px solid rgba(148,163,184,.2);color:#f8fafc;font-size:13px;font-weight:600;cursor:pointer}
+      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:15px;background:linear-gradient(135deg,#22d3ee 0%,#6366f1 52%,#c084fc 100%);color:#060814;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(99,102,241,.32);display:inline-flex;align-items:center;justify-content:center;gap:8px}
       .ip-proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-      .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(16,14,34,.9);color:#a5b4fc;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer}
-      .ip-proto-btn.on{background:linear-gradient(135deg,#00f5d4,#a855f7);color:#05060d;border-color:transparent}
-      .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(56,189,248,.24);background:rgba(8,7,18,.95);color:#f8fafc;font-size:14px;outline:none;margin-top:12px}
-      .ip-search:focus{border-color:#00f5d4;box-shadow:0 0 0 3px rgba(0,245,212,.14)}
-      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(0,245,212,.1);border:1px solid rgba(0,245,212,.28);color:#5eead4;font-size:12px;font-weight:700;margin:12px 0 16px}
-      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#00f5d4}
-      .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(18,15,38,.9),rgba(9,8,20,.96));border:1px solid rgba(56,189,248,.28);border-radius:20px;padding:18px 16px;margin-bottom:15px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42)}
-      .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:30px;height:30px;border-right:3px solid #00f5d4;border-bottom:3px solid #ff2a85;border-bottom-right-radius:20px;pointer-events:none}
+      .ip-proto-btn{padding:11px 8px;border-radius:13px;border:1px solid rgba(255,255,255,.08);background:rgba(18,22,48,.88);color:#b8c4e8;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer}
+      .ip-proto-btn.on{background:linear-gradient(135deg,#22d3ee,#6366f1);color:#060814;border-color:transparent}
+      .ip-search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(148,163,184,.22);background:rgba(9,11,26,.92);color:#f8fafc;font-size:14px;outline:none;margin-top:12px}
+      .ip-search:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.28);color:#6ee7b7;font-size:12px;font-weight:700;margin:12px 0 16px}
+      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#34d399}
+      .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(19,23,50,.86),rgba(10,12,28,.95));backdrop-filter:blur(12px);border:1px solid rgba(99,102,241,.28);border-radius:22px;padding:18px 16px;margin-bottom:15px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+      .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:28px;height:28px;border-right:2.5px solid #22d3ee;border-bottom:2.5px solid #c084fc;border-bottom-right-radius:22px;pointer-events:none}
       .ip-card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
-      .ip-hex{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:16px;color:#f8fafc;background:#1d1938;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
-      .ip-hex.hot{background:linear-gradient(135deg,#00f5d4,#a855f7);color:#05060d}
+      .ip-hex{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:16px;color:#f8fafc;background:#1d2346;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
+      .ip-hex.hot{background:linear-gradient(135deg,#22d3ee,#6366f1);color:#060814}
       .ip-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
       .ip-uname{font-size:17px;font-weight:800;color:#fff}
       .ip-tag-off{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:#94a3b8}
-      .ip-tag-on{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(0,245,212,.16);color:#00f5d4;font-weight:700}
-      .ip-sub-meta{font-size:12px;color:#a5b4fc;margin-top:3px}
+      .ip-tag-on{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(52,211,153,.16);color:#34d399;font-weight:700}
+      .ip-sub-meta{font-size:12px;color:#b8c4e8;margin-top:3px}
       .ip-uuid-row{display:flex;align-items:center;gap:8px;font-family:monospace;font-size:12px;color:#cbd5e1;margin-top:5px}
-      .ip-quota-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.7px;margin-bottom:6px}
-      .ip-bar-bg{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
-      .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#38bdf8,#a855f7,#ff2a85)}
-      .ip-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-      .ip-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-      .ip-mini-box{background:rgba(7,6,16,.9);border:1px solid rgba(168,85,247,.2);border-radius:12px;padding:10px 11px}
-      .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#a5b4fc;margin-bottom:3px}
+      .ip-quota-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.6px;margin-bottom:6px}
+      .ip-bar-bg{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
+      .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#22d3ee,#6366f1,#c084fc)}
+      .ip-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+      .ip-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+      .ip-mini-box{background:rgba(8,10,24,.9);border:1px solid rgba(148,163,184,.16);border-radius:13px;padding:10px 11px}
+      .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#b8c4e8;margin-bottom:3px}
       .ip-mini-val{font-size:13px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .ip-btn-row{display:flex;align-items:center;gap:8px}
-      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:11px;background:linear-gradient(135deg,#00f5d4,#38bdf8);color:#05060d;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,42,133,.34);background:rgba(34,12,28,.92);color:#ff85b8;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-      .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(56,189,248,.24);background:rgba(19,16,38,.94);color:#cbd5e1;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
-      .ip-sq-btn:hover{border-color:#00f5d4;color:#fff}
+      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#060814;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:12px;border:1px solid rgba(251,113,133,.34);background:rgba(44,14,28,.9);color:#fda4af;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-sq-btn{width:38px;height:38px;border-radius:12px;border:1px solid rgba(148,163,184,.2);background:rgba(20,24,52,.92);color:#cbd5e1;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
+      .ip-sq-btn:hover{border-color:#22d3ee;color:#fff}
       .ip-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0;align-items:end}
       .ip-step-grid .field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:100%}
-      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(7,6,16,.95);border:1px solid rgba(56,189,248,.24);border-radius:11px;padding:7px 6px;min-height:40px}
-      .ip-step-btn{width:26px;height:26px;border:none;border-radius:7px;background:rgba(0,245,212,.16);color:#00f5d4;font-weight:800;font-size:15px;cursor:pointer}
-      .ip-info-hero{background:linear-gradient(135deg,#00f5d4,#38bdf8,#a855f7);border-radius:13px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#05060d;font-weight:800;margin:4px 0}
+      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(8,10,24,.95);border:1px solid rgba(148,163,184,.22);border-radius:12px;padding:7px 6px;min-height:40px}
+      .ip-step-btn{width:26px;height:26px;border:none;border-radius:8px;background:rgba(34,211,238,.16);color:#22d3ee;font-weight:800;font-size:15px;cursor:pointer}
+      .ip-info-hero{background:linear-gradient(135deg,#22d3ee,#6366f1,#c084fc);border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#060814;font-weight:800;margin:4px 0}
       .ip-kv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:13px}
-      .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#a5b4fc}
+      .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#b8c4e8}
       .ip-kv-val-wrap{display:inline-flex;align-items:center;gap:8px}
-      .ip-payload{background:#070614;border:1px solid rgba(56,189,248,.24);border-radius:11px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#67e8f9;word-break:break-all;margin:4px 0}
+      .ip-payload{background:#080a18;border:1px solid rgba(148,163,184,.22);border-radius:12px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#67e8f9;word-break:break-all;margin:4px 0}
       .ip-qr-box{background:#fff;padding:10px;border-radius:14px;width:180px;height:180px;margin:4px auto;display:grid;place-items:center}
-      .ip-uri-item{background:rgba(10,9,24,.95);border:1px solid rgba(168,85,247,.24);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-      .ip-banner-box{background:#070614;border:1px dashed rgba(0,245,212,.35);border-radius:12px;padding:10px 12px;font-family:monospace;font-size:12px;color:#5eead4}
+      .ip-uri-item{background:rgba(11,13,30,.95);border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .ip-banner-box{background:#080a18;border:1px dashed rgba(34,211,238,.35);border-radius:13px;padding:10px 12px;font-family:monospace;font-size:12px;color:#6ee7b7}
     `;
     document.head.appendChild(st);
   }
@@ -126,7 +127,7 @@
     sshUsers: [],
     xrayUsers: [],
     logs: [
-      "[CORE] ISMAIL WEBPANEL v5.1 initialized",
+      "[CORE] ISMAIL WEBPANEL v6.0 initialized",
       "[SSH] 0 SSH accounts active",
       "[XRAY] 0 Xray accounts active"
     ]
@@ -168,6 +169,32 @@
     return d.toISOString().slice(0, 10);
   }
 
+  function getSubLink(type, key) {
+    const base = `${window.location.origin}${window.location.pathname}`;
+    return `${base}#sub/${type}/${encodeURIComponent(key)}`;
+  }
+  window.getSubLink = getSubLink;
+
+  function getUsageStats(usedGb, limitGb) {
+    const used = Number(usedGb || 0);
+    if (!limitGb || limitGb <= 0) {
+      return {
+        usedText: `${used.toFixed(2)} GB`,
+        remText: "Unlimited (∞)",
+        totalText: "∞ GB",
+        pct: 12
+      };
+    }
+    const rem = Math.max(0, limitGb - used);
+    const pct = Math.min(100, Math.round((used / limitGb) * 100));
+    return {
+      usedText: `${used.toFixed(2)} GB`,
+      remText: `${rem.toFixed(2)} GB`,
+      totalText: `${limitGb} GB`,
+      pct
+    };
+  }
+
   function getSshPayload() {
     const path = state.settings.wsPath || "/ismail";
     const host = state.settings.host || "mr.ismailbugti.ggff.net";
@@ -177,14 +204,18 @@
   function getSshFullText(u) {
     const path = state.settings.wsPath || "/ismail";
     const host = state.settings.host || "mr.ismailbugti.ggff.net";
+    const st = getUsageStats(u.usedGb, u.limitGb);
     return [
       `=== ${state.settings.title} — SSH ACCOUNT ===`,
       `USERNAME: ${u.user}`,
       `PASSWORD: ${u.pass}`,
       `HOST / SNI: ${host}`,
       `EXPIRY: ${u.expiry} (${u.days}d)`,
-      `GB LIMIT: ${u.limitGb === 0 ? "Unlimited" : u.limitGb + " GB"}`,
+      `USED GB: ${st.usedText}`,
+      `REMAINING GB: ${st.remText}`,
+      `TOTAL QUOTA: ${st.totalText}`,
       `IP / USER LIMIT: ${u.limit === 0 ? "Unlimited" : u.limit + " Users"}`,
+      `SUBSCRIPTION LINK: ${getSubLink("ssh", u.user)}`,
       `SSH DIRECT: 22, 109, 143`,
       `SSH SSL: 443`,
       `SSH WS: 80 -> ${path}`,
@@ -251,11 +282,122 @@
         } else {
           on = (((h >>> ((r * n + c) % 24)) ^ (r * 11 + c * 17)) & 1) === 1;
         }
-        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#06050e"/>`);
+        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#070814"/>`);
       }
     }
     return `<svg viewBox="0 0 ${n} ${n}" width="156" height="156" shape-rendering="crispEdges">${rects.join("")}</svg>`;
   }
+
+  /* ═════════════ SUBSCRIPTION PAGE RENDERER ═════════════ */
+  function renderSubscriptionPage() {
+    const h = window.location.hash || "";
+    const match = h.match(/^#sub\/(ssh|xray)\/(.+)$/);
+    const subEl = $("subView");
+    if (!match) {
+      subEl.hidden = true;
+      return false;
+    }
+
+    const type = match[1];
+    const key = decodeURIComponent(match[2]);
+    let account = null;
+
+    if (type === "ssh") {
+      account = state.sshUsers.find((u) => u.user === key);
+    } else {
+      account = state.xrayUsers.find((x) => x.name === key || x.uuid === key);
+    }
+
+    $("login").hidden = true;
+    $("app").hidden = true;
+    subEl.hidden = false;
+
+    if (!account) {
+      subEl.innerHTML = `
+        <div class="sub-card">
+          <div class="kicker">SUBSCRIPTION PORTAL</div>
+          <h2 style="font-family:var(--font-display)">Account Not Found</h2>
+          <p class="tiny muted">Subscription key "${key}" is not found in current session.</p>
+          <button class="btn btn-flame" type="button" onclick="window.location.hash='';location.reload()">Back to Panel</button>
+        </div>
+      `;
+      return true;
+    }
+
+    const name = type === "ssh" ? account.user : account.name;
+    const st = getUsageStats(account.usedGb, account.limitGb);
+    const subUrl = getSubLink(type, name);
+    const extraHtml = type === "xray"
+      ? buildXrayConfigs(account).slice(0, 2).map((c) => `
+          <div class="ip-uri-item">
+            <div style="min-width:0;flex:1">
+              <div style="font-size:12px;font-weight:700">${c.label}</div>
+              <div class="mono tiny muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.uri}</div>
+            </div>
+            <button class="ip-sq-btn" type="button" onclick="copyText('${c.uri}','Config Link')">${ICONS.copy}</button>
+          </div>
+        `).join("")
+      : `<div class="ip-payload">${getSshPayload()}</div>`;
+
+    subEl.innerHTML = `
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="kicker">${state.settings.title} · SUBSCRIPTION</div>
+            <h2 style="font-family:var(--font-display);font-size:1.45rem">${name}</h2>
+          </div>
+          <span class="${account.status === "ACTIVE" ? "ip-tag-on" : "ip-tag-off"}">${account.status}</span>
+        </div>
+
+        <div class="sub-hero-stats">
+          <div class="sub-stat-box">
+            <div class="ip-mini-lbl">USED GB</div>
+            <div class="sub-stat-num" style="color:#22d3ee">${st.usedText}</div>
+          </div>
+          <div class="sub-stat-box">
+            <div class="ip-mini-lbl">REMAINING GB</div>
+            <div class="sub-stat-num" style="color:#34d399">${st.remText}</div>
+          </div>
+          <div class="sub-stat-box">
+            <div class="ip-mini-lbl">TOTAL QUOTA</div>
+            <div class="sub-stat-num">${st.totalText}</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="ip-quota-hdr">
+            <span class="muted">DATA USAGE</span>
+            <span>${st.pct}% USED</span>
+          </div>
+          <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${st.pct}%"></div></div>
+        </div>
+
+        <div class="ip-grid-2">
+          <div class="ip-mini-box">
+            <div class="ip-mini-lbl">EXPIRY DATE</div>
+            <div class="ip-mini-val">${account.expiry} (${account.days}d)</div>
+          </div>
+          <div class="ip-mini-box">
+            <div class="ip-mini-lbl">PROTOCOL / HOST</div>
+            <div class="ip-mini-val">${type === "ssh" ? "SSH · WS · SSL" : account.proto}</div>
+          </div>
+        </div>
+
+        <div class="kicker" style="margin-top:2px">${type === "ssh" ? "SSH PAYLOAD" : "QUICK CONFIG LINKS"}</div>
+        ${extraHtml}
+
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button class="btn" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.copy} Copy Sub Link</button>
+          <button class="btn btn-flame" style="flex:1" type="button" onclick="window.location.hash='';location.reload()">Open Admin Deck</button>
+        </div>
+      </div>
+    `;
+    return true;
+  }
+
+  window.addEventListener("hashchange", () => {
+    renderSubscriptionPage();
+  });
 
   setInterval(() => {
     $("hudClock").textContent = new Date().toTimeString().split(" ")[0];
@@ -341,6 +483,46 @@
     if (e.target === $("sheetWrap")) closeModal();
   };
 
+  window.openSubModal = (type, key) => {
+    const subUrl = getSubLink(type, key);
+    const account = type === "ssh"
+      ? state.sshUsers.find((u) => u.user === key)
+      : state.xrayUsers.find((x) => x.name === key);
+    const st = account ? getUsageStats(account.usedGb, account.limitGb) : { usedText: "0.00 GB", remText: "0.00 GB", totalText: "0 GB", pct: 0 };
+
+    openModal(`
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div class="kicker">USER SUBSCRIPTION LINK</div>
+          <h3 style="font-family:var(--font-display);margin:2px 0 0">${key} (${type.toUpperCase()})</h3>
+        </div>
+        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
+      </div>
+
+      <div class="sub-hero-stats">
+        <div class="sub-stat-box">
+          <div class="ip-mini-lbl">USED</div>
+          <div class="sub-stat-num" style="color:#22d3ee">${st.usedText}</div>
+        </div>
+        <div class="sub-stat-box">
+          <div class="ip-mini-lbl">LEFT</div>
+          <div class="sub-stat-num" style="color:#34d399">${st.remText}</div>
+        </div>
+        <div class="sub-stat-box">
+          <div class="ip-mini-lbl">QUOTA</div>
+          <div class="sub-stat-num">${st.totalText}</div>
+        </div>
+      </div>
+
+      <div class="ip-payload">${subUrl}</div>
+
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="btn" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.copy} Copy Link</button>
+        <button class="btn btn-flame" style="flex:1" type="button" onclick="closeModal();window.location.hash='#sub/${type}/${encodeURIComponent(key)}';renderSubscriptionPage()">Preview Page</button>
+      </div>
+    `);
+  };
+
   window.resetSshQuota = (idx) => {
     const u = state.sshUsers[idx];
     if (!u) return;
@@ -366,6 +548,8 @@
     const host = state.settings.host || "mr.ismailbugti.ggff.net";
     const path = state.settings.wsPath || "/ismail";
     const payload = getSshPayload();
+    const st = getUsageStats(u.usedGb, u.limitGb);
+    const subUrl = getSubLink("ssh", u.user);
 
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
@@ -399,8 +583,12 @@
           <span>${u.expiry} (${u.days}d)</span>
         </div>
         <div class="ip-kv">
-          <span class="ip-kv-k">USED / LIMIT</span>
-          <span><b>${Number(u.usedGb).toFixed(2)} / ${u.limitGb === 0 ? "∞ GB" : u.limitGb + " GB"} · ${u.limit === 0 ? "∞ Users" : u.limit + " Users"}</b></span>
+          <span class="ip-kv-k">USED / LEFT</span>
+          <span><b>${st.usedText} used · ${st.remText} left</b></span>
+        </div>
+        <div class="ip-kv">
+          <span class="ip-kv-k">SUB LINK</span>
+          <span class="ip-kv-val-wrap"><button class="btn sm" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.link} Copy Sub</button></span>
         </div>
       </div>
 
@@ -571,22 +759,23 @@
     if (!x) return;
     const configs = buildXrayConfigs(x);
     const active = configs[linkIdx] || configs[0];
+    const subUrl = getSubLink("xray", x.name);
 
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div>
-          <div class="kicker">XRAY URIS &amp; QR</div>
+          <div class="kicker">XRAY URIS, SUB &amp; QR</div>
           <h3 style="font-family:var(--font-display);margin:2px 0 0">${x.name} · ${x.proto}</h3>
         </div>
         <button class="ip-sq-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
 
       <div class="ip-qr-box">${makeQrSvg(active.uri)}</div>
-      <div style="text-align:center;font-size:12px;color:#00f5d4;font-weight:700">${active.label}</div>
+      <div style="text-align:center;font-size:12px;color:#22d3ee;font-weight:700">${active.label}</div>
 
       <div style="display:flex;gap:8px">
+        <button class="btn sm" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.link} Copy Sub Link</button>
         <button class="btn sm" style="flex:1" type="button" onclick="rotateXrayUuid(${idx})">${ICONS.refresh} Rotate UUID</button>
-        <button class="btn sm" style="flex:1" type="button" onclick="copyText('${x.uuid}','UUID')">${ICONS.copy} Copy UUID</button>
       </div>
 
       ${configs.map((cfg, i) => `
@@ -832,10 +1021,10 @@
     ctx.clearRect(0, 0, 240, 240);
 
     const rings = [
-      { r: 102, color: "#00f5d4", frac: Math.min(0.95, 0.22 + state.cpu / 100) },
-      { r: 88, color: "#38bdf8", frac: Math.min(0.95, 0.2 + state.memPct / 100) },
-      { r: 74, color: "#a855f7", frac: 0.28 },
-      { r: 60, color: "#ff2a85", frac: 0.18 }
+      { r: 102, color: "#22d3ee", frac: Math.min(0.95, 0.22 + state.cpu / 100) },
+      { r: 88, color: "#6366f1", frac: Math.min(0.95, 0.2 + state.memPct / 100) },
+      { r: 74, color: "#c084fc", frac: 0.28 },
+      { r: 60, color: "#f472b6", frac: 0.18 }
     ];
 
     rings.forEach((rg, idx) => {
@@ -964,7 +1153,7 @@
 
       bh.innerHTML = `
         <div>
-          <div class="kicker">SSH · WS · SSL</div>
+          <div class="kicker">SSH · WS · SSL · SUBSCRIPTION</div>
           <div class="bay-title">SSH Accounts</div>
           <div class="bay-sub">Direct (22, 109, 143) · SSL (443) · WebSocket (80/443 → ${state.settings.wsPath || "/ismail"})</div>
         </div>
@@ -988,7 +1177,7 @@
         ${filtered.length === 0 ? `
           <div class="ip-acct-card"><div class="muted tiny">No SSH accounts yet (0). Tap "+ Create SSH Account" to add one.</div></div>
         ` : filtered.map(({ u, idx }) => {
-          const pct = u.limitGb > 0 ? Math.min(100, Math.round((u.usedGb / u.limitGb) * 100)) : 10;
+          const st = getUsageStats(u.usedGb, u.limitGb);
           const badge = u.status !== "ACTIVE"
             ? `<span class="ip-tag-off">disabled</span>`
             : u.liveUsers > 0
@@ -1008,10 +1197,10 @@
               </div>
 
               <div class="ip-quota-hdr">
-                <span class="muted">DATA QUOTA</span>
-                <span>${Number(u.usedGb || 0).toFixed(2)} GB / ${u.limitGb === 0 ? "∞ GB" : u.limitGb + " GB"}</span>
+                <span class="muted">USED: ${st.usedText} · LEFT: ${st.remText}</span>
+                <span>${st.usedText} / ${st.totalText}</span>
               </div>
-              <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${pct}%"></div></div>
+              <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${st.pct}%"></div></div>
 
               <div class="ip-grid-2">
                 <div class="ip-mini-box">
@@ -1019,14 +1208,15 @@
                   <div class="ip-mini-val">${u.limit === 0 ? "∞ Users" : u.limit + " Users"}</div>
                 </div>
                 <div class="ip-mini-box">
-                  <div class="ip-mini-lbl">LIVE USERS</div>
-                  <div class="ip-mini-val">${u.liveUsers || 0}</div>
+                  <div class="ip-mini-lbl">REMAINING GB</div>
+                  <div class="ip-mini-val">${st.remText}</div>
                 </div>
               </div>
 
               <div style="display:flex;gap:8px;margin-bottom:10px">
+                <button class="btn sm" style="flex:1" type="button" onclick="openSubModal('ssh','${u.user}')">${ICONS.link} Sub Link</button>
                 <button class="btn sm" style="flex:1" type="button" onclick="resetSshQuota(${idx})">${ICONS.refresh} Reset GB</button>
-                <button class="btn sm" style="flex:1" type="button" onclick="renewSshDays(${idx},30)">+30d Renew</button>
+                <button class="btn sm" style="flex:1" type="button" onclick="renewSshDays(${idx},30)">+30d</button>
               </div>
 
               <div class="ip-btn-row">
@@ -1055,7 +1245,7 @@
 
       bh.innerHTML = `
         <div>
-          <div class="kicker">XRAY CORE</div>
+          <div class="kicker">XRAY CORE · SUBSCRIPTION</div>
           <div class="bay-title">Xray Accounts</div>
           <div class="bay-sub">Zero-downtime VLESS · VMess · Trojan over WS, gRPC &amp; XHTTP on 80 / 443</div>
         </div>
@@ -1085,7 +1275,7 @@
         ${filtered.length === 0 ? `
           <div class="ip-acct-card"><div class="muted tiny">No ${state.xrayProto} accounts yet (0). Tap "+ Create ${state.xrayProto}" to add one.</div></div>
         ` : filtered.map(({ x, idx }) => {
-          const pct = x.limitGb > 0 ? Math.min(100, Math.round((x.usedGb / x.limitGb) * 100)) : 10;
+          const st = getUsageStats(x.usedGb, x.limitGb);
           return `
             <div class="ip-acct-card">
               <div class="ip-card-top">
@@ -1105,15 +1295,15 @@
               </div>
 
               <div class="ip-quota-hdr">
-                <span class="muted">TRAFFIC</span>
-                <span>${Number(x.usedGb || 0).toFixed(2)} GB / ${x.limitGb === 0 ? "∞ GB" : x.limitGb + " GB"}</span>
+                <span class="muted">USED: ${st.usedText} · LEFT: ${st.remText}</span>
+                <span>${st.usedText} / ${st.totalText}</span>
               </div>
-              <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${pct}%"></div></div>
+              <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${st.pct}%"></div></div>
 
               <div class="ip-grid-3">
                 <div class="ip-mini-box">
-                  <div class="ip-mini-lbl">LIVE USERS</div>
-                  <div class="ip-mini-val">${x.liveUsers || 0}</div>
+                  <div class="ip-mini-lbl">REMAINING</div>
+                  <div class="ip-mini-val">${st.remText}</div>
                 </div>
                 <div class="ip-mini-box">
                   <div class="ip-mini-lbl">WS PATH</div>
@@ -1123,6 +1313,11 @@
                   <div class="ip-mini-lbl">EXPIRY</div>
                   <div class="ip-mini-val">${x.days}d</div>
                 </div>
+              </div>
+
+              <div style="display:flex;gap:8px;margin-bottom:10px">
+                <button class="btn sm" style="flex:1" type="button" onclick="openSubModal('xray','${x.name}')">${ICONS.link} Sub Link</button>
+                <button class="btn sm" style="flex:1" type="button" onclick="copyText('${getSubLink("xray", x.name)}','Subscription Link')">${ICONS.copy} Copy Sub</button>
               </div>
 
               <div class="ip-btn-row">
@@ -1379,21 +1574,21 @@
   window.addEventListener("resize", resize);
   resize();
 
-  const paletteRgb = ["0, 245, 212", "56, 189, 248", "168, 85, 247", "255, 42, 133"];
-  const nodes = Array.from({ length: 44 }, (_, i) => ({
+  const paletteRgb = ["34, 211, 238", "99, 102, 241", "192, 132, 252", "244, 114, 182"];
+  const nodes = Array.from({ length: 42 }, (_, i) => ({
     x: Math.random() * eCan.width,
     y: Math.random() * eCan.height,
-    vx: (Math.random() - 0.5) * 0.5,
-    vy: (Math.random() - 0.5) * 0.5,
-    r: Math.random() * 1.9 + 0.9,
+    vx: (Math.random() - 0.5) * 0.48,
+    vy: (Math.random() - 0.5) * 0.48,
+    r: Math.random() * 1.8 + 0.9,
     c: paletteRgb[i % paletteRgb.length]
   }));
 
-  const rays = Array.from({ length: 34 }, (_, i) => ({
+  const rays = Array.from({ length: 32 }, (_, i) => ({
     x: Math.random() * 268,
     y: fCan.height + Math.random() * 140,
     r: Math.random() * 24 + 10,
-    vy: -(Math.random() * 1.8 + 0.8),
+    vy: -(Math.random() * 1.7 + 0.8),
     life: Math.random(),
     c: paletteRgb[i % paletteRgb.length]
   }));
@@ -1409,7 +1604,7 @@
 
       eCtx.beginPath();
       eCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      eCtx.fillStyle = `rgba(${n.c}, 0.78)`;
+      eCtx.fillStyle = `rgba(${n.c}, 0.72)`;
       eCtx.fill();
 
       for (let j = i + 1; j < nodes.length; j++) {
@@ -1420,7 +1615,7 @@
           eCtx.beginPath();
           eCtx.moveTo(n.x, n.y);
           eCtx.lineTo(m.x, m.y);
-          eCtx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 115) * 0.16})`;
+          eCtx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 115) * 0.15})`;
           eCtx.lineWidth = 0.8;
           eCtx.stroke();
         }
@@ -1439,7 +1634,7 @@
         r.life = 1;
       }
       const g = fCtx.createRadialGradient(r.x, r.y, 1, r.x, r.y, r.r);
-      g.addColorStop(0, `rgba(${r.c}, ${r.life * 0.34})`);
+      g.addColorStop(0, `rgba(${r.c}, ${r.life * 0.32})`);
       g.addColorStop(1, `rgba(${r.c}, 0)`);
       fCtx.fillStyle = g;
       fCtx.beginPath();
@@ -1450,4 +1645,6 @@
     requestAnimationFrame(loop);
   }
   loop();
+
+  renderSubscriptionPage();
 })();
