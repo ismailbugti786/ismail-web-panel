@@ -60,7 +60,7 @@
       .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#3b82f6 35%,#d946ef 70%,#ffbe0b 100%);color:#060412;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(217,70,239,.32);display:inline-flex;align-items:center;justify-content:center;gap:8px}
       .ip-proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
       .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(168,85,247,.26);background:rgba(24,12,50,.9);color:#e9d5ff;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer}
-      .ip-proto-btn.on{background:linear-gradient(135deg,#00f5d4,#ec4899,#ffbe0b);color:#060412;border-color:transparent;box-shadow:0 4px 16px rgba(236,72,153,.3)}
+      .ip-proto-btn.on{background:linear-gradient(90deg,#00f5d4 0%,#3b82f6 34%,#ec4899 68%,#ffbe0b 100%);color:#060412;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 18px rgba(236,72,153,.42),inset 0 0 10px rgba(255,255,255,.22)}
       .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(168,85,247,.32);background:rgba(10,6,24,.92);color:#fff;font-size:14px;outline:none;margin-top:12px}
       .ip-search:focus{border-color:#00f5d4;box-shadow:0 0 0 3px rgba(0,245,212,.18)}
       .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:linear-gradient(90deg,rgba(0,245,212,.14),rgba(236,72,153,.14));border:1px solid rgba(0,245,212,.35);color:#67e8f9;font-size:12px;font-weight:700;margin:12px 0 16px}
