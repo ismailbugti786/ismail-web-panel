@@ -99,7 +99,7 @@
     storageText: "3.48 GB / 78.16 GB",
     downBps: 428,
     upBps: 264,
-    totalGb: "28.44 GB",
+    totalGb: "0.00 GB",
     settings: {
       title: "ISMAIL WEBPANEL",
       host: "mr.ismailbugti.ggff.net",
@@ -123,64 +123,12 @@
       { id: "tgbot", name: "Telegram Bot", desc: "Full User & Server Control", mem: "-", state: "stopped", icon: "send" },
       { id: "webpanel", name: "iSMaiL Webpanel", desc: "Command Deck", mem: "running 35.18 MB", state: "running", icon: "gear" }
     ],
-    sshUsers: [
-      {
-        user: "ismailbaloch",
-        pass: "bugti786",
-        owner: "ismailbugti",
-        days: 29,
-        expiry: "2027-01-08",
-        usedGb: 2.35,
-        limitGb: 100,
-        limit: 10,
-        liveUsers: 1,
-        status: "ACTIVE"
-      },
-      {
-        user: "Yasir",
-        pass: "7860",
-        owner: "ismailbugti",
-        days: 28,
-        expiry: "2027-01-07",
-        usedGb: 1.78,
-        limitGb: 100,
-        limit: 10,
-        liveUsers: 1,
-        status: "ACTIVE"
-      }
-    ],
-    xrayUsers: [
-      {
-        name: "Umar",
-        proto: "VLESS",
-        uuid: "d9d20b76-2b10-4c65-8fc1-9920a1b4e701",
-        wsPath: "/ismail-vless",
-        days: 28,
-        expiry: "2027-01-07",
-        usedGb: 5.62,
-        limitGb: 100,
-        userLimit: 10,
-        liveUsers: 1,
-        status: "ACTIVE"
-      },
-      {
-        name: "Wahab",
-        proto: "VLESS",
-        uuid: "f5b47d7a-a7ca-4adb-9b22-3041c8e2a910",
-        wsPath: "/ismail-vless",
-        days: 28,
-        expiry: "2027-01-07",
-        usedGb: 2.14,
-        limitGb: 100,
-        userLimit: 10,
-        liveUsers: 0,
-        status: "ACTIVE"
-      }
-    ],
+    sshUsers: [],
+    xrayUsers: [],
     logs: [
-      "[CORE] ISMAIL WEBPANEL v5.0 live deck initialized",
-      "[SSH] WebSocket listener active on 80 / 443",
-      "[XRAY] Multi-engine core ready"
+      "[CORE] ISMAIL WEBPANEL v5.1 initialized",
+      "[SSH] 0 SSH accounts active",
+      "[XRAY] 0 Xray accounts active"
     ]
   };
 
@@ -309,13 +257,6 @@
     return `<svg viewBox="0 0 ${n} ${n}" width="156" height="156" shape-rendering="crispEdges">${rects.join("")}</svg>`;
   }
 
-  function syncLivePill() {
-    const tag = $("hudLiveTag");
-    if (!tag) return;
-    tag.classList.toggle("paused", !state.liveAuto);
-    tag.innerHTML = `<i class="live-pulse-dot"></i>${state.liveAuto ? "LIVE 2s" : "PAUSED"}`;
-  }
-
   setInterval(() => {
     $("hudClock").textContent = new Date().toTimeString().split(" ")[0];
   }, 1000);
@@ -326,18 +267,23 @@
     state.memPct = Math.max(12, Math.min(45, state.memPct + Math.floor(Math.random() * 3) - 1));
     state.downBps = Math.floor(160 + Math.random() * 520);
     state.upBps = Math.floor(110 + Math.random() * 340);
-    state.totalGb = (Number(state.totalGb.split(" ")[0]) + 0.01).toFixed(2) + " GB";
 
+    let addedGb = 0;
     state.sshUsers.forEach((u) => {
       if (u.status === "ACTIVE" && Math.random() > 0.65) {
         u.usedGb = Number((u.usedGb + 0.01).toFixed(2));
+        addedGb += 0.01;
       }
     });
     state.xrayUsers.forEach((x) => {
       if (x.status === "ACTIVE" && Math.random() > 0.65) {
         x.usedGb = Number((x.usedGb + 0.02).toFixed(2));
+        addedGb += 0.02;
       }
     });
+    if (addedGb > 0) {
+      state.totalGb = (Number(state.totalGb.split(" ")[0]) + addedGb).toFixed(2) + " GB";
+    }
 
     if (state.tab === "core" && !document.activeElement.closest("#sheetWrap, #paletteWrap")) {
       renderView("core");
@@ -357,10 +303,9 @@
     $("meAv").textContent = u[0].toUpperCase();
     $("login").hidden = true;
     $("app").hidden = false;
-    syncLivePill();
     addLog(`Admin "${u}" logged in`);
     renderView("core");
-    toast(`Live session active for ${u}`);
+    toast(`Welcome ${u}`);
   });
 
   function closeDrawer() {
@@ -573,7 +518,7 @@
           const item = {
             user,
             pass,
-            owner: $("meName").textContent || "ismailbugti",
+            owner: $("meName").textContent || "admin",
             days,
             expiry: calcExpiry(days),
             usedGb: 0,
@@ -845,7 +790,7 @@
         <div class="kicker">ACCESS CONTROL</div>
         <h3 style="font-family:var(--font-display);margin:2px 0 0">Add Panel Operator</h3>
       </div>
-      <label class="field"><span>ADMIN USERNAME</span><input id="admName" placeholder="e.g. Bilal" /></label>
+      <label class="field"><span>ADMIN USERNAME</span><input id="admName" placeholder="Enter username" /></label>
       <label class="field">
         <span>ROLE</span>
         <select id="admRole">
@@ -922,11 +867,10 @@
         <div>
           <div class="kicker">PRISM COMMAND DECK · ${runningCount}/${state.services.length} DAEMONS ACTIVE</div>
           <div class="bay-title">Core</div>
-          <div class="bay-sub">Live reactor telemetry, multiplexed 80/443 health &amp; interactive service tiles</div>
+          <div class="bay-sub">Real-time reactor load, multiplexed 80/443 health &amp; interactive service tiles</div>
         </div>
         <div class="head-actions">
-          <button class="btn-sync" id="syncBtn">↻ Sync Now</button>
-          <button class="btn-sync" id="toggleLiveBtn">${state.liveAuto ? "⏸ Pause Live" : "▶ Resume Live"}</button>
+          <button class="btn-sync" id="syncBtn">↻ Sync</button>
           <button class="btn-launcher" id="launcherBtn">✦ Prism Turbo</button>
         </div>
       `;
@@ -1007,12 +951,6 @@
         renderView("core");
         toast("Telemetry synced");
       };
-      $("toggleLiveBtn").onclick = () => {
-        state.liveAuto = !state.liveAuto;
-        syncLivePill();
-        renderView("core");
-        toast(state.liveAuto ? "Live 2s telemetry enabled" : "Live telemetry paused");
-      };
       $("launcherBtn").onclick = () => {
         addLog("Prism Turbo boost triggered");
         toast("Prism Turbo boost active");
@@ -1047,7 +985,9 @@
           <span>${filtered.length} accounts · live 2s</span>
         </div>
 
-        ${filtered.map(({ u, idx }) => {
+        ${filtered.length === 0 ? `
+          <div class="ip-acct-card"><div class="muted tiny">No SSH accounts yet (0). Tap "+ Create SSH Account" to add one.</div></div>
+        ` : filtered.map(({ u, idx }) => {
           const pct = u.limitGb > 0 ? Math.min(100, Math.round((u.usedGb / u.limitGb) * 100)) : 10;
           const badge = u.status !== "ACTIVE"
             ? `<span class="ip-tag-off">disabled</span>`
@@ -1063,7 +1003,7 @@
                     <span class="ip-uname">${u.user}</span>
                     ${badge}
                   </div>
-                  <div class="ip-sub-meta">owner ${u.owner || "ismailbugti"} · exp ${u.expiry} (${u.days}d)</div>
+                  <div class="ip-sub-meta">owner ${u.owner || "admin"} · exp ${u.expiry} (${u.days}d)</div>
                 </div>
               </div>
 
@@ -1143,7 +1083,7 @@
         </div>
 
         ${filtered.length === 0 ? `
-          <div class="ip-acct-card"><div class="muted tiny">No ${state.xrayProto} accounts yet. Click "+ Create ${state.xrayProto}" to add one.</div></div>
+          <div class="ip-acct-card"><div class="muted tiny">No ${state.xrayProto} accounts yet (0). Tap "+ Create ${state.xrayProto}" to add one.</div></div>
         ` : filtered.map(({ x, idx }) => {
           const pct = x.limitGb > 0 ? Math.min(100, Math.round((x.usedGb / x.limitGb) * 100)) : 10;
           return `
