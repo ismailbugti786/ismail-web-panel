@@ -12,16 +12,16 @@
     admins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00f5d4" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-    bolt: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#a855f7"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    send: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#34d399" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#fbbf24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    send: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#34d399" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     copy: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     power: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>',
     edit: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     trash: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
     qrGrid: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
-    signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#00f5d4" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
-    pulse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#a855f7" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>'
+    signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
+    pulse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fbbf24" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>'
   };
 
   if (!document.getElementById("ismail-pro-styles")) {
@@ -31,50 +31,50 @@
       #sheetWrap{overflow-y:auto;padding:16px}
       #sheet{max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
       .ip-pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:rgba(14,21,39,.85);border:1px solid rgba(0,245,212,.25);color:#e2e8f0;font-size:13px;font-weight:600;cursor:pointer;backdrop-filter:blur(10px)}
-      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#3b82f6 52%,#a855f7 100%);color:#030712;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(0,245,212,.25);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:rgba(11,25,20,.9);border:1px solid rgba(52,211,153,.25);color:#ecfdf5;font-size:13px;font-weight:600;cursor:pointer}
+      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:13px;background:linear-gradient(135deg,#10b981 0%,#34d399 55%,#fbbf24 100%);color:#04100b;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(16,185,129,.25);display:inline-flex;align-items:center;justify-content:center;gap:8px}
       .ip-proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-      .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(14,21,39,.85);color:#94a3b8;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer;transition:all .18s ease}
-      .ip-proto-btn.on{background:linear-gradient(135deg,#00f5d4,#3b82f6);color:#030712;border-color:transparent;box-shadow:0 6px 20px rgba(0,245,212,.28)}
-      .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(0,245,212,.2);background:rgba(9,14,28,.9);color:#f8fafc;font-size:14px;outline:none;margin-top:12px}
-      .ip-search:focus{border-color:#00f5d4;box-shadow:0 0 0 3px rgba(0,245,212,.14)}
-      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(0,245,212,.09);border:1px solid rgba(0,245,212,.26);color:#5eead4;font-size:12px;font-weight:700;margin:12px 0 16px}
-      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#00f5d4;box-shadow:0 0 8px #00f5d4}
-      .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(15,22,42,.86),rgba(9,13,26,.94));backdrop-filter:blur(16px);border:1px solid rgba(0,245,212,.24);border-radius:20px;padding:18px 16px;margin-bottom:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-      .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:30px;height:30px;border-right:3px solid #00f5d4;border-bottom:3px solid #8b5cf6;border-bottom-right-radius:20px;pointer-events:none}
+      .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(11,25,20,.9);color:#94b3a6;font-weight:800;font-size:12px;letter-spacing:.7px;cursor:pointer}
+      .ip-proto-btn.on{background:linear-gradient(135deg,#10b981,#fbbf24);color:#04100b;border-color:transparent}
+      .ip-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(52,211,153,.22);background:rgba(6,15,12,.95);color:#ecfdf5;font-size:14px;outline:none;margin-top:12px}
+      .ip-search:focus{border-color:#fbbf24}
+      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);color:#6ee7b7;font-size:12px;font-weight:700;margin:12px 0 16px}
+      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#34d399}
+      .ip-acct-card{position:relative;background:rgba(10,23,18,.94);border:1px solid rgba(52,211,153,.24);border-radius:18px;padding:18px 16px;margin-bottom:15px;overflow:hidden}
+      .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:30px;height:30px;border-right:3px solid #fbbf24;border-bottom:3px solid #34d399;border-bottom-right-radius:18px;pointer-events:none}
       .ip-card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
-      .ip-hex{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:16px;color:#e2e8f0;background:rgba(30,41,59,.9);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
-      .ip-hex.hot{background:linear-gradient(135deg,#00f5d4,#8b5cf6);color:#030712}
+      .ip-hex{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:16px;color:#ecfdf5;background:#132b23;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
+      .ip-hex.hot{background:linear-gradient(135deg,#10b981,#fbbf24);color:#04100b}
       .ip-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-      .ip-uname{font-size:17px;font-weight:800;color:#f8fafc}
-      .ip-tag-off{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:#94a3b8}
-      .ip-tag-on{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(0,245,212,.16);color:#00f5d4;font-weight:700}
-      .ip-sub-meta{font-size:12px;color:#94a3b8;margin-top:3px}
+      .ip-uname{font-size:17px;font-weight:800;color:#fff}
+      .ip-tag-off{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:#94b3a6}
+      .ip-tag-on{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(52,211,153,.18);color:#34d399;font-weight:700}
+      .ip-sub-meta{font-size:12px;color:#94b3a6;margin-top:3px}
       .ip-uuid-row{display:flex;align-items:center;gap:8px;font-family:monospace;font-size:12px;color:#cbd5e1;margin-top:5px}
       .ip-quota-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.7px;margin-bottom:6px}
       .ip-bar-bg{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
-      .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#3b82f6,#ec4899)}
+      .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981,#34d399,#fbbf24)}
       .ip-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
       .ip-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-      .ip-mini-box{background:rgba(7,11,22,.85);border:1px solid rgba(139,92,246,.18);border-radius:12px;padding:10px 11px}
-      .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#94a3b8;margin-bottom:3px}
-      .ip-mini-val{font-size:13px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ip-mini-box{background:rgba(6,15,12,.9);border:1px solid rgba(52,211,153,.15);border-radius:12px;padding:10px 11px}
+      .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#94b3a6;margin-bottom:3px}
+      .ip-mini-val{font-size:13px;font-weight:700;color:#ecfdf5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .ip-btn-row{display:flex;align-items:center;gap:8px}
-      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:11px;background:linear-gradient(135deg,#00f5d4,#3b82f6);color:#030712;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,59,107,.32);background:rgba(30,14,26,.9);color:#ff7a9c;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-      .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(0,245,212,.2);background:rgba(15,23,42,.92);color:#cbd5e1;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
-      .ip-sq-btn:hover{border-color:#00f5d4;color:#fff}
+      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:11px;background:linear-gradient(135deg,#10b981,#34d399);color:#04100b;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:11px;border:1px solid rgba(244,63,94,.3);background:rgba(30,12,18,.92);color:#fda4af;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(52,211,153,.2);background:rgba(13,28,22,.95);color:#cbd5e1;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
+      .ip-sq-btn:hover{border-color:#fbbf24;color:#fff}
       .ip-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0;align-items:end}
       .ip-step-grid .field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:100%}
-      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(7,11,22,.92);border:1px solid rgba(0,245,212,.22);border-radius:11px;padding:7px 6px;min-height:40px}
-      .ip-step-btn{width:26px;height:26px;border:none;border-radius:7px;background:rgba(0,245,212,.16);color:#00f5d4;font-weight:800;font-size:15px;cursor:pointer}
-      .ip-info-hero{background:linear-gradient(135deg,#00f5d4,#3b82f6,#8b5cf6);border-radius:13px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#030712;font-weight:800;margin:4px 0}
+      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(6,15,12,.95);border:1px solid rgba(52,211,153,.2);border-radius:11px;padding:7px 6px;min-height:40px}
+      .ip-step-btn{width:26px;height:26px;border:none;border-radius:7px;background:rgba(52,211,153,.18);color:#34d399;font-weight:800;font-size:15px;cursor:pointer}
+      .ip-info-hero{background:linear-gradient(135deg,#10b981,#34d399,#fbbf24);border-radius:13px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#04100b;font-weight:800;margin:4px 0}
       .ip-kv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:13px}
-      .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#94a3b8}
+      .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#94b3a6}
       .ip-kv-val-wrap{display:inline-flex;align-items:center;gap:8px}
-      .ip-payload{background:#060a14;border:1px solid rgba(0,245,212,.22);border-radius:11px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#5eead4;word-break:break-all;margin:4px 0}
-      .ip-qr-box{background:#fff;padding:10px;border-radius:14px;width:180px;height:180px;margin:4px auto;display:grid;place-items:center;box-shadow:0 0 24px rgba(0,245,212,.25)}
-      .ip-uri-item{background:rgba(8,13,26,.92);border:1px solid rgba(139,92,246,.22);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .ip-payload{background:#050d0a;border:1px solid rgba(52,211,153,.22);border-radius:11px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#6ee7b7;word-break:break-all;margin:4px 0}
+      .ip-qr-box{background:#fff;padding:10px;border-radius:14px;width:180px;height:180px;margin:4px auto;display:grid;place-items:center}
+      .ip-uri-item{background:rgba(8,19,15,.95);border:1px solid rgba(52,211,153,.18);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
     `;
     document.head.appendChild(st);
   }
@@ -104,7 +104,7 @@
       tgChatId: ""
     },
     services: [
-      { id: "haproxy", name: "HAProxy Quantum Router", desc: "Public 80 / 443 Multiplexer", mem: "running 43.89 MB", state: "running", icon: "gear" },
+      { id: "haproxy", name: "HAProxy Sovereign Router", desc: "Public 80 / 443 Multiplexer", mem: "running 43.89 MB", state: "running", icon: "gear" },
       { id: "nginx", name: "Nginx Router & TLS", desc: "ACME & Panel HTTPS", mem: "running 38.62 MB", state: "running", icon: "gear" },
       { id: "dropbear", name: "Dropbear SSH", desc: "Direct Tunnel Ports 109 / 143", mem: "running 1.00 MB", state: "running", icon: "gear" },
       { id: "wsproxy", name: "iSMaiL WS-Proxy", desc: "GET /ismail 101 + Real-IP Bridge", mem: "running 13.41 MB", state: "running", icon: "gear" },
@@ -168,7 +168,7 @@
       }
     ],
     logs: [
-      "[CORE] ISMAIL WEBPANEL v3.0 Quantum Deck started",
+      "[CORE] ISMAIL WEBPANEL v4.0 started",
       "[SSH] WebSocket listener active on 80 / 443",
       "[XRAY] Multi-engine core ready"
     ]
@@ -292,7 +292,7 @@
         } else {
           on = (((h >>> ((r * n + c) % 24)) ^ (r * 11 + c * 17)) & 1) === 1;
         }
-        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#04060d"/>`);
+        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#050b09"/>`);
       }
     }
     return `<svg viewBox="0 0 ${n} ${n}" width="156" height="156" shape-rendering="crispEdges">${rects.join("")}</svg>`;
@@ -308,16 +308,16 @@
     const u = (fd.get("username") || "").trim();
     const p = (fd.get("password") || "").trim();
     if (!u || !p) {
-      $("loginErr").textContent = "Enter operator ID and access key.";
+      $("loginErr").textContent = "Enter username and password.";
       return;
     }
     $("meName").textContent = u;
     $("meAv").textContent = u[0].toUpperCase();
     $("login").hidden = true;
     $("app").hidden = false;
-    addLog(`Operator "${u}" initialized session`);
+    addLog(`Admin "${u}" logged in`);
     renderView("core");
-    toast(`Quantum session active for ${u}`);
+    toast(`Welcome ${u}`);
   });
 
   function closeDrawer() {
@@ -560,7 +560,7 @@
       </div>
 
       <div class="ip-qr-box">${makeQrSvg(active.uri)}</div>
-      <div style="text-align:center;font-size:12px;color:#00f5d4;font-weight:700">${active.label}</div>
+      <div style="text-align:center;font-size:12px;color:#34d399;font-weight:700">${active.label}</div>
 
       ${configs.map((cfg, i) => `
         <div class="ip-uri-item">
@@ -754,10 +754,10 @@
     ctx.clearRect(0, 0, 240, 240);
 
     const rings = [
-      { r: 102, color: "#00f5d4", frac: 0.34 },
-      { r: 88, color: "#3b82f6", frac: 0.26 },
-      { r: 74, color: "#8b5cf6", frac: 0.20 },
-      { r: 60, color: "#ec4899", frac: 0.14 }
+      { r: 102, color: "#10b981", frac: 0.34 },
+      { r: 88, color: "#34d399", frac: 0.25 },
+      { r: 74, color: "#fbbf24", frac: 0.19 },
+      { r: 60, color: "#f59e0b", frac: 0.14 }
     ];
 
     rings.forEach((rg, idx) => {
@@ -767,17 +767,14 @@
       ctx.lineWidth = 7;
       ctx.stroke();
 
-      const start = -Math.PI * 0.4 + idx * 0.15;
+      const start = -Math.PI * 0.4 + idx * 0.14;
       const end = start + Math.PI * 2 * rg.frac;
       ctx.beginPath();
       ctx.arc(cx, cy, rg.r, start, end);
       ctx.strokeStyle = rg.color;
-      ctx.shadowColor = rg.color;
-      ctx.shadowBlur = 12;
       ctx.lineWidth = 7;
       ctx.lineCap = "round";
       ctx.stroke();
-      ctx.shadowBlur = 0;
     });
   }
 
@@ -789,13 +786,13 @@
     if (tab === "core") {
       bh.innerHTML = `
         <div>
-          <div class="kicker">QUANTUM DECK · LIVE TELEMETRY</div>
+          <div class="kicker">SOVEREIGN DECK · LIVE TELEMETRY</div>
           <div class="bay-title">Core</div>
           <div class="bay-sub">Real-time reactor load, multiplexed 80/443 health &amp; interactive service tiles</div>
         </div>
         <div class="head-actions">
-          <button class="btn-sync" id="syncBtn">↻ Sync Telemetry</button>
-          <button class="btn-launcher" id="launcherBtn">⚡ Quantum Boost</button>
+          <button class="btn-sync" id="syncBtn">↻ Sync</button>
+          <button class="btn-launcher" id="launcherBtn">✦ Sovereign Boost</button>
         </div>
       `;
 
@@ -833,7 +830,7 @@
             </div>
             <div>
               <div class="m-head">
-                <span class="m-dot-wrap"><i class="m-dot red"></i><span>THROUGHPUT</span></span>
+                <span class="m-dot-wrap"><i class="m-dot yellow"></i><span>THROUGHPUT</span></span>
                 <span class="mono" style="text-align:right">↓ ${state.downBps} B/s</span>
               </div>
               <div class="m-sub">↑ ${state.upBps} B/s · total ${state.totalGb}</div>
@@ -843,8 +840,8 @@
 
         <section class="matrix-card">
           <div class="matrix-head">
-            <div class="matrix-title">QUANTUM<br/>SERVICE<br/>MATRIX</div>
-            <div class="matrix-hint">Tap any module to Start, Restart, Stop, or view Logs</div>
+            <div class="matrix-title">SOVEREIGN<br/>SERVICE<br/>MATRIX</div>
+            <div class="matrix-hint">Tap any tile for Start / Restart / Stop / Logs</div>
           </div>
           <div class="svc-tiles">
             ${state.services.map((s) => `
@@ -875,8 +872,8 @@
         toast("Telemetry synced");
       };
       $("launcherBtn").onclick = () => {
-        addLog("Quantum Boost triggered");
-        toast("Quantum Boost activated");
+        addLog("Sovereign Boost triggered");
+        toast("Sovereign Boost triggered");
       };
     } else if (tab === "tunnels") {
       const q = state.sshSearch.toLowerCase();
@@ -1223,7 +1220,6 @@
     toast("Session locked");
   };
 
-  /* ═════════════ CYBER CONSTELLATION & AURORA BEAMS ═════════════ */
   const eCan = $("embers"), eCtx = eCan.getContext("2d");
   const fCan = $("sidebarFire"), fCtx = fCan.getContext("2d");
 
@@ -1236,70 +1232,52 @@
   window.addEventListener("resize", resize);
   resize();
 
-  const nodes = Array.from({ length: 42 }, (_, i) => ({
+  const sparks = Array.from({ length: 32 }, (_, i) => ({
     x: Math.random() * eCan.width,
     y: Math.random() * eCan.height,
-    vx: (Math.random() - 0.5) * 0.45,
-    vy: (Math.random() - 0.5) * 0.45,
-    r: Math.random() * 1.8 + 0.9,
-    c: i % 2 === 0 ? "0, 245, 212" : "139, 92, 246"
+    r: Math.random() * 1.9 + 0.7,
+    vy: -(Math.random() * 0.7 + 0.25),
+    c: i % 2 === 0 ? "52, 211, 153" : "251, 191, 36",
+    a: Math.random() * 0.55 + 0.2
   }));
 
-  const beams = Array.from({ length: 28 }, (_, i) => ({
+  const tongues = Array.from({ length: 36 }, (_, i) => ({
     x: Math.random() * 268,
     y: fCan.height + Math.random() * 140,
-    r: Math.random() * 26 + 12,
-    vy: -(Math.random() * 1.6 + 0.7),
+    r: Math.random() * 22 + 10,
+    vy: -(Math.random() * 1.8 + 0.9),
     life: Math.random(),
-    hue: i % 2 === 0 ? "0, 245, 212" : "139, 92, 246"
+    c: i % 2 === 0 ? "16, 185, 129" : "245, 158, 11"
   }));
 
   function loop() {
     eCtx.clearRect(0, 0, eCan.width, eCan.height);
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      n.x += n.vx;
-      n.y += n.vy;
-      if (n.x < 0 || n.x > eCan.width) n.vx *= -1;
-      if (n.y < 0 || n.y > eCan.height) n.vy *= -1;
-
+    for (const s of sparks) {
+      s.y += s.vy;
+      if (s.y < -10) { s.y = eCan.height + 10; s.x = Math.random() * eCan.width; }
       eCtx.beginPath();
-      eCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      eCtx.fillStyle = `rgba(${n.c}, 0.75)`;
+      eCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      eCtx.fillStyle = `rgba(${s.c}, ${s.a})`;
       eCtx.fill();
-
-      for (let j = i + 1; j < nodes.length; j++) {
-        const m = nodes[j];
-        const dx = n.x - m.x, dy = n.y - m.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 115) {
-          eCtx.beginPath();
-          eCtx.moveTo(n.x, n.y);
-          eCtx.lineTo(m.x, m.y);
-          eCtx.strokeStyle = `rgba(0, 245, 212, ${(1 - dist / 115) * 0.16})`;
-          eCtx.lineWidth = 0.8;
-          eCtx.stroke();
-        }
-      }
     }
 
     fCtx.clearRect(0, 0, fCan.width, fCan.height);
     fCtx.globalCompositeOperation = "lighter";
-    for (const b of beams) {
-      b.y += b.vy;
-      b.x += Math.sin(b.y * 0.025) * 0.7;
-      b.life -= 0.005;
-      if (b.life <= 0 || b.y < fCan.height * 0.15) {
-        b.x = Math.random() * fCan.width;
-        b.y = fCan.height + 16;
-        b.life = 1;
+    for (const t of tongues) {
+      t.y += t.vy;
+      t.x += Math.sin(t.y * 0.03) * 0.7;
+      t.life -= 0.006;
+      if (t.life <= 0 || t.y < fCan.height * 0.2) {
+        t.x = Math.random() * fCan.width;
+        t.y = fCan.height + 12;
+        t.life = 1;
       }
-      const g = fCtx.createRadialGradient(b.x, b.y, 1, b.x, b.y, b.r);
-      g.addColorStop(0, `rgba(${b.hue}, ${b.life * 0.35})`);
-      g.addColorStop(1, `rgba(${b.hue}, 0)`);
+      const g = fCtx.createRadialGradient(t.x, t.y, 1, t.x, t.y, t.r);
+      g.addColorStop(0, `rgba(${t.c}, ${t.life * 0.32})`);
+      g.addColorStop(1, `rgba(${t.c}, 0)`);
       fCtx.fillStyle = g;
       fCtx.beginPath();
-      fCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      fCtx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
       fCtx.fill();
     }
     fCtx.globalCompositeOperation = "source-over";
