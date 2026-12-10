@@ -3,12 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#04060d" />
+  <meta name="theme-color" content="#050b09" />
   <title>ISMAIL WEBPANEL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="app.css?v=3.0" />
+  <link rel="stylesheet" href="app.css?v=4.0" />
 </head>
 <body>
   <canvas id="embers" aria-hidden="true"></canvas>
@@ -24,18 +21,18 @@
         <span class="login-ring-inner"></span>
       </div>
       <h1 class="brand-xl"><span>ISMAIL</span> WEBPANEL</h1>
-      <p class="muted center">Quantum Tunnel Command Deck</p>
+      <p class="muted center">Sovereign Tunnel Command Deck</p>
       <label class="field">
-        <span>OPERATOR ID</span>
+        <span>USERNAME</span>
         <input name="username" autocomplete="off" required placeholder="Enter username" value="" />
       </label>
       <label class="field">
-        <span>ACCESS KEY</span>
+        <span>PASSWORD</span>
         <input name="password" type="password" autocomplete="new-password" required placeholder="Enter password" value="" />
       </label>
-      <button class="btn btn-flame wide" type="submit"><span>Initialize Session</span></button>
+      <button class="btn btn-flame wide" type="submit"><span>Open Command Deck</span></button>
       <p class="login-err" id="loginErr"></p>
-      <p class="tiny dim center" id="loginFoot">encrypted session · zero-trust guard</p>
+      <p class="tiny dim center" id="loginFoot">secure session · v4.0</p>
     </form>
   </section>
 
@@ -66,7 +63,7 @@
 
         <div class="sb-foot">
           <span class="dot lit"></span>
-          <span class="mono tiny muted">QUANTUM CORE v3.0</span>
+          <span class="mono tiny muted">SOVEREIGN v4.0</span>
         </div>
       </div>
     </aside>
@@ -85,7 +82,7 @@
 
         <div class="hud-right">
           <span class="hud-clock mono" id="hudClock">--:--:--</span>
-          <button class="icon-btn" id="btnPalette" title="Command palette (Ctrl+K)" data-i="search"></button>
+          <button class="icon-btn" id="btnPalette" title="Command palette" data-i="search"></button>
           <button class="me" id="btnMe" title="Lock Session">
             <span class="me-av" id="meAv">I</span>
             <span class="me-meta"><b id="meName">ismail</b><em class="role" id="meRole">SUPER</em></span>
@@ -108,7 +105,7 @@
     <div class="palette">
       <div class="palette-in">
         <i data-i="search"></i>
-        <input id="paletteInput" placeholder="Type a command… (ssh, xray, settings…)" autocomplete="off" />
+        <input id="paletteInput" placeholder="Search section… (ssh, xray, settings…)" autocomplete="off" />
       </div>
       <ul id="paletteList"></ul>
     </div>
@@ -116,26 +113,22 @@
 
   <div class="toasts" id="toasts"></div>
 
-  <!-- SVG Cyber Hologram Logo -->
+  <!-- SVG Logo -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
-      <linearGradient id="gCyberMain" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#00f5d4" />
-        <stop offset="50%" stop-color="#3b82f6" />
-        <stop offset="100%" stop-color="#a855f7" />
-      </linearGradient>
-      <linearGradient id="gCyberCore" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0%" stop-color="#ec4899" />
-        <stop offset="100%" stop-color="#00f5d4" />
+      <linearGradient id="gSovereign" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#10b981" />
+        <stop offset="55%" stop-color="#34d399" />
+        <stop offset="100%" stop-color="#f59e0b" />
       </linearGradient>
       <symbol id="cyberLogo" viewBox="0 0 64 64">
-        <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="none" stroke="url(#gCyberMain)" stroke-width="3.2" stroke-linejoin="round" />
-        <polygon points="32,13 48,22.5 48,41.5 32,51 16,41.5 16,22.5" fill="rgba(0,245,212,0.08)" stroke="url(#gCyberCore)" stroke-width="2" />
-        <path d="M35 19L24 34h8l-3 11 11-15h-8l3-11z" fill="url(#gCyberMain)" />
+        <rect x="10" y="10" width="44" height="44" rx="14" fill="rgba(16,185,129,0.12)" stroke="url(#gSovereign)" stroke-width="3" />
+        <circle cx="32" cy="32" r="10" fill="none" stroke="#fbbf24" stroke-width="2.5" />
+        <circle cx="32" cy="32" r="4" fill="#34d399" />
       </symbol>
     </defs>
   </svg>
 
-  <script src="app.js?v=3.0"></script>
+  <script src="app.js?v=4.0"></script>
 </body>
 </html>
