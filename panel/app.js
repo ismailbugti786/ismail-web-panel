@@ -23,7 +23,10 @@
     signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#00f5d4" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
     pulse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ec4899" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>',
     refresh: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>',
-    link: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
+    link: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffbe0b" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    server: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#3b82f6" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
+    wave: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00f5d4" stroke-width="2"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M6 14l4-4 3 3 5-5"/></svg>'
   };
 
   if (!document.getElementById("ismail-pro-styles")) {
@@ -32,6 +35,19 @@
     st.textContent = `
       #sheetWrap{overflow-y:auto;padding:16px}
       #sheet{max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+      .ip-core-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .ip-core-tile{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.92),rgba(9,6,22,.97));border:1px solid rgba(168,85,247,.32);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;min-height:142px;cursor:pointer;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+      .ip-core-tile:hover{border-color:#00f5d4;box-shadow:0 0 20px rgba(0,245,212,.2)}
+      .ip-core-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1px;color:#e9d5ff}
+      .ip-core-big{font-family:var(--font-display);font-size:2rem;font-weight:800;line-height:1.05;margin:8px 0 4px;color:#fff}
+      .ip-core-big span{font-size:1rem;color:#cbd5e1;font-weight:600}
+      .ip-core-sub{font-size:12px;color:#d8b4fe;line-height:1.35}
+      .ip-core-foot{font-family:var(--font-mono);font-size:12px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ip-stream-card{background:linear-gradient(155deg,rgba(26,13,54,.92),rgba(9,6,22,.97));border:1px solid rgba(236,72,153,.36);border-radius:22px;padding:18px 16px;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+      .ip-stream-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+      .ip-stream-title{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:0.86rem;font-weight:800;letter-spacing:1.1px;color:#fff}
+      .ip-stream-rates{font-family:var(--font-mono);font-size:12px;color:#00f5d4;text-align:right}
+      .ip-stream-canvas{width:100%;height:112px;display:block;border-radius:14px;background:rgba(7,4,18,.85);border:1px solid rgba(168,85,247,.2)}
       .ip-pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
       .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:linear-gradient(135deg,rgba(32,15,66,.9),rgba(14,9,32,.95));border:1px solid rgba(236,72,153,.35);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
       .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#3b82f6 35%,#d946ef 70%,#ffbe0b 100%);color:#060412;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(217,70,239,.32);display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -101,7 +117,12 @@
     storageText: "3.48 GB / 78.16 GB",
     downBps: 428,
     upBps: 264,
-    totalGb: "0.00 GB",
+    totalGb: "53.41 GB",
+    sslDays: 84,
+    vpsIp: "172.104.189.194",
+    vpsOs: "Ubuntu 24.04.5 LTS",
+    vpsUptime: "up 5d 0h 48m",
+    streamHistory: [12, 15, 13, 18, 14, 16, 22, 34, 24, 17, 15, 19, 14, 13, 16, 14, 12],
     settings: {
       title: "ISMAIL WEBPANEL",
       host: "mr.ismailbugti.ggff.net",
@@ -128,7 +149,7 @@
     sshUsers: [],
     xrayUsers: [],
     logs: [
-      "[CORE] ISMAIL WEBPANEL v9.0 initialized",
+      "[CORE] ISMAIL WEBPANEL initialized",
       "[SSH] 0 SSH accounts active",
       "[XRAY] 0 Xray accounts active"
     ]
@@ -289,7 +310,6 @@
     return `<svg viewBox="0 0 ${n} ${n}" width="156" height="156" shape-rendering="crispEdges">${rects.join("")}</svg>`;
   }
 
-  /* ═════════════ SUBSCRIPTION PAGE RENDERER ═════════════ */
   function renderSubscriptionPage() {
     const h = window.location.hash || "";
     const match = h.match(/^#sub\/(ssh|xray)\/(.+)$/);
@@ -411,6 +431,10 @@
     state.downBps = Math.floor(160 + Math.random() * 520);
     state.upBps = Math.floor(110 + Math.random() * 340);
 
+    const nextSample = Math.max(8, Math.min(46, Math.round((state.downBps + state.upBps) / 22)));
+    state.streamHistory.push(nextSample);
+    if (state.streamHistory.length > 22) state.streamHistory.shift();
+
     let addedGb = 0;
     state.sshUsers.forEach((u) => {
       if (u.status === "ACTIVE" && Math.random() > 0.65) {
@@ -462,12 +486,15 @@
   $("sbClose").onclick = closeDrawer;
   $("sbBackdrop").onclick = closeDrawer;
 
+  window.switchTab = (go) => {
+    document.querySelectorAll(".sb-item").forEach((b) => b.classList.toggle("on", b.dataset.go === go));
+    renderView(go);
+  };
+
   document.querySelectorAll(".sb-item").forEach((btn) => {
     btn.onclick = () => {
-      document.querySelectorAll(".sb-item").forEach((b) => b.classList.remove("on"));
-      btn.classList.add("on");
       closeDrawer();
-      renderView(btn.dataset.go);
+      switchTab(btn.dataset.go);
     };
   });
 
@@ -713,7 +740,7 @@
             usedGb: 0,
             limitGb: gb,
             limit,
-            liveUsers: 0,
+            liveUsers: 1,
             status: "ACTIVE"
           };
           state.sshUsers.unshift(item);
@@ -1046,6 +1073,76 @@
     });
   }
 
+  function drawStreamGraph() {
+    const can = $("streamCanvas");
+    if (!can) return;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = can.getBoundingClientRect();
+    const w = Math.max(240, Math.floor(rect.width || 340));
+    const h = 112;
+    can.width = w * dpr;
+    can.height = h * dpr;
+
+    const ctx = can.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.strokeStyle = "rgba(168, 85, 247, 0.12)";
+    ctx.lineWidth = 1;
+    for (let y = 24; y < h; y += 28) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    const pts = state.streamHistory;
+    if (!pts.length) return;
+    const stepX = w / Math.max(1, pts.length - 1);
+    const coords = pts.map((val, idx) => {
+      const norm = Math.min(1, Math.max(0.06, val / 50));
+      return {
+        x: idx * stepX,
+        y: h - 14 - norm * (h - 28)
+      };
+    });
+
+    const gradFill = ctx.createLinearGradient(0, 0, w, 0);
+    gradFill.addColorStop(0, "rgba(0, 245, 212, 0.24)");
+    gradFill.addColorStop(0.5, "rgba(236, 72, 153, 0.24)");
+    gradFill.addColorStop(1, "rgba(255, 190, 11, 0.22)");
+
+    ctx.beginPath();
+    ctx.moveTo(coords[0].x, h);
+    coords.forEach((p) => ctx.lineTo(p.x, p.y));
+    ctx.lineTo(coords[coords.length - 1].x, h);
+    ctx.closePath();
+    ctx.fillStyle = gradFill;
+    ctx.fill();
+
+    const gradLine = ctx.createLinearGradient(0, 0, w, 0);
+    gradLine.addColorStop(0, "#00f5d4");
+    gradLine.addColorStop(0.5, "#ec4899");
+    gradLine.addColorStop(1, "#ffbe0b");
+
+    ctx.beginPath();
+    coords.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+    ctx.strokeStyle = gradLine;
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke();
+
+    coords.forEach((p, i) => {
+      if (i % 2 === 0 || i === coords.length - 1) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = i === coords.length - 1 ? "#ffbe0b" : "#00f5d4";
+        ctx.fill();
+      }
+    });
+  }
+
   function renderView(tab) {
     state.tab = tab;
     const bh = $("bayHead");
@@ -1053,6 +1150,8 @@
 
     if (tab === "core") {
       const runningCount = state.services.filter((s) => s.state === "running").length;
+      const sshLiveCount = state.sshUsers.reduce((acc, u) => acc + (u.status === "ACTIVE" ? (u.liveUsers || 0) : 0), 0);
+
       bh.innerHTML = `
         <div>
           <div class="kicker">ISMAIL WEBPANEL · ${runningCount}/${state.services.length} DAEMONS ACTIVE</div>
@@ -1107,6 +1206,44 @@
           </div>
         </section>
 
+        <section class="ip-core-grid">
+          <div class="ip-core-tile" onclick="switchTab('tunnels')">
+            <div class="ip-core-top">${ICONS.ssh}<span>SSH ACCOUNTS</span></div>
+            <div class="ip-core-big" style="color:#00f5d4">${state.sshUsers.length} <span>accounts</span></div>
+            <div class="ip-core-sub"><span style="color:#ffbe0b">●</span> ${sshLiveCount} live</div>
+            <div class="ip-core-foot" style="color:#d8b4fe">path ${state.settings.wsPath || "/ismail"}</div>
+          </div>
+
+          <div class="ip-core-tile" onclick="switchTab('forge')">
+            <div class="ip-core-top">${ICONS.lock}<span>SSL &amp; DOMAIN</span></div>
+            <div class="ip-core-big" style="color:#ffbe0b">${state.sslDays} <span>days valid</span></div>
+            <div class="ip-core-sub"><span style="color:#00f5d4">●</span> TLS Active</div>
+            <div class="ip-core-foot" style="color:#67e8f9">${state.settings.host}</div>
+          </div>
+
+          <div class="ip-core-tile" onclick="switchTab('engine')">
+            <div class="ip-core-top">${ICONS.gear}<span>ACTIVE STACK</span></div>
+            <div class="ip-core-big" style="color:#ec4899">${runningCount} <span>/ ${state.services.length} active</span></div>
+            <div class="ip-core-sub">Daemons Online</div>
+            <div class="ip-core-foot" style="color:#ffbe0b">80 · 443 · 109 · 143</div>
+          </div>
+
+          <div class="ip-core-tile" onclick="switchTab('telemetry')">
+            <div class="ip-core-top">${ICONS.server}<span>VPS INFO</span></div>
+            <div class="ip-core-big" style="font-size:1.15rem;color:#38bdf8">${state.vpsIp}</div>
+            <div class="ip-core-sub">${state.vpsOs}</div>
+            <div class="ip-core-foot" style="color:#00f5d4">${state.vpsUptime}</div>
+          </div>
+        </section>
+
+        <section class="ip-stream-card">
+          <div class="ip-stream-hdr">
+            <div class="ip-stream-title">${ICONS.wave}<span>LIVE TRAFFIC STREAM</span></div>
+            <div class="ip-stream-rates">↓ ${state.downBps} B/s · ↑ ${state.upBps} B/s</div>
+          </div>
+          <canvas id="streamCanvas" class="ip-stream-canvas"></canvas>
+        </section>
+
         <section class="matrix-card">
           <div class="matrix-head">
             <div class="matrix-title">SERVICE<br/>MATRIX</div>
@@ -1133,6 +1270,8 @@
       `;
 
       drawReactor();
+      drawStreamGraph();
+
       $("syncBtn").onclick = () => {
         state.cpu = Math.floor(8 + Math.random() * 28);
         state.downBps = Math.floor(180 + Math.random() * 480);
@@ -1382,7 +1521,9 @@
       `;
       v.innerHTML = `
         <div class="card">
-          <div class="row-between"><span class="muted">OS</span><b>Ubuntu 24.04 LTS x86_64</b></div>
+          <div class="row-between"><span class="muted">IP Address</span><span class="mono">${state.vpsIp}</span></div>
+          <div class="row-between"><span class="muted">OS</span><b>${state.vpsOs}</b></div>
+          <div class="row-between"><span class="muted">Uptime</span><span class="mono">${state.vpsUptime}</span></div>
           <div class="row-between"><span class="muted">SSH Banner</span><span class="mono">SSH-2.0-ISMAIL-Server</span></div>
           <div class="row-between"><span class="muted">Host / CDN</span><span class="mono">${state.settings.host}</span></div>
           <div class="row-between"><span class="muted">Active Ports</span><span class="mono">22, 80, 109, 143, 443</span></div>
@@ -1530,9 +1671,8 @@
     $("paletteList").querySelectorAll("li").forEach((li) => {
       li.onclick = () => {
         const go = li.dataset.k;
-        document.querySelectorAll(".sb-item").forEach((b) => b.classList.toggle("on", b.dataset.go === go));
         $("paletteWrap").hidden = true;
-        renderView(go);
+        switchTab(go);
       };
     });
   }
@@ -1571,6 +1711,7 @@
     eCan.height = window.innerHeight;
     fCan.width = 264;
     fCan.height = window.innerHeight;
+    if (state.tab === "core" && !$("app").hidden) drawStreamGraph();
   }
   window.addEventListener("resize", resize);
   resize();
