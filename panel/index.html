@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#05050b" />
-  <title>ISMAIL WEBPANEL · VVIP</title>
-  <link rel="stylesheet" href="app.css?v=7.0" />
+  <meta name="theme-color" content="#060711" />
+  <title>ISMAIL WEBPANEL</title>
+  <link rel="stylesheet" href="app.css?v=8.0" />
 </head>
 <body>
   <canvas id="embers" aria-hidden="true"></canvas>
@@ -24,7 +24,7 @@
         <span class="login-ring-inner"></span>
       </div>
       <h1 class="brand-xl"><span>ISMAIL</span> WEBPANEL</h1>
-      <p class="muted center">VVIP Prismatic Tunnel Command Deck</p>
+      <p class="muted center">Tunnel &amp; Server Command Deck</p>
       <label class="field">
         <span>USERNAME</span>
         <input name="username" autocomplete="off" required placeholder="Enter username" value="" />
@@ -33,9 +33,9 @@
         <span>PASSWORD</span>
         <input name="password" type="password" autocomplete="new-password" required placeholder="Enter password" value="" />
       </label>
-      <button class="btn btn-flame wide" type="submit"><span>Launch VVIP Command Deck</span></button>
+      <button class="btn btn-flame wide" type="submit"><span>Open Command Deck</span></button>
       <p class="login-err" id="loginErr"></p>
-      <p class="tiny dim center" id="loginFoot">live telemetry · vvip encrypted session · v7.0</p>
+      <p class="tiny dim center" id="loginFoot">live telemetry · encrypted session · v8.0</p>
     </form>
   </section>
 
@@ -48,7 +48,7 @@
       <div class="sb-inner">
         <div class="sb-brand">
           <svg viewBox="0 0 64 64" class="flame-svg"><use href="#prismLogo" /></svg>
-          <div class="brand-txt"><b>ISMAIL</b><small>VVIP PANEL</small></div>
+          <div class="brand-txt"><b>ISMAIL</b><small>WEBPANEL</small></div>
           <button class="icon-btn sm sb-close" id="sbClose" type="button" title="Close menu" data-i="x"></button>
         </div>
 
@@ -66,7 +66,7 @@
 
         <div class="sb-foot">
           <span class="dot lit"></span>
-          <span class="mono tiny muted">VVIP PRISM v7.0</span>
+          <span class="mono tiny muted">ISMAIL PANEL v8.0</span>
         </div>
       </div>
     </aside>
@@ -77,7 +77,7 @@
           <button class="icon-btn mob-menu" id="btnMobMenu" type="button" title="Menu" data-i="menu"></button>
           <div class="mob-brand">
             <svg viewBox="0 0 64 64" class="flame-svg"><use href="#prismLogo" /></svg>
-            <div class="brand-txt"><b>ISMAIL</b><small>VVIP PANEL</small></div>
+            <div class="brand-txt"><b>ISMAIL</b><small>WEBPANEL</small></div>
           </div>
         </div>
 
@@ -88,7 +88,7 @@
           <button class="icon-btn" id="btnPalette" title="Command palette (Ctrl+K)" data-i="search"></button>
           <button class="me" id="btnMe" title="Lock Session">
             <span class="me-av" id="meAv">A</span>
-            <span class="me-meta"><b id="meName">admin</b><em class="role" id="meRole">VVIP</em></span>
+            <span class="me-meta"><b id="meName">admin</b><em class="role" id="meRole">ADMIN</em></span>
           </button>
         </div>
       </header>
@@ -116,23 +116,21 @@
 
   <div class="toasts" id="toasts"></div>
 
-  <!-- SVG VVIP Prismatic Logo -->
+  <!-- SVG Prismatic Logo -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
       <linearGradient id="gPrism" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#00f5d4" />
-        <stop offset="35%" stop-color="#38bdf8" />
-        <stop offset="70%" stop-color="#c084fc" />
-        <stop offset="100%" stop-color="#fbbf24" />
+        <stop offset="0%" stop-color="#22d3ee" />
+        <stop offset="50%" stop-color="#c084fc" />
+        <stop offset="100%" stop-color="#f59e0b" />
       </linearGradient>
       <symbol id="prismLogo" viewBox="0 0 64 64">
-        <polygon points="32,5 57,19 57,45 32,59 7,45 7,19" fill="rgba(192,132,252,0.14)" stroke="url(#gPrism)" stroke-width="3" stroke-linejoin="round" />
-        <polygon points="32,14 48,23 48,41 32,50 16,41 16,23" fill="rgba(0,245,212,0.08)" stroke="#fbbf24" stroke-width="1.6" />
-        <path d="M35 18L23 34h8l-3 12 13-16h-8l3-12z" fill="url(#gPrism)" />
+        <polygon points="32,5 57,19 57,45 32,59 7,45 7,19" fill="rgba(192,132,252,0.12)" stroke="url(#gPrism)" stroke-width="2.8" stroke-linejoin="round" />
+        <path d="M35 17L22 34h8l-3 13 14-17h-8l4-13z" fill="url(#gPrism)" />
       </symbol>
     </defs>
   </svg>
 
-  <script src="app.js?v=7.0"></script>
+  <script src="app.js?v=8.0"></script>
 </body>
 </html>
