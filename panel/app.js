@@ -35,6 +35,12 @@
     st.textContent = `
       #sheetWrap{overflow-y:auto;padding:16px}
       #sheet{max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+      .reactor-card .metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;align-items:start}
+      .reactor-card .metrics-grid > div{display:flex;flex-direction:column;gap:4px;min-width:0}
+      .reactor-card .m-head{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
+      .reactor-card .m-dot-wrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.5px}
+      .reactor-card .m-head .mono{white-space:nowrap;font-size:11px;flex-shrink:0}
+      .reactor-card .m-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.35}
       .ip-core-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
       .ip-core-tile{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.92),rgba(9,6,22,.97));border:1px solid rgba(168,85,247,.32);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;min-height:142px;cursor:pointer;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45)}
       .ip-core-tile:hover{border-color:#00f5d4;box-shadow:0 0 20px rgba(0,245,212,.2)}
@@ -47,7 +53,7 @@
       .ip-stream-card{background:linear-gradient(155deg,rgba(26,13,54,.92),rgba(9,6,22,.97));border:1px solid rgba(236,72,153,.36);border-radius:22px;padding:18px 16px;box-shadow:0 14px 36px rgba(0,0,0,.5)}
       .ip-stream-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
       .ip-stream-title{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:0.86rem;font-weight:800;letter-spacing:1.1px;color:#fff}
-      .ip-stream-rates{font-family:var(--font-mono);font-size:12px;color:#00f5d4;text-align:right}
+      .ip-stream-rates{font-family:var(--font-mono);font-size:12px;color:#00f5d4;text-align:right;white-space:nowrap}
       .ip-stream-canvas{width:100%;height:112px;display:block;border-radius:14px;background:rgba(7,4,18,.85);border:1px solid rgba(168,85,247,.2)}
       .ip-pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
       .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:linear-gradient(135deg,rgba(32,15,66,.9),rgba(14,9,32,.95));border:1px solid rgba(236,72,153,.35);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
@@ -1200,9 +1206,9 @@
             <div>
               <div class="m-head">
                 <span class="m-dot-wrap"><i class="m-dot red"></i><span>THROUGHPUT</span></span>
-                <span class="mono" style="text-align:right">↓ ${state.downBps} B/s</span>
+                <span class="mono">↓ ${state.downBps} B/s</span>
               </div>
-              <div class="m-sub">↑ ${state.upBps} B/s · total ${state.totalGb}</div>
+              <div class="m-sub">↑ ${state.upBps} B/s · ${state.totalGb}</div>
             </div>
           </div>
         </section>
