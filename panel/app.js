@@ -6,22 +6,23 @@
     core: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
     ssh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>',
     xray: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-    engine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    engine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     vps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
     settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>',
     admins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#34d399" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-    bolt: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#fbbf24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    send: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#34d399" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00f5d4" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#a855f7"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    send: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     copy: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     power: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>',
     edit: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     trash: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
     qrGrid: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
-    signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
-    pulse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fbbf24" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>'
+    signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#00f5d4" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
+    pulse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#a855f7" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>',
+    refresh: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>'
   };
 
   if (!document.getElementById("ismail-pro-styles")) {
@@ -31,50 +32,51 @@
       #sheetWrap{overflow-y:auto;padding:16px}
       #sheet{max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
       .ip-pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:rgba(11,25,20,.9);border:1px solid rgba(52,211,153,.25);color:#ecfdf5;font-size:13px;font-weight:600;cursor:pointer}
-      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:13px;background:linear-gradient(135deg,#10b981 0%,#34d399 55%,#fbbf24 100%);color:#04100b;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(16,185,129,.25);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:rgba(16,14,34,.9);border:1px solid rgba(56,189,248,.28);color:#f8fafc;font-size:13px;font-weight:600;cursor:pointer}
+      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#38bdf8 48%,#a855f7 100%);color:#05060d;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(56,189,248,.3);display:inline-flex;align-items:center;justify-content:center;gap:8px}
       .ip-proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-      .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(11,25,20,.9);color:#94b3a6;font-weight:800;font-size:12px;letter-spacing:.7px;cursor:pointer}
-      .ip-proto-btn.on{background:linear-gradient(135deg,#10b981,#fbbf24);color:#04100b;border-color:transparent}
-      .ip-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(52,211,153,.22);background:rgba(6,15,12,.95);color:#ecfdf5;font-size:14px;outline:none;margin-top:12px}
-      .ip-search:focus{border-color:#fbbf24}
-      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);color:#6ee7b7;font-size:12px;font-weight:700;margin:12px 0 16px}
-      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#34d399}
-      .ip-acct-card{position:relative;background:rgba(10,23,18,.94);border:1px solid rgba(52,211,153,.24);border-radius:18px;padding:18px 16px;margin-bottom:15px;overflow:hidden}
-      .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:30px;height:30px;border-right:3px solid #fbbf24;border-bottom:3px solid #34d399;border-bottom-right-radius:18px;pointer-events:none}
+      .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(16,14,34,.9);color:#a5b4fc;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer}
+      .ip-proto-btn.on{background:linear-gradient(135deg,#00f5d4,#a855f7);color:#05060d;border-color:transparent}
+      .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(56,189,248,.24);background:rgba(8,7,18,.95);color:#f8fafc;font-size:14px;outline:none;margin-top:12px}
+      .ip-search:focus{border-color:#00f5d4;box-shadow:0 0 0 3px rgba(0,245,212,.14)}
+      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(0,245,212,.1);border:1px solid rgba(0,245,212,.28);color:#5eead4;font-size:12px;font-weight:700;margin:12px 0 16px}
+      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#00f5d4}
+      .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(18,15,38,.9),rgba(9,8,20,.96));border:1px solid rgba(56,189,248,.28);border-radius:20px;padding:18px 16px;margin-bottom:15px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42)}
+      .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:30px;height:30px;border-right:3px solid #00f5d4;border-bottom:3px solid #ff2a85;border-bottom-right-radius:20px;pointer-events:none}
       .ip-card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
-      .ip-hex{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:16px;color:#ecfdf5;background:#132b23;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
-      .ip-hex.hot{background:linear-gradient(135deg,#10b981,#fbbf24);color:#04100b}
+      .ip-hex{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:16px;color:#f8fafc;background:#1d1938;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
+      .ip-hex.hot{background:linear-gradient(135deg,#00f5d4,#a855f7);color:#05060d}
       .ip-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
       .ip-uname{font-size:17px;font-weight:800;color:#fff}
-      .ip-tag-off{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:#94b3a6}
-      .ip-tag-on{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(52,211,153,.18);color:#34d399;font-weight:700}
-      .ip-sub-meta{font-size:12px;color:#94b3a6;margin-top:3px}
+      .ip-tag-off{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:#94a3b8}
+      .ip-tag-on{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(0,245,212,.16);color:#00f5d4;font-weight:700}
+      .ip-sub-meta{font-size:12px;color:#a5b4fc;margin-top:3px}
       .ip-uuid-row{display:flex;align-items:center;gap:8px;font-family:monospace;font-size:12px;color:#cbd5e1;margin-top:5px}
       .ip-quota-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.7px;margin-bottom:6px}
       .ip-bar-bg{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
-      .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981,#34d399,#fbbf24)}
+      .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#38bdf8,#a855f7,#ff2a85)}
       .ip-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
       .ip-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-      .ip-mini-box{background:rgba(6,15,12,.9);border:1px solid rgba(52,211,153,.15);border-radius:12px;padding:10px 11px}
-      .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#94b3a6;margin-bottom:3px}
-      .ip-mini-val{font-size:13px;font-weight:700;color:#ecfdf5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ip-mini-box{background:rgba(7,6,16,.9);border:1px solid rgba(168,85,247,.2);border-radius:12px;padding:10px 11px}
+      .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#a5b4fc;margin-bottom:3px}
+      .ip-mini-val{font-size:13px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .ip-btn-row{display:flex;align-items:center;gap:8px}
-      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:11px;background:linear-gradient(135deg,#10b981,#34d399);color:#04100b;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:11px;border:1px solid rgba(244,63,94,.3);background:rgba(30,12,18,.92);color:#fda4af;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-      .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(52,211,153,.2);background:rgba(13,28,22,.95);color:#cbd5e1;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
-      .ip-sq-btn:hover{border-color:#fbbf24;color:#fff}
+      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:11px;background:linear-gradient(135deg,#00f5d4,#38bdf8);color:#05060d;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,42,133,.34);background:rgba(34,12,28,.92);color:#ff85b8;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(56,189,248,.24);background:rgba(19,16,38,.94);color:#cbd5e1;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
+      .ip-sq-btn:hover{border-color:#00f5d4;color:#fff}
       .ip-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0;align-items:end}
       .ip-step-grid .field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:100%}
-      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(6,15,12,.95);border:1px solid rgba(52,211,153,.2);border-radius:11px;padding:7px 6px;min-height:40px}
-      .ip-step-btn{width:26px;height:26px;border:none;border-radius:7px;background:rgba(52,211,153,.18);color:#34d399;font-weight:800;font-size:15px;cursor:pointer}
-      .ip-info-hero{background:linear-gradient(135deg,#10b981,#34d399,#fbbf24);border-radius:13px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#04100b;font-weight:800;margin:4px 0}
+      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(7,6,16,.95);border:1px solid rgba(56,189,248,.24);border-radius:11px;padding:7px 6px;min-height:40px}
+      .ip-step-btn{width:26px;height:26px;border:none;border-radius:7px;background:rgba(0,245,212,.16);color:#00f5d4;font-weight:800;font-size:15px;cursor:pointer}
+      .ip-info-hero{background:linear-gradient(135deg,#00f5d4,#38bdf8,#a855f7);border-radius:13px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#05060d;font-weight:800;margin:4px 0}
       .ip-kv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:13px}
-      .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#94b3a6}
+      .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#a5b4fc}
       .ip-kv-val-wrap{display:inline-flex;align-items:center;gap:8px}
-      .ip-payload{background:#050d0a;border:1px solid rgba(52,211,153,.22);border-radius:11px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#6ee7b7;word-break:break-all;margin:4px 0}
+      .ip-payload{background:#070614;border:1px solid rgba(56,189,248,.24);border-radius:11px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#67e8f9;word-break:break-all;margin:4px 0}
       .ip-qr-box{background:#fff;padding:10px;border-radius:14px;width:180px;height:180px;margin:4px auto;display:grid;place-items:center}
-      .ip-uri-item{background:rgba(8,19,15,.95);border:1px solid rgba(52,211,153,.18);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .ip-uri-item{background:rgba(10,9,24,.95);border:1px solid rgba(168,85,247,.24);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .ip-banner-box{background:#070614;border:1px dashed rgba(0,245,212,.35);border-radius:12px;padding:10px 12px;font-family:monospace;font-size:12px;color:#5eead4}
     `;
     document.head.appendChild(st);
   }
@@ -84,34 +86,42 @@
 
   const state = {
     tab: "core",
+    liveAuto: true,
     xrayProto: "VLESS",
     sshSearch: "",
     xraySearch: "",
-    cpu: 10,
-    memPct: 16,
-    memText: "615.32 MB / 3.82 GB",
+    logFilter: "ALL",
+    cpu: 12,
+    loadText: "0.34 · 0.16 · 0.05",
+    memPct: 18,
+    memText: "692.40 MB / 3.82 GB",
     storagePct: 4,
-    storageText: "3.42 GB / 78.16 GB",
-    downBps: 197,
-    upBps: 127,
-    totalGb: "25.01 GB",
+    storageText: "3.48 GB / 78.16 GB",
+    downBps: 428,
+    upBps: 264,
+    totalGb: "28.44 GB",
     settings: {
       title: "ISMAIL WEBPANEL",
       host: "mr.ismailbugti.ggff.net",
       wsPath: "/ismail",
-      banner: "ISMAIL BUGTI PREMIUM VPS",
+      banner: "ISMAIL BUGTI PREMIUM VPS · FAST ROUTE",
       tgToken: "",
-      tgChatId: ""
+      tgChatId: "",
+      tgNotifyLogin: true,
+      tgNotifyQuota: true
     },
+    admins: [
+      { name: "ISMAIL BUGTI", role: "SUPER", status: "active" }
+    ],
     services: [
-      { id: "haproxy", name: "HAProxy Sovereign Router", desc: "Public 80 / 443 Multiplexer", mem: "running 43.89 MB", state: "running", icon: "gear" },
-      { id: "nginx", name: "Nginx Router & TLS", desc: "ACME & Panel HTTPS", mem: "running 38.62 MB", state: "running", icon: "gear" },
-      { id: "dropbear", name: "Dropbear SSH", desc: "Direct Tunnel Ports 109 / 143", mem: "running 1.00 MB", state: "running", icon: "gear" },
-      { id: "wsproxy", name: "iSMaiL WS-Proxy", desc: "GET /ismail 101 + Real-IP Bridge", mem: "running 13.41 MB", state: "running", icon: "gear" },
-      { id: "xray", name: "Xray-Core Multi-Engine", desc: "VLESS · VMess · Trojan · XHTTP", mem: "running 39.84 MB", state: "running", icon: "bolt" },
-      { id: "guard", name: "iSMaiL Guard", desc: "GB Quota · Expiry · IP Enforcer", mem: "running 15.75 MB", state: "running", icon: "gear" },
+      { id: "haproxy", name: "HAProxy Prism Router", desc: "Public 80 / 443 Multiplexer", mem: "running 44.12 MB", state: "running", icon: "gear" },
+      { id: "nginx", name: "Nginx Router & TLS", desc: "ACME & Panel HTTPS", mem: "running 39.05 MB", state: "running", icon: "gear" },
+      { id: "dropbear", name: "Dropbear SSH", desc: "Direct Tunnel Ports 109 / 143", mem: "running 1.05 MB", state: "running", icon: "gear" },
+      { id: "wsproxy", name: "iSMaiL WS-Proxy", desc: "GET /ismail 101 + Real-IP Bridge", mem: "running 13.84 MB", state: "running", icon: "gear" },
+      { id: "xray", name: "Xray-Core Multi-Engine", desc: "VLESS · VMess · Trojan · XHTTP", mem: "running 41.20 MB", state: "running", icon: "bolt" },
+      { id: "guard", name: "iSMaiL Guard", desc: "GB Quota · Expiry · IP Enforcer", mem: "running 16.10 MB", state: "running", icon: "gear" },
       { id: "tgbot", name: "Telegram Bot", desc: "Full User & Server Control", mem: "-", state: "stopped", icon: "send" },
-      { id: "webpanel", name: "iSMaiL Webpanel", desc: "Command Deck", mem: "running 34.61 MB", state: "running", icon: "gear" }
+      { id: "webpanel", name: "iSMaiL Webpanel", desc: "Command Deck", mem: "running 35.18 MB", state: "running", icon: "gear" }
     ],
     sshUsers: [
       {
@@ -119,11 +129,11 @@
         pass: "bugti786",
         owner: "ismailbugti",
         days: 29,
-        expiry: "2027-01-06",
-        usedGb: 2.29,
+        expiry: "2027-01-08",
+        usedGb: 2.35,
         limitGb: 100,
         limit: 10,
-        liveUsers: 0,
+        liveUsers: 1,
         status: "ACTIVE"
       },
       {
@@ -131,8 +141,8 @@
         pass: "7860",
         owner: "ismailbugti",
         days: 28,
-        expiry: "2027-01-05",
-        usedGb: 1.73,
+        expiry: "2027-01-07",
+        usedGb: 1.78,
         limitGb: 100,
         limit: 10,
         liveUsers: 1,
@@ -146,11 +156,11 @@
         uuid: "d9d20b76-2b10-4c65-8fc1-9920a1b4e701",
         wsPath: "/ismail-vless",
         days: 28,
-        expiry: "2027-01-05",
-        usedGb: 5.51,
+        expiry: "2027-01-07",
+        usedGb: 5.62,
         limitGb: 100,
         userLimit: 10,
-        liveUsers: 0,
+        liveUsers: 1,
         status: "ACTIVE"
       },
       {
@@ -159,8 +169,8 @@
         uuid: "f5b47d7a-a7ca-4adb-9b22-3041c8e2a910",
         wsPath: "/ismail-vless",
         days: 28,
-        expiry: "2027-01-05",
-        usedGb: 2.1,
+        expiry: "2027-01-07",
+        usedGb: 2.14,
         limitGb: 100,
         userLimit: 10,
         liveUsers: 0,
@@ -168,7 +178,7 @@
       }
     ],
     logs: [
-      "[CORE] ISMAIL WEBPANEL v4.0 started",
+      "[CORE] ISMAIL WEBPANEL v5.0 live deck initialized",
       "[SSH] WebSocket listener active on 80 / 443",
       "[XRAY] Multi-engine core ready"
     ]
@@ -179,6 +189,7 @@
   function addLog(msg) {
     const t = new Date().toTimeString().split(" ")[0];
     state.logs.unshift(`[${t}] ${msg}`);
+    if (state.logs.length > 80) state.logs.pop();
   }
 
   function toast(msg) {
@@ -292,15 +303,46 @@
         } else {
           on = (((h >>> ((r * n + c) % 24)) ^ (r * 11 + c * 17)) & 1) === 1;
         }
-        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#050b09"/>`);
+        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#06050e"/>`);
       }
     }
     return `<svg viewBox="0 0 ${n} ${n}" width="156" height="156" shape-rendering="crispEdges">${rects.join("")}</svg>`;
   }
 
+  function syncLivePill() {
+    const tag = $("hudLiveTag");
+    if (!tag) return;
+    tag.classList.toggle("paused", !state.liveAuto);
+    tag.innerHTML = `<i class="live-pulse-dot"></i>${state.liveAuto ? "LIVE 2s" : "PAUSED"}`;
+  }
+
   setInterval(() => {
     $("hudClock").textContent = new Date().toTimeString().split(" ")[0];
   }, 1000);
+
+  setInterval(() => {
+    if (!state.liveAuto || $("app").hidden) return;
+    state.cpu = Math.max(5, Math.min(48, state.cpu + Math.floor(Math.random() * 5) - 2));
+    state.memPct = Math.max(12, Math.min(45, state.memPct + Math.floor(Math.random() * 3) - 1));
+    state.downBps = Math.floor(160 + Math.random() * 520);
+    state.upBps = Math.floor(110 + Math.random() * 340);
+    state.totalGb = (Number(state.totalGb.split(" ")[0]) + 0.01).toFixed(2) + " GB";
+
+    state.sshUsers.forEach((u) => {
+      if (u.status === "ACTIVE" && Math.random() > 0.65) {
+        u.usedGb = Number((u.usedGb + 0.01).toFixed(2));
+      }
+    });
+    state.xrayUsers.forEach((x) => {
+      if (x.status === "ACTIVE" && Math.random() > 0.65) {
+        x.usedGb = Number((x.usedGb + 0.02).toFixed(2));
+      }
+    });
+
+    if (state.tab === "core" && !document.activeElement.closest("#sheetWrap, #paletteWrap")) {
+      renderView("core");
+    }
+  }, 2000);
 
   $("loginForm").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -315,9 +357,10 @@
     $("meAv").textContent = u[0].toUpperCase();
     $("login").hidden = true;
     $("app").hidden = false;
+    syncLivePill();
     addLog(`Admin "${u}" logged in`);
     renderView("core");
-    toast(`Welcome ${u}`);
+    toast(`Live session active for ${u}`);
   });
 
   function closeDrawer() {
@@ -351,6 +394,25 @@
   window.closeModal = closeModal;
   $("sheetWrap").onclick = (e) => {
     if (e.target === $("sheetWrap")) closeModal();
+  };
+
+  window.resetSshQuota = (idx) => {
+    const u = state.sshUsers[idx];
+    if (!u) return;
+    u.usedGb = 0;
+    addLog(`Reset data quota for SSH user "${u.user}"`);
+    renderView("tunnels");
+    toast(`${u.user} quota reset to 0.00 GB`);
+  };
+
+  window.renewSshDays = (idx, addDays = 30) => {
+    const u = state.sshUsers[idx];
+    if (!u) return;
+    u.days += addDays;
+    u.expiry = calcExpiry(u.days);
+    addLog(`Extended SSH user "${u.user}" by +${addDays} days`);
+    renderView("tunnels");
+    toast(`${u.user} extended +${addDays}d`);
   };
 
   window.openSshInfo = (idx) => {
@@ -392,9 +454,14 @@
           <span>${u.expiry} (${u.days}d)</span>
         </div>
         <div class="ip-kv">
-          <span class="ip-kv-k">LIMITS</span>
-          <span><b>${u.limitGb === 0 ? "∞ GB" : u.limitGb + " GB"} · ${u.limit === 0 ? "∞ Users" : u.limit + " Users"}</b></span>
+          <span class="ip-kv-k">USED / LIMIT</span>
+          <span><b>${Number(u.usedGb).toFixed(2)} / ${u.limitGb === 0 ? "∞ GB" : u.limitGb + " GB"} · ${u.limit === 0 ? "∞ Users" : u.limit + " Users"}</b></span>
         </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+        <button class="btn sm" type="button" onclick="resetSshQuota(${idx});openSshInfo(${idx})">${ICONS.refresh} Reset GB</button>
+        <button class="btn sm" type="button" onclick="renewSshDays(${idx},30);openSshInfo(${idx})">+30 Days</button>
       </div>
 
       <div class="kicker" style="margin-top:4px">PORTS &amp; ROUTING</div>
@@ -544,6 +611,16 @@
     toast("SSH account deleted");
   };
 
+  window.rotateXrayUuid = (idx) => {
+    const x = state.xrayUsers[idx];
+    if (!x) return;
+    x.uuid = crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(16)}-8b4c-4e12-9a01-5510a9e2c771`;
+    addLog(`Rotated UUID for Xray user "${x.name}"`);
+    renderView("xray");
+    openXrayQr(idx, 0);
+    toast(`New UUID generated for ${x.name}`);
+  };
+
   window.openXrayQr = (idx, linkIdx = 0) => {
     const x = state.xrayUsers[idx];
     if (!x) return;
@@ -560,7 +637,12 @@
       </div>
 
       <div class="ip-qr-box">${makeQrSvg(active.uri)}</div>
-      <div style="text-align:center;font-size:12px;color:#34d399;font-weight:700">${active.label}</div>
+      <div style="text-align:center;font-size:12px;color:#00f5d4;font-weight:700">${active.label}</div>
+
+      <div style="display:flex;gap:8px">
+        <button class="btn sm" style="flex:1" type="button" onclick="rotateXrayUuid(${idx})">${ICONS.refresh} Rotate UUID</button>
+        <button class="btn sm" style="flex:1" type="button" onclick="copyText('${x.uuid}','UUID')">${ICONS.copy} Copy UUID</button>
+      </div>
 
       ${configs.map((cfg, i) => `
         <div class="ip-uri-item">
@@ -726,11 +808,12 @@
     openModal(`
       <h3 style="font-family:var(--font-display)">${svc.name}</h3>
       <p class="tiny muted">${svc.desc}</p>
+      <div class="ip-banner-box">PID Status: ${svc.state.toUpperCase()} · Memory: ${svc.mem}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
         <button class="btn btn-flame" onclick="setSvcState('${svc.id}','running')">Start</button>
         <button class="btn" onclick="setSvcState('${svc.id}','running')">Restart</button>
         <button class="btn danger" onclick="setSvcState('${svc.id}','stopped')">Stop</button>
-        <button class="btn" onclick="toast('${svc.name}: ${svc.mem}');document.getElementById('sheetWrap').hidden=true">Logs</button>
+        <button class="btn" onclick="toast('${svc.name}: ${svc.mem}');closeModal()">Logs</button>
       </div>
     `);
   };
@@ -739,11 +822,61 @@
     const svc = state.services.find((s) => s.id === id);
     if (!svc) return;
     svc.state = nextState;
-    svc.mem = nextState === "running" ? "running 26.40 MB" : "-";
+    svc.mem = nextState === "running" ? `running ${(12 + Math.random() * 28).toFixed(2)} MB` : "-";
     addLog(`Service "${svc.name}" set to ${nextState}`);
     closeModal();
     renderView(state.tab);
     toast(`${svc.name}: ${nextState}`);
+  };
+
+  window.restartAllServices = () => {
+    state.services.forEach((s) => {
+      s.state = "running";
+      s.mem = `running ${(12 + Math.random() * 28).toFixed(2)} MB`;
+    });
+    addLog("Restarted all core VPS services");
+    renderView("engine");
+    toast("All services restarted");
+  };
+
+  window.openAddAdminModal = () => {
+    openModal(`
+      <div>
+        <div class="kicker">ACCESS CONTROL</div>
+        <h3 style="font-family:var(--font-display);margin:2px 0 0">Add Panel Operator</h3>
+      </div>
+      <label class="field"><span>ADMIN USERNAME</span><input id="admName" placeholder="e.g. Bilal" /></label>
+      <label class="field">
+        <span>ROLE</span>
+        <select id="admRole">
+          <option value="SUPER">SUPER</option>
+          <option value="RESELLER">RESELLER</option>
+        </select>
+      </label>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn" style="flex:1" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-flame" style="flex:1" id="saveAdmBtn">Add Admin</button>
+      </div>
+    `);
+    $("saveAdmBtn").onclick = () => {
+      const name = $("admName").value.trim();
+      const role = $("admRole").value;
+      if (!name) return toast("Enter admin username");
+      state.admins.push({ name, role, status: "active" });
+      addLog(`Added admin "${name}" (${role})`);
+      closeModal();
+      renderView("admins");
+      toast(`Admin "${name}" added`);
+    };
+  };
+
+  window.deleteAdmin = (idx) => {
+    if (state.admins.length <= 1) return toast("At least one admin must remain");
+    const removed = state.admins[idx];
+    state.admins.splice(idx, 1);
+    addLog(`Removed admin "${removed.name}"`);
+    renderView("admins");
+    toast("Admin removed");
   };
 
   function drawReactor() {
@@ -754,10 +887,10 @@
     ctx.clearRect(0, 0, 240, 240);
 
     const rings = [
-      { r: 102, color: "#10b981", frac: 0.34 },
-      { r: 88, color: "#34d399", frac: 0.25 },
-      { r: 74, color: "#fbbf24", frac: 0.19 },
-      { r: 60, color: "#f59e0b", frac: 0.14 }
+      { r: 102, color: "#00f5d4", frac: Math.min(0.95, 0.22 + state.cpu / 100) },
+      { r: 88, color: "#38bdf8", frac: Math.min(0.95, 0.2 + state.memPct / 100) },
+      { r: 74, color: "#a855f7", frac: 0.28 },
+      { r: 60, color: "#ff2a85", frac: 0.18 }
     ];
 
     rings.forEach((rg, idx) => {
@@ -767,7 +900,7 @@
       ctx.lineWidth = 7;
       ctx.stroke();
 
-      const start = -Math.PI * 0.4 + idx * 0.14;
+      const start = -Math.PI * 0.42 + idx * 0.14;
       const end = start + Math.PI * 2 * rg.frac;
       ctx.beginPath();
       ctx.arc(cx, cy, rg.r, start, end);
@@ -784,15 +917,17 @@
     const v = $("view");
 
     if (tab === "core") {
+      const runningCount = state.services.filter((s) => s.state === "running").length;
       bh.innerHTML = `
         <div>
-          <div class="kicker">SOVEREIGN DECK · LIVE TELEMETRY</div>
+          <div class="kicker">PRISM COMMAND DECK · ${runningCount}/${state.services.length} DAEMONS ACTIVE</div>
           <div class="bay-title">Core</div>
-          <div class="bay-sub">Real-time reactor load, multiplexed 80/443 health &amp; interactive service tiles</div>
+          <div class="bay-sub">Live reactor telemetry, multiplexed 80/443 health &amp; interactive service tiles</div>
         </div>
         <div class="head-actions">
-          <button class="btn-sync" id="syncBtn">↻ Sync</button>
-          <button class="btn-launcher" id="launcherBtn">✦ Sovereign Boost</button>
+          <button class="btn-sync" id="syncBtn">↻ Sync Now</button>
+          <button class="btn-sync" id="toggleLiveBtn">${state.liveAuto ? "⏸ Pause Live" : "▶ Resume Live"}</button>
+          <button class="btn-launcher" id="launcherBtn">✦ Prism Turbo</button>
         </div>
       `;
 
@@ -802,7 +937,7 @@
             <canvas id="reactorCanvas" width="240" height="240" style="position:absolute;inset:0"></canvas>
             <div class="reactor-center">
               <div class="reactor-pct">${state.cpu}<span>%</span></div>
-              <div class="reactor-lbl">OPTIMAL</div>
+              <div class="reactor-lbl">${state.cpu > 35 ? "HEAVY" : "OPTIMAL"}</div>
             </div>
           </div>
 
@@ -812,7 +947,7 @@
                 <span class="m-dot-wrap"><i class="m-dot red"></i><span>CPU CORE</span></span>
                 <span class="mono">${state.cpu}%</span>
               </div>
-              <div class="m-sub">load 0.30 · 0.12 · 0.03</div>
+              <div class="m-sub">load ${state.loadText}</div>
             </div>
             <div>
               <div class="m-head">
@@ -830,7 +965,7 @@
             </div>
             <div>
               <div class="m-head">
-                <span class="m-dot-wrap"><i class="m-dot yellow"></i><span>THROUGHPUT</span></span>
+                <span class="m-dot-wrap"><i class="m-dot red"></i><span>THROUGHPUT</span></span>
                 <span class="mono" style="text-align:right">↓ ${state.downBps} B/s</span>
               </div>
               <div class="m-sub">↑ ${state.upBps} B/s · total ${state.totalGb}</div>
@@ -840,7 +975,7 @@
 
         <section class="matrix-card">
           <div class="matrix-head">
-            <div class="matrix-title">SOVEREIGN<br/>SERVICE<br/>MATRIX</div>
+            <div class="matrix-title">PRISM<br/>SERVICE<br/>MATRIX</div>
             <div class="matrix-hint">Tap any tile for Start / Restart / Stop / Logs</div>
           </div>
           <div class="svc-tiles">
@@ -865,15 +1000,22 @@
 
       drawReactor();
       $("syncBtn").onclick = () => {
-        state.downBps = Math.floor(140 + Math.random() * 240);
-        state.upBps = Math.floor(90 + Math.random() * 180);
-        addLog("Telemetry synced");
+        state.cpu = Math.floor(8 + Math.random() * 28);
+        state.downBps = Math.floor(180 + Math.random() * 480);
+        state.upBps = Math.floor(120 + Math.random() * 320);
+        addLog("Telemetry manually synced");
         renderView("core");
         toast("Telemetry synced");
       };
+      $("toggleLiveBtn").onclick = () => {
+        state.liveAuto = !state.liveAuto;
+        syncLivePill();
+        renderView("core");
+        toast(state.liveAuto ? "Live 2s telemetry enabled" : "Live telemetry paused");
+      };
       $("launcherBtn").onclick = () => {
-        addLog("Sovereign Boost triggered");
-        toast("Sovereign Boost triggered");
+        addLog("Prism Turbo boost triggered");
+        toast("Prism Turbo boost active");
       };
     } else if (tab === "tunnels") {
       const q = state.sshSearch.toLowerCase();
@@ -898,7 +1040,7 @@
 
         <button class="ip-full-fire" type="button" onclick="openSshModal()">+ Create SSH Account</button>
 
-        <input class="ip-search" id="sshSearchBox" type="search" placeholder="Search SSH account..." value="${state.sshSearch}" />
+        <input class="ip-search" id="sshSearchBox" type="search" placeholder="Search SSH account or owner..." value="${state.sshSearch}" />
 
         <div class="ip-live-badge">
           <span class="ip-live-dot"></span>
@@ -940,6 +1082,11 @@
                   <div class="ip-mini-lbl">LIVE USERS</div>
                   <div class="ip-mini-val">${u.liveUsers || 0}</div>
                 </div>
+              </div>
+
+              <div style="display:flex;gap:8px;margin-bottom:10px">
+                <button class="btn sm" style="flex:1" type="button" onclick="resetSshQuota(${idx})">${ICONS.refresh} Reset GB</button>
+                <button class="btn sm" style="flex:1" type="button" onclick="renewSshDays(${idx},30)">+30d Renew</button>
               </div>
 
               <div class="ip-btn-row">
@@ -1006,12 +1153,13 @@
                 <div style="flex:1;min-width:0">
                   <div class="ip-name-row">
                     <span class="ip-uname">${x.name}</span>
-                    <span class="ip-tag-off">● ${x.status === "ACTIVE" ? "offline" : "disabled"}</span>
+                    <span class="${x.liveUsers > 0 ? "ip-tag-on" : "ip-tag-off"}">● ${x.status !== "ACTIVE" ? "disabled" : (x.liveUsers > 0 ? x.liveUsers + " online" : "offline")}</span>
                   </div>
                   <div class="ip-sub-meta">${x.proto} · cap ${x.userLimit === 0 ? "∞" : x.userLimit} Users · exp ${x.expiry}</div>
                   <div class="ip-uuid-row">
                     <span>${x.uuid.slice(0, 22)}...</span>
-                    <button class="ip-sq-btn" style="width:30px;height:30px" type="button" onclick="copyText('${x.uuid}','UUID')">${ICONS.copy}</button>
+                    <button class="ip-sq-btn" style="width:30px;height:30px" type="button" title="Copy UUID" onclick="copyText('${x.uuid}','UUID')">${ICONS.copy}</button>
+                    <button class="ip-sq-btn" style="width:30px;height:30px" type="button" title="Rotate UUID" onclick="rotateXrayUuid(${idx})">${ICONS.refresh}</button>
                   </div>
                 </div>
               </div>
@@ -1068,6 +1216,9 @@
           <div class="bay-title">Engine</div>
           <div class="bay-sub">Start, restart, or stop core VPS services</div>
         </div>
+        <div class="head-actions">
+          <button class="btn-launcher" type="button" onclick="restartAllServices()">↻ Restart All Services</button>
+        </div>
       `;
       v.innerHTML = `
         <div class="card">
@@ -1090,7 +1241,7 @@
         <div>
           <div class="kicker">HOST HARDWARE</div>
           <div class="bay-title">VPS Info</div>
-          <div class="bay-sub">System specifications &amp; network ports</div>
+          <div class="bay-sub">System specifications, SSH banner &amp; network ports</div>
         </div>
       `;
       v.innerHTML = `
@@ -1099,6 +1250,8 @@
           <div class="row-between"><span class="muted">SSH Banner</span><span class="mono">SSH-2.0-ISMAIL-Server</span></div>
           <div class="row-between"><span class="muted">Host / CDN</span><span class="mono">${state.settings.host}</span></div>
           <div class="row-between"><span class="muted">Active Ports</span><span class="mono">22, 80, 109, 143, 443</span></div>
+          <div class="row-between"><span class="muted">Total Traffic</span><span class="mono">${state.totalGb}</span></div>
+          <div class="ip-banner-box">${state.settings.banner}</div>
         </div>
       `;
     } else if (tab === "forge") {
@@ -1106,7 +1259,7 @@
         <div>
           <div class="kicker">PANEL CONFIG</div>
           <div class="bay-title">Settings</div>
-          <div class="bay-sub">Customize panel title, host domain, and banner</div>
+          <div class="bay-sub">Customize panel title, host domain, WebSocket path, and banner</div>
         </div>
       `;
       v.innerHTML = `
@@ -1115,7 +1268,10 @@
           <label class="field"><span>DOMAIN / HOST</span><input id="cfgHost" value="${state.settings.host}" /></label>
           <label class="field"><span>WEBSOCKET PATH</span><input id="cfgPath" value="${state.settings.wsPath}" /></label>
           <label class="field"><span>SSH BANNER</span><input id="cfgBanner" value="${state.settings.banner}" /></label>
-          <button class="btn btn-flame" id="saveCfgBtn">Save Settings</button>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button class="btn" style="flex:1" type="button" id="copyCfgBtn">Export Config</button>
+            <button class="btn btn-flame" style="flex:1" type="button" id="saveCfgBtn">Save Settings</button>
+          </div>
         </div>
       `;
       $("saveCfgBtn").onclick = () => {
@@ -1126,6 +1282,9 @@
         addLog("Updated panel settings");
         toast("Settings saved");
       };
+      $("copyCfgBtn").onclick = () => {
+        copyText(JSON.stringify(state.settings, null, 2), "Panel Config JSON");
+      };
     } else if (tab === "admins") {
       bh.innerHTML = `
         <div>
@@ -1133,12 +1292,26 @@
           <div class="bay-title">Admins</div>
           <div class="bay-sub">Panel owner &amp; operator accounts</div>
         </div>
+        <div class="head-actions">
+          <button class="btn-launcher" type="button" onclick="openAddAdminModal()">+ Add Operator</button>
+        </div>
       `;
       v.innerHTML = `
         <div class="card table-wrap">
           <table>
-            <thead><tr><th>Admin</th><th>Role</th><th>Status</th></tr></thead>
-            <tbody><tr><td><b>ISMAIL BUGTI</b></td><td class="mono">SUPER</td><td><span class="st-run">active</span></td></tr></tbody>
+            <thead><tr><th>Admin</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${state.admins.map((a, i) => `
+                <tr>
+                  <td><b>${a.name}</b></td>
+                  <td class="mono">${a.role}</td>
+                  <td><span class="st-run">${a.status}</span></td>
+                  <td>
+                    <button class="btn sm danger" type="button" onclick="deleteAdmin(${i})">Remove</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
           </table>
         </div>
       `;
@@ -1147,33 +1320,57 @@
         <div>
           <div class="kicker">ALERTS &amp; BOT</div>
           <div class="bay-title">Telegram</div>
-          <div class="bay-sub">Configure Telegram bot token and chat ID</div>
+          <div class="bay-sub">Configure Telegram bot token, chat ID &amp; alert triggers</div>
         </div>
       `;
       v.innerHTML = `
         <div class="card">
           <label class="field"><span>BOT TOKEN</span><input id="tgTok" placeholder="123456789:AA..." value="${state.settings.tgToken}" /></label>
           <label class="field"><span>CHAT ID</span><input id="tgChat" placeholder="Enter chat ID" value="${state.settings.tgChatId}" /></label>
-          <button class="btn btn-flame" id="saveTgBtn">Save Telegram Config</button>
+          <label class="row-between" style="cursor:pointer">
+            <span class="tiny">Notify on Admin Login</span>
+            <input type="checkbox" id="tgLoginChk" ${state.settings.tgNotifyLogin ? "checked" : ""} />
+          </label>
+          <label class="row-between" style="cursor:pointer">
+            <span class="tiny">Notify on Quota / Expiry</span>
+            <input type="checkbox" id="tgQuotaChk" ${state.settings.tgNotifyQuota ? "checked" : ""} />
+          </label>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button class="btn" style="flex:1" type="button" id="testTgBtn">Send Test Alert</button>
+            <button class="btn btn-flame" style="flex:1" type="button" id="saveTgBtn">Save Config</button>
+          </div>
         </div>
       `;
       $("saveTgBtn").onclick = () => {
         state.settings.tgToken = $("tgTok").value.trim();
         state.settings.tgChatId = $("tgChat").value.trim();
-        addLog("Updated Telegram bot config");
+        state.settings.tgNotifyLogin = $("tgLoginChk").checked;
+        state.settings.tgNotifyQuota = $("tgQuotaChk").checked;
+        addLog("Updated Telegram bot settings");
         toast("Telegram config saved");
       };
+      $("testTgBtn").onclick = () => {
+        addLog("Sent test Telegram alert");
+        toast("Test alert queued");
+      };
     } else {
+      const shownLogs = state.logs.filter((l) => state.logFilter === "ALL" || l.includes(`[${state.logFilter}]`));
       bh.innerHTML = `
         <div>
           <div class="kicker">EVENT LOGS</div>
           <div class="bay-title">List</div>
-          <div class="bay-sub">Recent actions inside ISMAIL WEBPANEL</div>
+          <div class="bay-sub">Live activity stream inside ISMAIL WEBPANEL</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sync" type="button" onclick="state.logFilter='ALL';renderView('audit')">All</button>
+          <button class="btn-sync" type="button" onclick="state.logFilter='SSH';renderView('audit')">SSH</button>
+          <button class="btn-sync" type="button" onclick="state.logFilter='XRAY';renderView('audit')">Xray</button>
+          <button class="btn danger sm" type="button" onclick="state.logs=[];addLog('Logs cleared');renderView('audit');toast('Logs cleared')">Clear</button>
         </div>
       `;
       v.innerHTML = `
         <div class="card mono tiny">
-          ${state.logs.map((l) => `<div style="padding:6px 0;border-bottom:1px solid var(--border-subtle)">${l}</div>`).join("")}
+          ${shownLogs.map((l) => `<div style="padding:7px 0;border-bottom:1px solid var(--border-subtle)">${l}</div>`).join("")}
         </div>
       `;
     }
@@ -1204,12 +1401,21 @@
     });
   }
 
-  $("btnPalette").onclick = () => {
+  function openPalette() {
     $("paletteWrap").hidden = false;
     $("paletteInput").value = "";
     renderPalette("");
     $("paletteInput").focus();
-  };
+  }
+
+  $("btnPalette").onclick = openPalette;
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if ($("paletteWrap").hidden) openPalette();
+      else $("paletteWrap").hidden = true;
+    }
+  });
   $("paletteInput").oninput = (e) => renderPalette(e.target.value);
   $("paletteWrap").onclick = (e) => {
     if (e.target === $("paletteWrap")) $("paletteWrap").hidden = true;
@@ -1220,6 +1426,7 @@
     toast("Session locked");
   };
 
+  /* ═════════════ PRISM CONSTELLATION & AURORA RAYS ═════════════ */
   const eCan = $("embers"), eCtx = eCan.getContext("2d");
   const fCan = $("sidebarFire"), fCtx = fCan.getContext("2d");
 
@@ -1232,52 +1439,71 @@
   window.addEventListener("resize", resize);
   resize();
 
-  const sparks = Array.from({ length: 32 }, (_, i) => ({
+  const paletteRgb = ["0, 245, 212", "56, 189, 248", "168, 85, 247", "255, 42, 133"];
+  const nodes = Array.from({ length: 44 }, (_, i) => ({
     x: Math.random() * eCan.width,
     y: Math.random() * eCan.height,
-    r: Math.random() * 1.9 + 0.7,
-    vy: -(Math.random() * 0.7 + 0.25),
-    c: i % 2 === 0 ? "52, 211, 153" : "251, 191, 36",
-    a: Math.random() * 0.55 + 0.2
+    vx: (Math.random() - 0.5) * 0.5,
+    vy: (Math.random() - 0.5) * 0.5,
+    r: Math.random() * 1.9 + 0.9,
+    c: paletteRgb[i % paletteRgb.length]
   }));
 
-  const tongues = Array.from({ length: 36 }, (_, i) => ({
+  const rays = Array.from({ length: 34 }, (_, i) => ({
     x: Math.random() * 268,
     y: fCan.height + Math.random() * 140,
-    r: Math.random() * 22 + 10,
-    vy: -(Math.random() * 1.8 + 0.9),
+    r: Math.random() * 24 + 10,
+    vy: -(Math.random() * 1.8 + 0.8),
     life: Math.random(),
-    c: i % 2 === 0 ? "16, 185, 129" : "245, 158, 11"
+    c: paletteRgb[i % paletteRgb.length]
   }));
 
   function loop() {
     eCtx.clearRect(0, 0, eCan.width, eCan.height);
-    for (const s of sparks) {
-      s.y += s.vy;
-      if (s.y < -10) { s.y = eCan.height + 10; s.x = Math.random() * eCan.width; }
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < 0 || n.x > eCan.width) n.vx *= -1;
+      if (n.y < 0 || n.y > eCan.height) n.vy *= -1;
+
       eCtx.beginPath();
-      eCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      eCtx.fillStyle = `rgba(${s.c}, ${s.a})`;
+      eCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      eCtx.fillStyle = `rgba(${n.c}, 0.78)`;
       eCtx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const m = nodes[j];
+        const dx = n.x - m.x, dy = n.y - m.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 115) {
+          eCtx.beginPath();
+          eCtx.moveTo(n.x, n.y);
+          eCtx.lineTo(m.x, m.y);
+          eCtx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 115) * 0.16})`;
+          eCtx.lineWidth = 0.8;
+          eCtx.stroke();
+        }
+      }
     }
 
     fCtx.clearRect(0, 0, fCan.width, fCan.height);
     fCtx.globalCompositeOperation = "lighter";
-    for (const t of tongues) {
-      t.y += t.vy;
-      t.x += Math.sin(t.y * 0.03) * 0.7;
-      t.life -= 0.006;
-      if (t.life <= 0 || t.y < fCan.height * 0.2) {
-        t.x = Math.random() * fCan.width;
-        t.y = fCan.height + 12;
-        t.life = 1;
+    for (const r of rays) {
+      r.y += r.vy;
+      r.x += Math.sin(r.y * 0.03) * 0.75;
+      r.life -= 0.006;
+      if (r.life <= 0 || r.y < fCan.height * 0.18) {
+        r.x = Math.random() * fCan.width;
+        r.y = fCan.height + 14;
+        r.life = 1;
       }
-      const g = fCtx.createRadialGradient(t.x, t.y, 1, t.x, t.y, t.r);
-      g.addColorStop(0, `rgba(${t.c}, ${t.life * 0.32})`);
-      g.addColorStop(1, `rgba(${t.c}, 0)`);
+      const g = fCtx.createRadialGradient(r.x, r.y, 1, r.x, r.y, r.r);
+      g.addColorStop(0, `rgba(${r.c}, ${r.life * 0.34})`);
+      g.addColorStop(1, `rgba(${r.c}, 0)`);
       fCtx.fillStyle = g;
       fCtx.beginPath();
-      fCtx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+      fCtx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
       fCtx.fill();
     }
     fCtx.globalCompositeOperation = "source-over";
