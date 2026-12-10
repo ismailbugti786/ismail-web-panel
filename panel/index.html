@@ -3,37 +3,39 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#050507" />
+  <meta name="theme-color" content="#04060d" />
   <title>ISMAIL WEBPANEL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="app.css?v=2.4" />
+  <link rel="stylesheet" href="app.css?v=3.0" />
 </head>
 <body>
   <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="cyber-grid" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true"></div>
 
   <!-- ═════════════ LOGIN ═════════════ -->
   <section id="login" class="login">
     <form class="login-card" id="loginForm" autocomplete="off">
       <div class="login-logo">
-        <svg viewBox="0 0 64 64" class="flame-svg big"><use href="#flame" /></svg>
+        <svg viewBox="0 0 64 64" class="flame-svg big"><use href="#cyberLogo" /></svg>
         <span class="login-ring"></span>
+        <span class="login-ring-inner"></span>
       </div>
       <h1 class="brand-xl"><span>ISMAIL</span> WEBPANEL</h1>
-      <p class="muted center">Tunnel Command Deck</p>
+      <p class="muted center">Quantum Tunnel Command Deck</p>
       <label class="field">
-        <span>USERNAME</span>
+        <span>OPERATOR ID</span>
         <input name="username" autocomplete="off" required placeholder="Enter username" value="" />
       </label>
       <label class="field">
-        <span>PASSWORD</span>
+        <span>ACCESS KEY</span>
         <input name="password" type="password" autocomplete="new-password" required placeholder="Enter password" value="" />
       </label>
-      <button class="btn btn-flame wide" type="submit"><span>Ignite Session</span></button>
+      <button class="btn btn-flame wide" type="submit"><span>Initialize Session</span></button>
       <p class="login-err" id="loginErr"></p>
-      <p class="tiny dim center" id="loginFoot">secure session · rate-limited</p>
+      <p class="tiny dim center" id="loginFoot">encrypted session · zero-trust guard</p>
     </form>
   </section>
 
@@ -45,7 +47,7 @@
       <canvas id="sidebarFire" class="sidebar-fire" aria-hidden="true"></canvas>
       <div class="sb-inner">
         <div class="sb-brand">
-          <svg viewBox="0 0 64 64" class="flame-svg"><use href="#flame" /></svg>
+          <svg viewBox="0 0 64 64" class="flame-svg"><use href="#cyberLogo" /></svg>
           <div class="brand-txt"><b>ISMAIL</b><small>WEBPANEL</small></div>
           <button class="icon-btn sm sb-close" id="sbClose" type="button" title="Close menu" data-i="x"></button>
         </div>
@@ -64,7 +66,7 @@
 
         <div class="sb-foot">
           <span class="dot lit"></span>
-          <span class="mono tiny muted">FLAME ENGINE v1.0</span>
+          <span class="mono tiny muted">QUANTUM CORE v3.0</span>
         </div>
       </div>
     </aside>
@@ -74,7 +76,7 @@
         <div class="hud-left">
           <button class="icon-btn mob-menu" id="btnMobMenu" type="button" title="Menu" data-i="menu"></button>
           <div class="mob-brand">
-            <svg viewBox="0 0 64 64" class="flame-svg"><use href="#flame" /></svg>
+            <svg viewBox="0 0 64 64" class="flame-svg"><use href="#cyberLogo" /></svg>
             <div class="brand-txt"><b>ISMAIL</b><small>WEBPANEL</small></div>
           </div>
         </div>
@@ -84,7 +86,7 @@
         <div class="hud-right">
           <span class="hud-clock mono" id="hudClock">--:--:--</span>
           <button class="icon-btn" id="btnPalette" title="Command palette (Ctrl+K)" data-i="search"></button>
-          <button class="me" id="btnMe" title="Account">
+          <button class="me" id="btnMe" title="Lock Session">
             <span class="me-av" id="meAv">I</span>
             <span class="me-meta"><b id="meName">ismail</b><em class="role" id="meRole">SUPER</em></span>
           </button>
@@ -106,7 +108,7 @@
     <div class="palette">
       <div class="palette-in">
         <i data-i="search"></i>
-        <input id="paletteInput" placeholder="Type a command… (ssh, ssl, settings…)" autocomplete="off" />
+        <input id="paletteInput" placeholder="Type a command… (ssh, xray, settings…)" autocomplete="off" />
       </div>
       <ul id="paletteList"></ul>
     </div>
@@ -114,25 +116,26 @@
 
   <div class="toasts" id="toasts"></div>
 
-  <!-- SVG Gradients & Flame Symbol -->
+  <!-- SVG Cyber Hologram Logo -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
-      <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#ff1e1e" />
-        <stop offset=".55" stop-color="#ff5a00" />
-        <stop offset="1" stop-color="#ffc400" />
+      <linearGradient id="gCyberMain" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#00f5d4" />
+        <stop offset="50%" stop-color="#3b82f6" />
+        <stop offset="100%" stop-color="#a855f7" />
       </linearGradient>
-      <linearGradient id="gFlameInner" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#ffb000" />
-        <stop offset="1" stop-color="#fff3c4" />
+      <linearGradient id="gCyberCore" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ec4899" />
+        <stop offset="100%" stop-color="#00f5d4" />
       </linearGradient>
-      <symbol id="flame" viewBox="0 0 64 64">
-        <path fill="url(#gFlame)" d="M33 3c2.4 9.6-6.8 14.2-6.8 22.2 0 3.4 2.3 5.8 5.4 5.8 4.6 0 6.9-4.6 5.1-10.3C44.2 25.3 50 33 50 41.4 50 52.2 42 60 32 60S14 52.2 14 41.4C14 27.6 28.4 20.4 33 3z" />
-        <path fill="url(#gFlameInner)" d="M32.4 34c1 4.4-3.2 6.4-3.2 10 0 1.6 1 2.6 2.4 2.6 2 0 3.2-2 2.4-4.6 3 2 4.6 5 4.6 8C38.6 54.4 35.8 57 32 57s-6.6-2.6-6.6-7c0-6.2 5-9.6 7-16z" />
+      <symbol id="cyberLogo" viewBox="0 0 64 64">
+        <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="none" stroke="url(#gCyberMain)" stroke-width="3.2" stroke-linejoin="round" />
+        <polygon points="32,13 48,22.5 48,41.5 32,51 16,41.5 16,22.5" fill="rgba(0,245,212,0.08)" stroke="url(#gCyberCore)" stroke-width="2" />
+        <path d="M35 19L24 34h8l-3 11 11-15h-8l3-11z" fill="url(#gCyberMain)" />
       </symbol>
     </defs>
   </svg>
 
-  <script src="app.js?v=2.4"></script>
+  <script src="app.js?v=3.0"></script>
 </body>
 </html>
