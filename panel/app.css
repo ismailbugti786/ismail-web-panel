@@ -350,8 +350,8 @@ html, body {
 }
 
 .brand-txt b {
-  font-size: 1.1rem;
-  letter-spacing: 1px;
+  font-size: 1.05rem;
+  letter-spacing: 0.9px;
   background: linear-gradient(90deg, var(--p-cyan), var(--p-violet));
   -webkit-background-clip: text;
   background-clip: text;
@@ -359,8 +359,8 @@ html, body {
 }
 
 .brand-txt small {
-  font-size: 0.64rem;
-  letter-spacing: 2px;
+  font-size: 0.62rem;
+  letter-spacing: 1.8px;
   color: #e2e8f0;
   font-weight: 600;
 }
@@ -443,13 +443,13 @@ html, body {
 }
 
 .hud {
-  height: 62px;
-  padding: 0 14px;
+  min-height: 62px;
+  padding: 8px 12px;
   border-bottom: 1px solid rgba(56, 189, 248, 0.22);
-  background: rgba(9, 8, 20, 0.88);
+  background: rgba(9, 8, 20, 0.9);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   position: sticky;
   top: 0;
   z-index: 15;
@@ -458,59 +458,44 @@ html, body {
 .hud-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .mob-brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+}
+
+.mob-brand .flame-svg {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
 }
 
 .hud-spacer {
   flex: 1;
+  min-width: 4px;
 }
 
 .hud-right {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.hud-live-pill {
-  display: inline-flex;
-  align-items: center;
   gap: 6px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--p-cyan);
-  background: rgba(0, 245, 212, 0.1);
-  border: 1px solid rgba(0, 245, 212, 0.28);
-  padding: 4px 9px;
-  border-radius: 999px;
-}
-
-.hud-live-pill.paused {
-  color: var(--p-gold);
-  background: rgba(251, 191, 36, 0.1);
-  border-color: rgba(251, 191, 36, 0.3);
-}
-
-.live-pulse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
+  flex-shrink: 0;
 }
 
 .hud-clock {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--p-sky);
+  white-space: nowrap;
 }
 
 .icon-btn {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
   border-radius: 11px;
   border: 1px solid rgba(168, 85, 247, 0.32);
   background: rgba(20, 17, 38, 0.92);
@@ -530,49 +515,64 @@ html, body {
 }
 
 .icon-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 
 .me {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 8px 3px 3px;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 2px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 245, 212, 0.42);
-  background: transparent;
+  border: 1.5px solid rgba(0, 245, 212, 0.55);
+  background: rgba(16, 14, 34, 0.92);
   color: var(--text);
   cursor: pointer;
 }
 
 .me-av {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
   font-family: var(--font-display);
+  font-size: 0.88rem;
   font-weight: 800;
   color: #05060d;
   background: linear-gradient(135deg, #00f5d4, #a855f7);
 }
 
 .me-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
+  display: none;
 }
 
-.me-meta .role {
-  font-style: normal;
-  font-size: 0.65rem;
-  font-family: var(--font-mono);
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(168, 85, 247, 0.24);
-  color: #e9d5ff;
+@media (min-width: 640px) {
+  .me {
+    padding: 3px 9px 3px 3px;
+    gap: 6px;
+  }
+  .me-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+  }
+  .me-meta .role {
+    font-style: normal;
+    font-size: 0.65rem;
+    font-family: var(--font-mono);
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(168, 85, 247, 0.24);
+    color: #e9d5ff;
+  }
 }
 
 /* ═════════════ BAY HEAD & CORE TELEMETRY ═════════════ */
