@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#06050e" />
+  <meta name="theme-color" content="#070814" />
   <title>ISMAIL WEBPANEL</title>
-  <link rel="stylesheet" href="app.css?v=5.2" />
+  <link rel="stylesheet" href="app.css?v=6.0" />
 </head>
 <body>
   <canvas id="embers" aria-hidden="true"></canvas>
   <div class="cyber-grid" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true"></div>
+
+  <!-- ═════════════ SUBSCRIPTION VIEW (FOR USERS) ═════════════ -->
+  <section id="subView" class="sub-page" hidden></section>
 
   <!-- ═════════════ LOGIN ═════════════ -->
   <section id="login" class="login">
@@ -32,7 +35,7 @@
       </label>
       <button class="btn btn-flame wide" type="submit"><span>Launch Command Deck</span></button>
       <p class="login-err" id="loginErr"></p>
-      <p class="tiny dim center" id="loginFoot">live telemetry · encrypted session · v5.2</p>
+      <p class="tiny dim center" id="loginFoot">live telemetry · encrypted session · v6.0</p>
     </form>
   </section>
 
@@ -63,7 +66,7 @@
 
         <div class="sb-foot">
           <span class="dot lit"></span>
-          <span class="mono tiny muted">PRISM ENGINE v5.2</span>
+          <span class="mono tiny muted">PRISM UI v6.0</span>
         </div>
       </div>
     </aside>
@@ -117,19 +120,19 @@
   <svg width="0" height="0" style="position:absolute">
     <defs>
       <linearGradient id="gPrism" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#00f5d4" />
-        <stop offset="35%" stop-color="#38bdf8" />
-        <stop offset="70%" stop-color="#a855f7" />
-        <stop offset="100%" stop-color="#ff2a85" />
+        <stop offset="0%" stop-color="#22d3ee" />
+        <stop offset="40%" stop-color="#6366f1" />
+        <stop offset="75%" stop-color="#c084fc" />
+        <stop offset="100%" stop-color="#f472b6" />
       </linearGradient>
       <symbol id="prismLogo" viewBox="0 0 64 64">
-        <polygon points="32,5 57,19 57,45 32,59 7,45 7,19" fill="rgba(168,85,247,0.12)" stroke="url(#gPrism)" stroke-width="3" stroke-linejoin="round" />
-        <polygon points="32,14 48,23 48,41 32,50 16,41 16,23" fill="rgba(0,245,212,0.08)" stroke="#38bdf8" stroke-width="1.8" />
+        <polygon points="32,5 57,19 57,45 32,59 7,45 7,19" fill="rgba(99,102,241,0.14)" stroke="url(#gPrism)" stroke-width="3" stroke-linejoin="round" />
+        <polygon points="32,14 48,23 48,41 32,50 16,41 16,23" fill="rgba(34,211,238,0.08)" stroke="#38bdf8" stroke-width="1.8" />
         <path d="M35 18L23 34h8l-3 12 13-16h-8l3-12z" fill="url(#gPrism)" />
       </symbol>
     </defs>
   </svg>
 
-  <script src="app.js?v=5.2"></script>
+  <script src="app.js?v=6.0"></script>
 </body>
 </html>
