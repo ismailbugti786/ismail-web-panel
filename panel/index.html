@@ -3,165 +3,148 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#050711" />
+  <meta name="theme-color" content="#030712" />
   <title>iSMaiL Web Panel — ISMAIL BUGTI</title>
-  <link rel="stylesheet" href="app.css?v=20.0" />
+  <link rel="stylesheet" href="app.css?v=30.0" />
 </head>
 <body>
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-  <div class="ambient-glow" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="nebula-bg" aria-hidden="true"></div>
 
-  <!-- ═════════════ SUBSCRIPTION VIEW ═════════════ -->
-  <section id="subView" class="sub-wrap" hidden></section>
+  <!-- Subscription View -->
+  <section id="subView" class="sub-layer" hidden></section>
 
-  <!-- ═════════════ NEW SPLIT LOGIN SCREEN ═════════════ -->
-  <section id="login" class="auth-stage">
-    <div class="auth-shell">
-      <div class="auth-hero">
-        <div class="auth-chip">
-          <span class="pulse-led"></span>
-          <span>ISMAIL BUGTI · LIVE NODE</span>
-        </div>
+  <!-- ═════════════ LOGIN WITH LIVE ROTATING ORBIT RING ═════════════ -->
+  <section id="login" class="gate-screen">
+    <form class="gate-card" id="loginForm" autocomplete="off">
+      <div class="gate-badge">
+        <span class="led-on"></span>
+        <span>ISMAIL BUGTI · LIVE ORBIT</span>
+      </div>
 
-        <div class="auth-mark-row">
-          <div class="auth-emblem">
-            <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
-              <defs>
-                <linearGradient id="gMain" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#38bdf8" />
-                  <stop offset="50%" stop-color="#a855f7" />
-                  <stop offset="100%" stop-color="#f43f5e" />
-                </linearGradient>
-              </defs>
-              <rect x="6" y="6" width="52" height="52" rx="16" stroke="url(#gMain)" stroke-width="3" fill="rgba(56,189,248,0.12)" />
-              <path d="M22 32h20M32 22v20" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
-              <circle cx="32" cy="32" r="6" fill="#f43f5e" />
-            </svg>
-          </div>
-          <div>
-            <h1 class="auth-title">iSMaiL <span>Web Panel</span></h1>
-            <p class="auth-sub">SSH · WebSocket · TLS · Xray Telemetry</p>
-          </div>
-        </div>
-
-        <div class="auth-specs">
-          <div class="spec-pill"><b>80 / 443</b><span>Multiplexed Edge</span></div>
-          <div class="spec-pill"><b>VLESS · VMESS</b><span>Trojan Core</span></div>
-          <div class="spec-pill"><b>2s STREAM</b><span>Live Telemetry</span></div>
+      <div class="orbit-stage" aria-hidden="true">
+        <div class="orbit-outer"></div>
+        <div class="orbit-sweep"></div>
+        <div class="orbit-inner"></div>
+        <div class="orbit-core">
+          <svg viewBox="0 0 64 64" width="36" height="36" fill="none">
+            <defs>
+              <linearGradient id="gOrbit" x1="0" y1="0" x2="64" y2="64">
+                <stop offset="0%" stop-color="#2dd4bf" />
+                <stop offset="50%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+            <path d="M32 6L54 19V45L32 58L10 45V19L32 6Z" stroke="url(#gOrbit)" stroke-width="3" fill="rgba(45,212,191,0.12)" />
+            <path d="M35 16L21 34h8l-3 14 15-18h-8l4-14z" fill="url(#gOrbit)" />
+          </svg>
         </div>
       </div>
 
-      <form class="auth-form-card" id="loginForm" autocomplete="off">
-        <div class="auth-form-head">
-          <h2>Operator Sign In</h2>
-          <span>v20.0</span>
-        </div>
+      <h1 class="gate-title">iSMaiL <span>Web Panel</span></h1>
+      <p class="gate-sub">ISMAIL BUGTI · Live Tunnel &amp; Telemetry</p>
 
-        <label class="inp-group">
-          <span>USERNAME</span>
-          <input name="username" required autocomplete="off" placeholder="ismail" />
-        </label>
+      <label class="g-field">
+        <span>USERNAME</span>
+        <input name="username" required autocomplete="off" placeholder="Enter operator name" />
+      </label>
 
-        <label class="inp-group">
-          <span>PASSWORD</span>
-          <input name="password" type="password" required autocomplete="new-password" placeholder="••••••••" />
-        </label>
+      <label class="g-field">
+        <span>PASSWORD</span>
+        <input name="password" type="password" required autocomplete="new-password" placeholder="Enter password" />
+      </label>
 
-        <button type="submit" class="btn-primary-glow">
-          Enter Live Control Deck →
-        </button>
+      <button type="submit" class="g-submit">Launch Control Deck</button>
 
-        <div class="auth-err" id="loginErr"></div>
-        <div class="auth-foot">OWNER: <b>ISMAIL BUGTI</b> · iSMaiL Web Panel</div>
-      </form>
-    </div>
+      <div class="g-err" id="loginErr"></div>
+      <div class="g-foot">ISMAIL BUGTI · Live 2s Engine · v30.0</div>
+    </form>
   </section>
 
-  <!-- ═════════════ APP WORKSPACE ═════════════ -->
-  <div id="app" class="ws-layout" hidden>
-    <div class="drawer-dim" id="sbBackdrop" hidden></div>
+  <!-- ═════════════ MAIN CONSOLE ═════════════ -->
+  <div id="app" class="console-wrap" hidden>
+    <div class="drawer-overlay" id="sbBackdrop" hidden></div>
 
-    <aside class="ws-aside" id="sidebar">
-      <div class="aside-top">
-        <div class="aside-brand">
-          <span class="brand-badge">IB</span>
-          <div>
-            <div class="aside-name">iSMaiL Panel</div>
-            <div class="aside-tag">ISMAIL BUGTI</div>
-          </div>
+    <aside class="console-side" id="sidebar">
+      <div class="side-head">
+        <div class="side-mini-ring"><span>IB</span></div>
+        <div class="side-brand-txt">
+          <b>iSMaiL Panel</b>
+          <small>ISMAIL BUGTI</small>
         </div>
-        <button class="btn-icon sb-close" id="sbClose" type="button" title="Close" data-i="x"></button>
+        <button class="c-btn sb-close" id="sbClose" type="button" title="Close" data-i="x"></button>
       </div>
 
-      <div class="aside-sec-lbl">MAIN CONTROL</div>
-      <nav class="aside-menu" id="sbNav">
-        <button data-go="core" class="menu-link active"><i data-nav-i="core"></i><span>Dashboard</span></button>
-        <button data-go="tunnels" class="menu-link"><i data-nav-i="ssh"></i><span>SSH Users</span></button>
-        <button data-go="xray" class="menu-link"><i data-nav-i="xray"></i><span>Xray Clients</span></button>
-        <button data-go="engine" class="menu-link"><i data-nav-i="engine"></i><span>Services</span></button>
-        <button data-go="telemetry" class="menu-link"><i data-nav-i="vps"></i><span>Server Specs</span></button>
+      <nav class="side-nav" id="sbNav">
+        <button data-go="core" class="side-link is-on"><i data-nav-i="core"></i><span>Core</span></button>
+        <button data-go="tunnels" class="side-link"><i data-nav-i="ssh"></i><span>SSH</span></button>
+        <button data-go="xray" class="side-link"><i data-nav-i="xray"></i><span>Xray</span></button>
+        <button data-go="engine" class="side-link"><i data-nav-i="engine"></i><span>Services</span></button>
+        <button data-go="telemetry" class="side-link"><i data-nav-i="vps"></i><span>VPS Info</span></button>
+        <button data-go="forge" class="side-link"><i data-nav-i="settings"></i><span>Settings</span></button>
+        <button data-go="admins" class="side-link"><i data-nav-i="admins"></i><span>Admins</span></button>
+        <button data-go="signals" class="side-link"><i data-nav-i="telegram"></i><span>Telegram</span></button>
+        <button data-go="audit" class="side-link"><i data-nav-i="list"></i><span>Logs</span></button>
       </nav>
 
-      <div class="aside-sec-lbl">SYSTEM &amp; ALERTS</div>
-      <nav class="aside-menu">
-        <button data-go="forge" class="menu-link"><i data-nav-i="settings"></i><span>Settings</span></button>
-        <button data-go="admins" class="menu-link"><i data-nav-i="admins"></i><span>Operators</span></button>
-        <button data-go="signals" class="menu-link"><i data-nav-i="telegram"></i><span>Telegram</span></button>
-        <button data-go="audit" class="menu-link"><i data-nav-i="list"></i><span>Live Logs</span></button>
-      </nav>
-
-      <div class="aside-bottom">
-        <span class="pulse-led"></span>
-        <span>ISMAIL BUGTI · ONLINE</span>
+      <div class="side-foot">
+        <span class="led-on"></span>
+        <span>ISMAIL BUGTI · LIVE</span>
       </div>
     </aside>
 
-    <div class="ws-main">
-      <header class="top-bar">
-        <div class="top-left">
-          <button class="btn-icon mob-menu" id="btnMobMenu" type="button" title="Menu" data-i="menu"></button>
-          <button class="live-chip" id="btnLiveToggle" type="button" title="Pause / Resume live updates">
-            <span class="pulse-led" id="liveDot"></span>
-            <span id="liveLabel">LIVE 2s</span>
+    <div class="console-main">
+      <header class="top-deck">
+        <div class="deck-left">
+          <button class="c-btn mob-menu" id="btnMobMenu" type="button" title="Menu" data-i="menu"></button>
+          <button class="stream-btn" id="btnLiveToggle" type="button" title="Pause / Resume live updates">
+            <span class="led-on" id="liveDot"></span>
+            <span id="liveLabel">LIVE</span>
           </button>
         </div>
 
-        <div class="top-right">
-          <span class="clock-pill" id="hudClock">--:--:--</span>
-          <button class="btn-icon" id="btnPalette" type="button" title="Quick Search (Ctrl+K)" data-i="search"></button>
-          <button class="user-pill" id="btnMe" type="button" title="Lock Session">
-            <span class="user-av" id="meAv">I</span>
-            <span class="user-txt">
-              <b id="meName">ismail</b>
-              <small id="meRole">OWNER</small>
-            </span>
+        <nav class="pill-dock" id="topDock">
+          <button data-go="core" class="dock-btn is-on">Core</button>
+          <button data-go="tunnels" class="dock-btn">SSH</button>
+          <button data-go="xray" class="dock-btn">Xray</button>
+          <button data-go="engine" class="dock-btn">Services</button>
+          <button data-go="forge" class="dock-btn">Settings</button>
+          <button data-go="audit" class="dock-btn">Logs</button>
+        </nav>
+
+        <div class="deck-right">
+          <span class="deck-clock" id="hudClock">--:--:--</span>
+          <button class="c-btn" id="btnPalette" type="button" title="Search (Ctrl+K)" data-i="search"></button>
+          <button class="prof-pill" id="btnMe" type="button" title="Lock Session">
+            <span class="prof-av" id="meAv">I</span>
+            <span class="prof-info"><b id="meName">ismail</b><small id="meRole">OWNER</small></span>
           </button>
         </div>
       </header>
 
-      <div class="page-head" id="bayHead"></div>
-      <main id="view" class="page-body"></main>
+      <div class="stage-head" id="bayHead"></div>
+      <main id="view" class="stage-body"></main>
     </div>
   </div>
 
   <!-- Modal -->
-  <div class="modal-backdrop" id="sheetWrap" hidden>
-    <div class="modal-box" id="sheet" role="dialog" aria-modal="true"></div>
+  <div class="pop-backdrop" id="sheetWrap" hidden>
+    <div class="pop-card" id="sheet" role="dialog" aria-modal="true"></div>
   </div>
 
-  <!-- Quick Command Modal -->
-  <div class="modal-backdrop" id="paletteWrap" hidden>
-    <div class="cmd-box">
-      <div class="cmd-search">
+  <!-- Quick Jump -->
+  <div class="pop-backdrop" id="paletteWrap" hidden>
+    <div class="jump-card">
+      <div class="jump-top">
         <i data-i="search"></i>
-        <input id="paletteInput" placeholder="Search section or action..." autocomplete="off" />
+        <input id="paletteInput" placeholder="Jump to section..." autocomplete="off" />
       </div>
       <ul id="paletteList"></ul>
     </div>
   </div>
 
-  <div class="toast-stack" id="toasts"></div>
+  <div class="toast-tray" id="toasts"></div>
 
-  <script src="app.js?v=20.0"></script>
+  <script src="app.js?v=30.0"></script>
 </body>
 </html>
