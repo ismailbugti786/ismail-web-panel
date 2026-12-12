@@ -83,6 +83,94 @@ body {
   50% { transform: scale(1.4); opacity: 0.5; }
 }
 
+/* ═════════════ CUSTOM iSMaiL WEB PANEL LOGO EMBLEMS ═════════════ */
+.ismail-logo-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.logo-crown {
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+  background: var(--grad-prism);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo-tag {
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: var(--cyan);
+  margin-top: 2px;
+}
+
+.side-logo-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, rgba(0, 245, 212, 0.14), rgba(168, 85, 247, 0.22));
+  border: 1px solid rgba(0, 245, 212, 0.48);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.28);
+  line-height: 1.05;
+  flex-shrink: 0;
+}
+
+.side-logo-emblem b {
+  font-size: 0.76rem;
+  font-weight: 900;
+  background: var(--grad-prism);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.side-logo-emblem small {
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  font-weight: 800;
+  color: var(--cyan);
+  letter-spacing: 0.7px;
+}
+
+.dash-brand-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(0, 245, 212, 0.12), rgba(168, 85, 247, 0.16), rgba(255, 42, 133, 0.12));
+  border: 1px solid rgba(0, 245, 212, 0.42);
+  border-radius: 20px;
+  padding: 13px 16px;
+}
+
+.dash-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-logo-badge {
+  padding: 6px 11px;
+  border-radius: 11px;
+  background: var(--grad-prism);
+  color: #03040a;
+  font-weight: 900;
+  font-size: 0.82rem;
+  letter-spacing: 0.4px;
+}
+
 /* ═════════════ LOGIN WITH LIVE ROTATING RING ═════════════ */
 .login-wrap {
   position: relative;
@@ -134,11 +222,10 @@ body {
   border: 1px solid rgba(0, 245, 212, 0.34);
 }
 
-/* Multi-Layer Rotating Ring */
 .ring-box {
   position: relative;
-  width: 124px;
-  height: 124px;
+  width: 128px;
+  height: 128px;
   margin: 4px auto;
   display: grid;
   place-items: center;
@@ -174,11 +261,11 @@ body {
 .ring-hub {
   position: relative;
   z-index: 2;
-  width: 74px;
-  height: 74px;
+  width: 78px;
+  height: 78px;
   border-radius: 50%;
   background: rgba(6, 9, 22, 0.95);
-  border: 1px solid rgba(168, 85, 247, 0.45);
+  border: 1px solid rgba(0, 245, 212, 0.45);
   display: grid;
   place-items: center;
 }
@@ -296,7 +383,7 @@ body {
   top: 0;
   bottom: 0;
   left: 0;
-  width: 250px;
+  width: 252px;
   z-index: 35;
   background: rgba(8, 11, 25, 0.96);
   backdrop-filter: blur(22px);
@@ -342,19 +429,6 @@ body {
   border-bottom: 1px solid var(--line);
 }
 
-.side-logo-ring {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--grad-prism);
-  color: #fff;
-  font-weight: 900;
-  font-size: 0.84rem;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
-}
-
 .side-brand {
   display: flex;
   flex-direction: column;
@@ -362,7 +436,7 @@ body {
 }
 
 .side-brand b {
-  font-size: 0.96rem;
+  font-size: 0.94rem;
 }
 
 .side-brand small {
