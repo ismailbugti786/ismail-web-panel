@@ -41,50 +41,50 @@
     link: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
   };
 
-  if (!document.getElementById("lux-ui-styles")) {
+  if (!document.getElementById("holo-ui-styles")) {
     const s = document.createElement("style");
-    s.id = "lux-ui-styles";
+    s.id = "holo-ui-styles";
     s.textContent = `
-      .stat-grid-4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-      @media(min-width:820px){.stat-grid-4{grid-template-columns:repeat(4,1fr)}}
-      .stat-lux{position:relative;background:linear-gradient(155deg,rgba(18,24,52,.94),rgba(7,10,23,.98));border:1px solid rgba(168,85,247,.36);border-radius:20px;padding:16px;cursor:pointer;overflow:hidden;transition:transform .16s ease,border-color .2s ease,box-shadow .2s ease}
-      .stat-lux:hover{transform:translateY(-2px);border-color:#00f5d4;box-shadow:0 12px 30px rgba(0,245,212,.14)}
-      .stat-lux::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(0,245,212,.08),transparent 52%,rgba(255,42,133,.08))}
-      .s-lbl{font-family:var(--font-mono);font-size:10.5px;color:#94a3b8;letter-spacing:.9px}
-      .s-val{font-size:1.78rem;font-weight:900;margin:6px 0 3px}
-      .s-sub{font-size:12px;color:#cbd5e1}
-      .prog-rail{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
-      .prog-bar{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#38bdf8,#a855f7,#ff2a85)}
-      .graph-lux{position:relative;background:linear-gradient(155deg,rgba(18,24,52,.94),rgba(7,10,23,.98));border:1px solid rgba(168,85,247,.36);border-radius:22px;padding:16px}
-      .graph-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-      .graph-can{width:100%;height:126px;display:block;border-radius:14px;background:rgba(4,6,15,.9);border:1px solid rgba(168,85,247,.25)}
+      .kpi-4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+      @media(min-width:820px){.kpi-4{grid-template-columns:repeat(4,1fr)}}
+      .kpi-box{position:relative;background:linear-gradient(155deg,rgba(19,26,58,.95),rgba(6,9,22,.98));border:1px solid rgba(0,245,212,.38);border-radius:21px;padding:16px;cursor:pointer;overflow:hidden;transition:transform .16s ease,border-color .2s ease,box-shadow .2s ease}
+      .kpi-box:hover{transform:translateY(-3px);border-color:#ff2a85;box-shadow:0 14px 32px rgba(255,42,133,.18)}
+      .kpi-box::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(0,245,212,.09),transparent 52%,rgba(255,42,133,.09))}
+      .k-lbl{font-family:var(--font-mono);font-size:10.5px;color:#94a3b8;letter-spacing:.9px}
+      .k-val{font-size:1.82rem;font-weight:900;margin:6px 0 3px}
+      .k-sub{font-size:12px;color:#cbd5e1}
+      .meter-track{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+      .meter-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#38bdf8,#9d4edd,#ff2a85)}
+      .flow-card{position:relative;background:linear-gradient(155deg,rgba(19,26,58,.95),rgba(6,9,22,.98));border:1px solid rgba(0,245,212,.38);border-radius:22px;padding:16px}
+      .flow-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+      .flow-can{width:100%;height:128px;display:block;border-radius:14px;background:rgba(3,5,14,.92);border:1px solid rgba(0,245,212,.25)}
       .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
       @media(min-width:760px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
-      .svc-lux{background:linear-gradient(160deg,rgba(21,28,60,.94),rgba(10,14,31,.98));border:1px solid rgba(168,85,247,.3);border-radius:16px;padding:13px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:110px;transition:border-color .18s ease,transform .15s ease}
-      .svc-lux:hover{border-color:#00f5d4;transform:translateY(-2px)}
-      .tag-ok{font-family:var(--font-mono);font-size:11px;color:#00f5d4}
-      .tag-off{font-family:var(--font-mono);font-size:11px;color:#ff2a85}
-      .proto-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-      .proto-chip{padding:10px;border-radius:12px;border:1px solid rgba(168,85,247,.34);background:rgba(14,18,38,.94);color:#cbd5e1;font-weight:800;font-size:12px;cursor:pointer}
-      .proto-chip.on{background:linear-gradient(135deg,#00f5d4,#38bdf8,#a855f7,#ff2a85);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(168,85,247,.35)}
-      .acc-lux{position:relative;background:linear-gradient(155deg,rgba(18,24,52,.94),rgba(7,10,23,.98));border:1px solid rgba(168,85,247,.36);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
-      .acc-top{display:flex;align-items:center;gap:12px}
-      .acc-orb{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#00f5d4,#a855f7,#ff2a85);color:#fff;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(168,85,247,.35)}
-      .limit-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-      .limit-card{background:rgba(4,6,15,.9);border:1px solid rgba(0,245,212,.25);border-radius:14px;padding:10px 12px}
-      .limit-card small{display:block;font-family:var(--font-mono);font-size:10px;color:#00f5d4}
-      .limit-card b{display:block;font-size:13.5px;margin-top:3px}
-      .limit-card span{display:block;font-size:11px;color:#94a3b8;margin-top:2px}
-      .acc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-      .acc-box{background:rgba(4,6,15,.88);border:1px solid rgba(168,85,247,.24);border-radius:12px;padding:9px 10px}
-      .acc-box small{display:block;font-size:10px;color:#94a3b8;font-family:var(--font-mono)}
-      .acc-box b{font-size:13px}
-      .acc-actions{display:flex;flex-wrap:wrap;gap:8px}
+      .svc-card{background:linear-gradient(160deg,rgba(22,30,66,.95),rgba(9,13,30,.98));border:1px solid rgba(0,245,212,.3);border-radius:16px;padding:13px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:110px;transition:border-color .18s ease,transform .15s ease}
+      .svc-card:hover{border-color:#ff2a85;transform:translateY(-2px)}
+      .s-on{font-family:var(--font-mono);font-size:11px;color:#00f5d4}
+      .s-off{font-family:var(--font-mono);font-size:11px;color:#ff2a85}
+      .proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+      .p-tab{padding:10px;border-radius:12px;border:1px solid rgba(0,245,212,.35);background:rgba(15,20,44,.94);color:#cbd5e1;font-weight:800;font-size:12px;cursor:pointer}
+      .p-tab.on{background:linear-gradient(135deg,#00f5d4,#38bdf8,#9d4edd,#ff2a85);color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(255,42,133,.32)}
+      .user-card{position:relative;background:linear-gradient(155deg,rgba(19,26,58,.95),rgba(6,9,22,.98));border:1px solid rgba(0,245,212,.38);border-radius:21px;padding:16px;display:flex;flex-direction:column;gap:12px}
+      .u-top{display:flex;align-items:center;gap:12px}
+      .u-orb{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#00f5d4,#9d4edd,#ff2a85);color:#fff;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 20px rgba(0,245,212,.3)}
+      .lim-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+      .lim-box{background:rgba(3,5,14,.92);border:1px solid rgba(0,245,212,.28);border-radius:14px;padding:10px 12px}
+      .lim-box small{display:block;font-family:var(--font-mono);font-size:10px;color:#00f5d4}
+      .lim-box b{display:block;font-size:13.5px;margin-top:3px}
+      .lim-box span{display:block;font-size:11px;color:#94a3b8;margin-top:2px}
+      .u-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+      .u-cell{background:rgba(3,5,14,.9);border:1px solid rgba(157,78,221,.28);border-radius:12px;padding:9px 10px}
+      .u-cell small{display:block;font-size:10px;color:#94a3b8;font-family:var(--font-mono)}
+      .u-cell b{font-size:13px}
+      .u-btns{display:flex;flex-wrap:wrap;gap:8px}
       .step-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-      .stepper{display:flex;align-items:center;justify-content:space-between;background:rgba(4,6,15,.94);border:1px solid rgba(168,85,247,.36);border-radius:11px;padding:6px}
-      .stepper button{width:26px;height:26px;border:none;border-radius:7px;background:rgba(168,85,247,.28);color:#00f5d4;font-weight:800;cursor:pointer}
-      .code-lux{background:#04060f;border:1px solid rgba(0,245,212,.34);border-radius:12px;padding:10px 12px;font-family:var(--font-mono);font-size:12px;color:#67e8f9;word-break:break-all}
-      .qr-lux{background:#fff;padding:10px;border-radius:14px;width:170px;height:170px;margin:4px auto;display:grid;place-items:center;box-shadow:0 0 24px rgba(0,245,212,.22)}
+      .stepper{display:flex;align-items:center;justify-content:space-between;background:rgba(3,5,14,.95);border:1px solid rgba(0,245,212,.38);border-radius:11px;padding:6px}
+      .stepper button{width:26px;height:26px;border:none;border-radius:7px;background:rgba(0,245,212,.18);color:#00f5d4;font-weight:800;cursor:pointer}
+      .code-box{background:#03050e;border:1px solid rgba(0,245,212,.36);border-radius:12px;padding:10px 12px;font-family:var(--font-mono);font-size:12px;color:#67e8f9;word-break:break-all}
+      .qr-box{background:#fff;padding:10px;border-radius:14px;width:170px;height:170px;margin:4px auto;display:grid;place-items:center;box-shadow:0 0 26px rgba(0,245,212,.28)}
     `;
     document.head.appendChild(s);
   }
@@ -99,26 +99,26 @@
     sshSearch: "",
     xraySearch: "",
     logFilter: "ALL",
-    cpu: 18,
-    loadText: "0.38 · 0.25 · 0.12",
-    memPct: 24,
-    memText: "922.40 MB / 3.82 GB",
-    storagePct: 5,
-    storageText: "4.30 GB / 78.16 GB",
-    downBps: 640,
-    upBps: 395,
-    totalGb: "92.80 GB",
+    cpu: 19,
+    loadText: "0.41 · 0.27 · 0.14",
+    memPct: 25,
+    memText: "954.10 MB / 3.82 GB",
+    storagePct: 6,
+    storageText: "4.42 GB / 78.16 GB",
+    downBps: 680,
+    upBps: 420,
+    totalGb: "104.20 GB",
     sslDays: 89,
     vpsIp: "172.104.189.194",
     vpsOs: "Ubuntu 24.04.5 LTS",
-    vpsUptime: "up 7d 14h 10m",
-    wavePts: [18, 26, 21, 33, 28, 23, 37, 43, 29, 24, 31, 35, 25, 20, 27, 22],
+    vpsUptime: "up 7d 18h 50m",
+    wavePts: [19, 28, 22, 35, 30, 24, 38, 44, 30, 25, 33, 36, 26, 21, 29, 23],
     settings: {
       title: "iSMaiL Web Panel",
       owner: "ISMAIL BUGTI",
       host: "mr.ismailbugti.ggff.net",
       wsPath: "/ismail",
-      banner: "ISMAIL BUGTI · iSMaiL Web Panel NETWORK",
+      banner: "ISMAIL BUGTI · iSMaiL Web Panel CYBER NETWORK",
       tgToken: "",
       tgChatId: "",
       tgNotifyLogin: true,
@@ -126,19 +126,19 @@
     },
     admins: [{ name: "ISMAIL BUGTI", role: "OWNER", status: "active" }],
     services: [
-      { id: "haproxy", name: "HAProxy Edge", desc: "80 / 443 Router", mem: "43.6 MB", state: "running" },
-      { id: "nginx", name: "Nginx TLS", desc: "HTTPS & Proxy", mem: "39.2 MB", state: "running" },
-      { id: "dropbear", name: "Dropbear SSH", desc: "Ports 109 / 143", mem: "1.2 MB", state: "running" },
-      { id: "wsproxy", name: "WS-Proxy", desc: "WebSocket 101 Bridge", mem: "15.3 MB", state: "running" },
-      { id: "xray", name: "Xray Core", desc: "VLESS · VMess · Trojan", mem: "41.8 MB", state: "running" },
-      { id: "guard", name: "Quota Guard", desc: "GB & IP Limit Enforcer", mem: "16.7 MB", state: "running" },
+      { id: "haproxy", name: "HAProxy Edge", desc: "80 / 443 Router", mem: "43.8 MB", state: "running" },
+      { id: "nginx", name: "Nginx TLS", desc: "HTTPS & Proxy", mem: "39.4 MB", state: "running" },
+      { id: "dropbear", name: "Dropbear SSH", desc: "Ports 109 / 143", mem: "1.3 MB", state: "running" },
+      { id: "wsproxy", name: "WS-Proxy", desc: "WebSocket 101 Bridge", mem: "15.5 MB", state: "running" },
+      { id: "xray", name: "Xray Core", desc: "VLESS · VMess · Trojan", mem: "42.0 MB", state: "running" },
+      { id: "guard", name: "Quota Guard", desc: "GB & IP Limit Enforcer", mem: "16.9 MB", state: "running" },
       { id: "tgbot", name: "Telegram Bot", desc: "Alerts & Control", mem: "-", state: "stopped" },
-      { id: "webpanel", name: "iSMaiL Web Panel", desc: "ISMAIL BUGTI UI", mem: "35.5 MB", state: "running" }
+      { id: "webpanel", name: "iSMaiL Web Panel", desc: "ISMAIL BUGTI UI", mem: "35.8 MB", state: "running" }
     ],
     sshUsers: [],
     xrayUsers: [],
     logs: [
-      "[CORE] iSMaiL Web Panel (ISMAIL BUGTI) logo & limits active",
+      "[CORE] iSMaiL Web Panel (ISMAIL BUGTI) cyber prism deck ready",
       "[SSH] SSH GB & IP limit engine online",
       "[XRAY] Xray GB & IP limit engine online"
     ]
@@ -258,7 +258,7 @@
         } else {
           on = (((h >>> ((r * n + c) % 24)) ^ (r * 13 + c * 19)) & 1) === 1;
         }
-        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#03040a"/>`);
+        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#020308"/>`);
       }
     }
     return `<svg viewBox="0 0 ${n} ${n}" width="150" height="150" shape-rendering="crispEdges">${rects.join("")}</svg>`;
@@ -287,7 +287,7 @@
           <div class="kicker">${state.settings.title} · ${state.settings.owner}</div>
           <h3>Account Not Found</h3>
           <p class="xs soft">No account matching "${key}" in current session.</p>
-          <button class="btn-act" type="button" onclick="window.location.hash='';location.reload()">Back to Panel</button>
+          <button class="btn-neon" type="button" onclick="window.location.hash='';location.reload()">Back to Panel</button>
         </div>
       `;
       return true;
@@ -305,17 +305,17 @@
             <div class="kicker">${state.settings.title} · SUBSCRIPTION</div>
             <h2 style="font-size:1.35rem">${name}</h2>
           </div>
-          <span class="${acc.status === "ACTIVE" ? "tag-ok" : "tag-off"}">${acc.status}</span>
+          <span class="${acc.status === "ACTIVE" ? "s-on" : "s-off"}">${acc.status}</span>
         </div>
-        <div class="limit-strip">
-          <div class="limit-card"><small>GB QUOTA LIMIT</small><b>${st.totalText}</b><span>Used ${st.usedText} · Left ${st.remText}</span></div>
-          <div class="limit-card"><small>IP LIMIT</small><b>${ipCap === 0 ? "Unlimited IP" : `${ipCap} IP Max`}</b><span>Active: ${acc.liveUsers || 1} IP</span></div>
+        <div class="lim-row">
+          <div class="lim-box"><small>GB QUOTA LIMIT</small><b>${st.totalText}</b><span>Used ${st.usedText} · Left ${st.remText}</span></div>
+          <div class="lim-box"><small>IP LIMIT</small><b>${ipCap === 0 ? "Unlimited IP" : `${ipCap} IP Max`}</b><span>Active: ${acc.liveUsers || 1} IP</span></div>
         </div>
-        <div class="prog-rail"><div class="prog-bar" style="width:${st.pct}%"></div></div>
-        <div class="code-lux">${subUrl}</div>
+        <div class="meter-track"><div class="meter-fill" style="width:${st.pct}%"></div></div>
+        <div class="code-box">${subUrl}</div>
         <div style="display:flex;gap:8px">
-          <button class="btn-sec" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">Copy Link</button>
-          <button class="btn-act" style="flex:1" type="button" onclick="window.location.hash='';location.reload()">Open Panel</button>
+          <button class="btn-ghost" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">Copy Link</button>
+          <button class="btn-neon" style="flex:1" type="button" onclick="window.location.hash='';location.reload()">Open Panel</button>
         </div>
       </div>
     `;
@@ -421,11 +421,11 @@
   $("sbBackdrop").onclick = closeDrawer;
 
   window.switchTab = (go) => {
-    document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.go === go));
+    document.querySelectorAll(".d-link").forEach((b) => b.classList.toggle("active", b.dataset.go === go));
     renderView(go);
   };
 
-  document.querySelectorAll(".nav-btn").forEach((btn) => {
+  document.querySelectorAll(".d-link").forEach((btn) => {
     btn.onclick = () => {
       closeDrawer();
       switchTab(btn.dataset.go);
@@ -461,14 +461,14 @@
         </div>
         <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
-      <div class="limit-strip">
-        <div class="limit-card"><small>GB QUOTA</small><b>${st.totalText}</b><span>Used ${st.usedText} · Left ${st.remText}</span></div>
-        <div class="limit-card"><small>IP LIMIT</small><b>${ipCap === 0 ? "Unlimited IP" : `${ipCap} IP Max`}</b><span>Active: ${(acc && acc.liveUsers) || 1} IP</span></div>
+      <div class="lim-row">
+        <div class="lim-box"><small>GB QUOTA</small><b>${st.totalText}</b><span>Used ${st.usedText} · Left ${st.remText}</span></div>
+        <div class="lim-box"><small>IP LIMIT</small><b>${ipCap === 0 ? "Unlimited IP" : `${ipCap} IP Max`}</b><span>Active: ${(acc && acc.liveUsers) || 1} IP</span></div>
       </div>
-      <div class="code-lux">${subUrl}</div>
+      <div class="code-box">${subUrl}</div>
       <div style="display:flex;gap:8px">
-        <button class="btn-sec" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.copy} Copy</button>
-        <button class="btn-act" style="flex:1" type="button" onclick="closeModal();window.location.hash='#sub/${type}/${encodeURIComponent(key)}';renderSubscriptionPage()">Open Page</button>
+        <button class="btn-ghost" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.copy} Copy</button>
+        <button class="btn-neon" style="flex:1" type="button" onclick="closeModal();window.location.hash='#sub/${type}/${encodeURIComponent(key)}';renderSubscriptionPage()">Open Page</button>
       </div>
     `);
   };
@@ -538,17 +538,17 @@
         </div>
         <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
-      <div class="list-line"><span class="soft xs">USERNAME</span><b>${u.user}</b></div>
-      <div class="list-line"><span class="soft xs">PASSWORD</span><b>${u.pass}</b></div>
-      <div class="list-line"><span class="soft xs">HOST</span><span class="mono xs">${host}</span></div>
-      <div class="list-line"><span class="soft xs">EXPIRY</span><span>${u.expiry} (${u.days}d)</span></div>
-      <div class="list-line"><span class="soft xs">GB LIMIT / USED</span><span>${st.totalText} · ${st.usedText} used (${st.remText} left)</span></div>
-      <div class="list-line"><span class="soft xs">IP LIMIT</span><b>${ipText}</b></div>
+      <div class="row-item"><span class="soft xs">USERNAME</span><b>${u.user}</b></div>
+      <div class="row-item"><span class="soft xs">PASSWORD</span><b>${u.pass}</b></div>
+      <div class="row-item"><span class="soft xs">HOST</span><span class="mono xs">${host}</span></div>
+      <div class="row-item"><span class="soft xs">EXPIRY</span><span>${u.expiry} (${u.days}d)</span></div>
+      <div class="row-item"><span class="soft xs">GB LIMIT / USED</span><span>${st.totalText} · ${st.usedText} used (${st.remText} left)</span></div>
+      <div class="row-item"><span class="soft xs">IP LIMIT</span><b>${ipText}</b></div>
       <div class="kicker" style="margin-top:4px">CUSTOM PAYLOAD</div>
-      <div class="code-lux">${payload}</div>
+      <div class="code-box">${payload}</div>
       <div style="display:flex;gap:8px;margin-top:4px">
-        <button class="btn-sec" style="flex:1" type="button" onclick="copyText(${JSON.stringify(payload)},'Payload')">Copy Payload</button>
-        <button class="btn-act" style="flex:1" type="button" onclick="copyText(${JSON.stringify(fullText)},'Account Details')">Copy All</button>
+        <button class="btn-ghost" style="flex:1" type="button" onclick="copyText(${JSON.stringify(payload)},'Payload')">Copy Payload</button>
+        <button class="btn-neon" style="flex:1" type="button" onclick="copyText(${JSON.stringify(fullText)},'Account Details')">Copy All</button>
       </div>
     `);
   };
@@ -570,16 +570,16 @@
           </div>
           <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
         </div>
-        <label class="input-wrap"><span>USERNAME</span><input id="sshU" value="${userVal}" placeholder="e.g. ismail01" /></label>
-        <label class="input-wrap"><span>PASSWORD</span><input id="sshP" value="${passVal}" placeholder="e.g. pass123" /></label>
+        <label class="f-box"><span>USERNAME</span><input id="sshU" value="${userVal}" placeholder="e.g. ismail01" /></label>
+        <label class="f-box"><span>PASSWORD</span><input id="sshP" value="${passVal}" placeholder="e.g. pass123" /></label>
         <div class="step-3">
-          <div class="input-wrap"><span>EXPIRY DAYS</span><div class="stepper"><button type="button" data-s="days:-1">−</button><b>${days}d</b><button type="button" data-s="days:1">+</button></div></div>
-          <div class="input-wrap"><span>GB LIMIT (0=∞)</span><div class="stepper"><button type="button" data-s="gb:-10">−</button><b>${gb === 0 ? "∞" : gb + "G"}</b><button type="button" data-s="gb:10">+</button></div></div>
-          <div class="input-wrap"><span>IP LIMIT (0=∞)</span><div class="stepper"><button type="button" data-s="ip:-1">−</button><b>${limit === 0 ? "∞" : limit + "IP"}</b><button type="button" data-s="ip:1">+</button></div></div>
+          <div class="f-box"><span>EXPIRY DAYS</span><div class="stepper"><button type="button" data-s="days:-1">−</button><b>${days}d</b><button type="button" data-s="days:1">+</button></div></div>
+          <div class="f-box"><span>GB LIMIT (0=∞)</span><div class="stepper"><button type="button" data-s="gb:-10">−</button><b>${gb === 0 ? "∞" : gb + "G"}</b><button type="button" data-s="gb:10">+</button></div></div>
+          <div class="f-box"><span>IP LIMIT (0=∞)</span><div class="stepper"><button type="button" data-s="ip:-1">−</button><b>${limit === 0 ? "∞" : limit + "IP"}</b><button type="button" data-s="ip:1">+</button></div></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:6px">
-          <button class="btn-sec" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
-          <button class="btn-act" style="flex:1" type="button" id="saveSshBtn">${existing ? "Save" : "Create"}</button>
+          <button class="btn-ghost" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
+          <button class="btn-neon" style="flex:1" type="button" id="saveSshBtn">${existing ? "Save" : "Create"}</button>
         </div>
       `);
 
@@ -690,14 +690,14 @@
         </div>
         <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
-      <div class="qr-lux">${makeQrSvg(active.uri)}</div>
+      <div class="qr-box">${makeQrSvg(active.uri)}</div>
       <div class="xs mono" style="text-align:center;color:#00f5d4">${active.label}</div>
       <div style="display:flex;gap:8px">
-        <button class="btn-sec sm" style="flex:1" type="button" onclick="copyText('${subUrl}','Sub Link')">${ICONS.link} Sub Link</button>
-        <button class="btn-sec sm" style="flex:1" type="button" onclick="rotateXrayUuid(${idx})">${ICONS.refresh} New UUID</button>
+        <button class="btn-ghost sm" style="flex:1" type="button" onclick="copyText('${subUrl}','Sub Link')">${ICONS.link} Sub Link</button>
+        <button class="btn-ghost sm" style="flex:1" type="button" onclick="rotateXrayUuid(${idx})">${ICONS.refresh} New UUID</button>
       </div>
       ${cfgs.map((c, i) => `
-        <div class="list-line">
+        <div class="row-item">
           <div style="min-width:0;flex:1">
             <div style="font-size:12px;font-weight:700">${c.label}</div>
             <div class="mono xs dim" style="overflow:hidden;text-overflow:ellipsis">${c.uri}</div>
@@ -708,7 +708,7 @@
           </div>
         </div>
       `).join("")}
-      <button class="btn-act" type="button" onclick="copyText(${JSON.stringify(cfgs.map((c) => c.uri).join("\n"))},'All 5 URIs')">Copy All 5 Links</button>
+      <button class="btn-neon" type="button" onclick="copyText(${JSON.stringify(cfgs.map((c) => c.uri).join("\n"))},'All 5 URIs')">Copy All 5 Links</button>
     `);
   };
 
@@ -731,8 +731,8 @@
           <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <label class="input-wrap"><span>NAME</span><input id="xrN" value="${nameVal}" placeholder="e.g. node01" /></label>
-          <label class="input-wrap">
+          <label class="f-box"><span>NAME</span><input id="xrN" value="${nameVal}" placeholder="e.g. node01" /></label>
+          <label class="f-box">
             <span>PROTOCOL</span>
             <select id="xrP">
               <option value="VLESS" ${proto === "VLESS" ? "selected" : ""}>VLESS</option>
@@ -742,13 +742,13 @@
           </label>
         </div>
         <div class="step-3">
-          <div class="input-wrap"><span>EXPIRY DAYS</span><div class="stepper"><button type="button" data-x="days:-1">−</button><b>${days}d</b><button type="button" data-x="days:1">+</button></div></div>
-          <div class="input-wrap"><span>GB LIMIT (0=∞)</span><div class="stepper"><button type="button" data-x="gb:-10">−</button><b>${gb === 0 ? "∞" : gb + "G"}</b><button type="button" data-x="gb:10">+</button></div></div>
-          <div class="input-wrap"><span>IP LIMIT (0=∞)</span><div class="stepper"><button type="button" data-x="ip:-1">−</button><b>${userLimit === 0 ? "∞" : userLimit + "IP"}</b><button type="button" data-x="ip:1">+</button></div></div>
+          <div class="f-box"><span>EXPIRY DAYS</span><div class="stepper"><button type="button" data-x="days:-1">−</button><b>${days}d</b><button type="button" data-x="days:1">+</button></div></div>
+          <div class="f-box"><span>GB LIMIT (0=∞)</span><div class="stepper"><button type="button" data-x="gb:-10">−</button><b>${gb === 0 ? "∞" : gb + "G"}</b><button type="button" data-x="gb:10">+</button></div></div>
+          <div class="f-box"><span>IP LIMIT (0=∞)</span><div class="stepper"><button type="button" data-x="ip:-1">−</button><b>${userLimit === 0 ? "∞" : userLimit + "IP"}</b><button type="button" data-x="ip:1">+</button></div></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:6px">
-          <button class="btn-sec" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
-          <button class="btn-act" style="flex:1" type="button" id="saveXrBtn">${existing ? "Save" : "Create"}</button>
+          <button class="btn-ghost" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
+          <button class="btn-neon" style="flex:1" type="button" id="saveXrBtn">${existing ? "Save" : "Create"}</button>
         </div>
       `);
 
@@ -826,12 +826,12 @@
     openModal(`
       <h3>${s.name}</h3>
       <p class="xs soft">${s.desc}</p>
-      <div class="code-lux">STATE: ${s.state.toUpperCase()} · MEM: ${s.mem}</div>
+      <div class="code-box">STATE: ${s.state.toUpperCase()} · MEM: ${s.mem}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
-        <button class="btn-act" type="button" onclick="setSvc('${s.id}','running')">Start</button>
-        <button class="btn-sec" type="button" onclick="setSvc('${s.id}','running')">Restart</button>
-        <button class="btn-sec danger" type="button" onclick="setSvc('${s.id}','stopped')">Stop</button>
-        <button class="btn-sec" type="button" onclick="toast('${s.name}: ${s.state}');closeModal()">Status</button>
+        <button class="btn-neon" type="button" onclick="setSvc('${s.id}','running')">Start</button>
+        <button class="btn-ghost" type="button" onclick="setSvc('${s.id}','running')">Restart</button>
+        <button class="btn-ghost danger" type="button" onclick="setSvc('${s.id}','stopped')">Stop</button>
+        <button class="btn-ghost" type="button" onclick="toast('${s.name}: ${s.state}');closeModal()">Status</button>
       </div>
     `);
   };
@@ -863,14 +863,14 @@
     openModal(`
       <div class="kicker">${state.settings.title} · ACCESS CONTROL</div>
       <h3>Add Operator</h3>
-      <label class="input-wrap"><span>USERNAME</span><input id="admN" placeholder="Operator name" /></label>
-      <label class="input-wrap">
+      <label class="f-box"><span>USERNAME</span><input id="admN" placeholder="Operator name" /></label>
+      <label class="f-box">
         <span>ROLE</span>
         <select id="admR"><option>OWNER</option><option>SUPER</option><option>RESELLER</option></select>
       </label>
       <div style="display:flex;gap:8px;margin-top:6px">
-        <button class="btn-sec" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
-        <button class="btn-act" style="flex:1" type="button" id="addAdmBtn">Add</button>
+        <button class="btn-ghost" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
+        <button class="btn-neon" style="flex:1" type="button" id="addAdmBtn">Add</button>
       </div>
     `);
     $("addAdmBtn").onclick = () => {
@@ -895,18 +895,18 @@
   };
 
   function drawGraph() {
-    const can = $("graphCan");
+    const can = $("flowCan");
     if (!can) return;
     const dpr = window.devicePixelRatio || 1;
     const w = Math.max(240, Math.floor(can.getBoundingClientRect().width || 340));
-    const h = 126;
+    const h = 128;
     can.width = w * dpr;
     can.height = h * dpr;
     const ctx = can.getContext("2d");
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
 
-    ctx.strokeStyle = "rgba(168,85,247,0.15)";
+    ctx.strokeStyle = "rgba(0,245,212,0.13)";
     for (let y = 26; y < h; y += 30) {
       ctx.beginPath();
       ctx.moveTo(0, y);
@@ -923,8 +923,8 @@
     }));
 
     const fill = ctx.createLinearGradient(0, 0, 0, h);
-    fill.addColorStop(0, "rgba(0,245,212,0.28)");
-    fill.addColorStop(0.5, "rgba(168,85,247,0.12)");
+    fill.addColorStop(0, "rgba(0,245,212,0.32)");
+    fill.addColorStop(0.5, "rgba(157,78,221,0.14)");
     fill.addColorStop(1, "rgba(255,42,133,0.02)");
     ctx.beginPath();
     ctx.moveTo(coords[0].x, h);
@@ -936,7 +936,7 @@
 
     const line = ctx.createLinearGradient(0, 0, w, 0);
     line.addColorStop(0, "#00f5d4");
-    line.addColorStop(0.5, "#a855f7");
+    line.addColorStop(0.5, "#9d4edd");
     line.addColorStop(1, "#ff2a85");
     ctx.beginPath();
     coords.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
@@ -955,66 +955,66 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">${state.settings.title} · ${state.settings.owner}</div>
-          <div class="bay-title">Dashboard</div>
-          <div class="bay-sub">Live telemetry, GB &amp; IP limits, bandwidth &amp; services</div>
+          <div class="page-h1">Dashboard</div>
+          <div class="page-sub">Live telemetry, GB &amp; IP limits, bandwidth &amp; services</div>
         </div>
-        <div class="head-btns">
-          <button class="btn-sec" type="button" id="refreshStatsBtn">↻ Refresh</button>
-          <button class="btn-act" type="button" onclick="switchTab('tunnels')">+ SSH Account</button>
+        <div class="head-actions">
+          <button class="btn-ghost" type="button" id="refreshStatsBtn">↻ Refresh</button>
+          <button class="btn-neon" type="button" onclick="switchTab('tunnels')">+ SSH Account</button>
         </div>
       `;
 
       v.innerHTML = `
-        <section class="dash-brand-banner">
-          <div class="dash-logo-pill">
-            <span class="dash-logo-badge">${state.settings.title}</span>
+        <section class="hero-banner">
+          <div class="hero-logo-box">
+            <span class="hero-logo-tag">${state.settings.title}</span>
             <div>
-              <b style="font-size:.92rem">${state.settings.owner}</b>
+              <b style="font-size:.94rem">${state.settings.owner}</b>
               <div class="xs soft mono">${state.settings.host} · Path ${state.settings.wsPath}</div>
             </div>
           </div>
-          <span class="tag-ok">● GB &amp; IP LIMIT GUARD ACTIVE</span>
+          <span class="s-on">● GB &amp; IP LIMIT GUARD ACTIVE</span>
         </section>
 
-        <section class="stat-grid-4">
-          <div class="stat-lux">
-            <div class="s-lbl">CPU LOAD</div>
-            <div class="s-val" style="color:#00f5d4">${state.cpu}%</div>
-            <div class="s-sub">${state.loadText}</div>
-            <div class="prog-rail"><div class="prog-bar" style="width:${state.cpu}%"></div></div>
+        <section class="kpi-4">
+          <div class="kpi-box">
+            <div class="k-lbl">CPU LOAD</div>
+            <div class="k-val" style="color:#00f5d4">${state.cpu}%</div>
+            <div class="k-sub">${state.loadText}</div>
+            <div class="meter-track"><div class="meter-fill" style="width:${state.cpu}%"></div></div>
           </div>
-          <div class="stat-lux">
-            <div class="s-lbl">MEMORY</div>
-            <div class="s-val" style="color:#c084fc">${state.memPct}%</div>
-            <div class="s-sub">${state.memText}</div>
-            <div class="prog-rail"><div class="prog-bar" style="width:${state.memPct}%"></div></div>
+          <div class="kpi-box">
+            <div class="k-lbl">MEMORY</div>
+            <div class="k-val" style="color:#c084fc">${state.memPct}%</div>
+            <div class="k-sub">${state.memText}</div>
+            <div class="meter-track"><div class="meter-fill" style="width:${state.memPct}%"></div></div>
           </div>
-          <div class="stat-lux" onclick="switchTab('tunnels')">
-            <div class="s-lbl">SSH &amp; XRAY</div>
-            <div class="s-val" style="color:#34d399">${state.sshUsers.length + state.xrayUsers.length}</div>
-            <div class="s-sub">SSH ${state.sshUsers.length} · Xray ${state.xrayUsers.length}</div>
-            <div class="prog-rail"><div class="prog-bar" style="width:${Math.min(100, (state.sshUsers.length + state.xrayUsers.length) * 15)}%"></div></div>
+          <div class="kpi-box" onclick="switchTab('tunnels')">
+            <div class="k-lbl">SSH &amp; XRAY</div>
+            <div class="k-val" style="color:#34d399">${state.sshUsers.length + state.xrayUsers.length}</div>
+            <div class="k-sub">SSH ${state.sshUsers.length} · Xray ${state.xrayUsers.length}</div>
+            <div class="meter-track"><div class="meter-fill" style="width:${Math.min(100, (state.sshUsers.length + state.xrayUsers.length) * 15)}%"></div></div>
           </div>
-          <div class="stat-lux" onclick="switchTab('engine')">
-            <div class="s-lbl">SERVICES</div>
-            <div class="s-val" style="color:#ff2a85">${activeSvc}/${state.services.length}</div>
-            <div class="s-sub">Total ${state.totalGb}</div>
-            <div class="prog-rail"><div class="prog-bar" style="width:${Math.round((activeSvc / state.services.length) * 100)}%"></div></div>
+          <div class="kpi-box" onclick="switchTab('engine')">
+            <div class="k-lbl">SERVICES</div>
+            <div class="k-val" style="color:#ff2a85">${activeSvc}/${state.services.length}</div>
+            <div class="k-sub">Total ${state.totalGb}</div>
+            <div class="meter-track"><div class="meter-fill" style="width:${Math.round((activeSvc / state.services.length) * 100)}%"></div></div>
           </div>
         </section>
 
-        <section class="graph-lux">
-          <div class="graph-top">
+        <section class="flow-card">
+          <div class="flow-head">
             <div>
               <div class="kicker">${state.settings.title} · LIVE FLOW</div>
               <b style="font-size:.95rem">Live Traffic Graph</b>
             </div>
             <span class="mono xs" style="color:#00f5d4">↓ ${state.downBps} B/s · ↑ ${state.upBps} B/s</span>
           </div>
-          <canvas id="graphCan" class="graph-can"></canvas>
+          <canvas id="flowCan" class="flow-can"></canvas>
         </section>
 
-        <section class="lux-card">
+        <section class="neon-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <div>
               <div class="kicker">DAEMONS</div>
@@ -1024,13 +1024,13 @@
           </div>
           <div class="svc-grid">
             ${state.services.map((s) => `
-              <div class="svc-lux" onclick="openServiceModal('${s.id}')">
+              <div class="svc-card" onclick="openServiceModal('${s.id}')">
                 <div>
                   <div style="font-weight:700;font-size:.9rem">${s.name}</div>
                   <div class="xs soft" style="margin-top:3px">${s.desc}</div>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-                  <span class="${s.state === "running" ? "tag-ok" : "tag-off"}">● ${s.state}</span>
+                  <span class="${s.state === "running" ? "s-on" : "s-off"}">● ${s.state}</span>
                   <span class="mono xs dim">${s.mem}</span>
                 </div>
               </div>
@@ -1057,40 +1057,40 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">${state.settings.title} · SSH · GB &amp; IP LIMIT</div>
-          <div class="bay-title">SSH Users</div>
-          <div class="bay-sub">Direct (22, 109, 143) · SSL (443) · WS (80 / 443)</div>
+          <div class="page-h1">SSH Users</div>
+          <div class="page-sub">Direct (22, 109, 143) · SSL (443) · WS (80 / 443)</div>
         </div>
-        <div class="head-btns">
-          <button class="btn-act" type="button" onclick="openSshModal()">+ Create SSH</button>
+        <div class="head-actions">
+          <button class="btn-neon" type="button" onclick="openSshModal()">+ Create SSH</button>
         </div>
       `;
 
       v.innerHTML = `
-        <input style="width:100%;padding:11px 14px;border-radius:13px;background:rgba(14,18,38,.94);border:1px solid rgba(168,85,247,.36);color:#fff" id="sshQ" type="search" placeholder="Search SSH user..." value="${state.sshSearch}" />
+        <input style="width:100%;padding:11px 14px;border-radius:13px;background:rgba(15,20,44,.94);border:1px solid rgba(0,245,212,.36);color:#fff" id="sshQ" type="search" placeholder="Search SSH user..." value="${state.sshSearch}" />
         ${rows.length === 0 ? `
-          <div class="lux-card"><span class="xs soft">No SSH users yet. Click "+ Create SSH" above to set GB Limit &amp; IP Limit.</span></div>
+          <div class="neon-card"><span class="xs soft">No SSH users yet. Click "+ Create SSH" above to set GB Limit &amp; IP Limit.</span></div>
         ` : rows.map(({ u, idx }) => {
           const st = getUsage(u.usedGb, u.limitGb);
           const ipLabel = u.limit === 0 ? "Unlimited IP" : `${u.limit} IP Limit`;
           return `
-            <div class="acc-lux">
-              <div class="acc-top">
-                <div class="acc-orb">${u.user[0].toUpperCase()}</div>
+            <div class="user-card">
+              <div class="u-top">
+                <div class="u-orb">${u.user[0].toUpperCase()}</div>
                 <div style="flex:1;min-width:0">
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                     <b>${u.user}</b>
-                    <span class="${u.status === "ACTIVE" ? "tag-ok" : "tag-off"}">${u.status}</span>
+                    <span class="${u.status === "ACTIVE" ? "s-on" : "s-off"}">${u.status}</span>
                   </div>
                   <div class="xs soft">Exp ${u.expiry} (${u.days}d) · GB Limit: ${st.totalText} · ${ipLabel}</div>
                 </div>
               </div>
-              <div class="limit-strip">
-                <div class="limit-card">
+              <div class="lim-row">
+                <div class="lim-box">
                   <small>GB QUOTA LIMIT</small>
                   <b>${st.totalText}</b>
                   <span>Used ${st.usedText} · Left ${st.remText}</span>
                 </div>
-                <div class="limit-card">
+                <div class="lim-box">
                   <small>IP LIMIT</small>
                   <b>${ipLabel}</b>
                   <span>Active: ${u.liveUsers || 1} IP connected</span>
@@ -1101,23 +1101,23 @@
                   <span>USED ${st.usedText}</span>
                   <span>LEFT ${st.remText}</span>
                 </div>
-                <div class="prog-rail"><div class="prog-bar" style="width:${st.pct}%"></div></div>
+                <div class="meter-track"><div class="meter-fill" style="width:${st.pct}%"></div></div>
               </div>
-              <div class="acc-grid">
-                <div class="acc-box"><small>PASSWORD</small><b>${u.pass}</b></div>
-                <div class="acc-box"><small>GB LIMIT</small><b>${st.totalText}</b></div>
-                <div class="acc-box"><small>IP LIMIT</small><b>${u.limit === 0 ? "∞ IP" : u.limit + " IP"}</b></div>
+              <div class="u-3">
+                <div class="u-cell"><small>PASSWORD</small><b>${u.pass}</b></div>
+                <div class="u-cell"><small>GB LIMIT</small><b>${st.totalText}</b></div>
+                <div class="u-cell"><small>IP LIMIT</small><b>${u.limit === 0 ? "∞ IP" : u.limit + " IP"}</b></div>
               </div>
-              <div class="acc-actions">
-                <button class="btn-act" style="flex:1" type="button" onclick="openSshInfo(${idx})">Info &amp; Payload</button>
-                <button class="btn-sec sm" type="button" onclick="addSshGb(${idx},50)">+50GB</button>
-                <button class="btn-sec sm" type="button" onclick="cycleSshIpLimit(${idx})">IP Limit</button>
-                <button class="btn-sec sm" type="button" onclick="resetSshQuota(${idx})">Reset GB</button>
-                <button class="btn-sec sm" type="button" onclick="renewSshDays(${idx},30)">+30d</button>
-                <button class="btn-sec sm" type="button" onclick="openSubModal('ssh','${u.user}')">Sub</button>
-                <button class="btn-sec sm" type="button" onclick="toggleSshUser(${idx})">${ICONS.power}</button>
-                <button class="btn-sec sm" type="button" onclick="openSshModal(${idx})">${ICONS.edit}</button>
-                <button class="btn-sec sm danger" type="button" onclick="deleteSshUser(${idx})">${ICONS.trash}</button>
+              <div class="u-btns">
+                <button class="btn-neon" style="flex:1" type="button" onclick="openSshInfo(${idx})">Info &amp; Payload</button>
+                <button class="btn-ghost sm" type="button" onclick="addSshGb(${idx},50)">+50GB</button>
+                <button class="btn-ghost sm" type="button" onclick="cycleSshIpLimit(${idx})">IP Limit</button>
+                <button class="btn-ghost sm" type="button" onclick="resetSshQuota(${idx})">Reset GB</button>
+                <button class="btn-ghost sm" type="button" onclick="renewSshDays(${idx},30)">+30d</button>
+                <button class="btn-ghost sm" type="button" onclick="openSubModal('ssh','${u.user}')">Sub</button>
+                <button class="btn-ghost sm" type="button" onclick="toggleSshUser(${idx})">${ICONS.power}</button>
+                <button class="btn-ghost sm" type="button" onclick="openSshModal(${idx})">${ICONS.edit}</button>
+                <button class="btn-ghost sm danger" type="button" onclick="deleteSshUser(${idx})">${ICONS.trash}</button>
               </div>
             </div>
           `;
@@ -1139,64 +1139,64 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">${state.settings.title} · XRAY CORE</div>
-          <div class="bay-title">Xray Clients</div>
-          <div class="bay-sub">VLESS · VMess · Trojan · GB &amp; IP Limit</div>
+          <div class="page-h1">Xray Clients</div>
+          <div class="page-sub">VLESS · VMess · Trojan · GB &amp; IP Limit</div>
         </div>
-        <div class="head-btns">
-          <button class="btn-act" type="button" onclick="openXrayModal()">+ New ${state.xrayProto}</button>
+        <div class="head-actions">
+          <button class="btn-neon" type="button" onclick="openXrayModal()">+ New ${state.xrayProto}</button>
         </div>
       `;
 
       v.innerHTML = `
-        <div class="proto-bar">
+        <div class="proto-tabs">
           ${["VLESS", "VMESS", "TROJAN"].map((p) => `
-            <button type="button" class="proto-chip ${state.xrayProto === p ? "on" : ""}" data-p="${p}">${p}</button>
+            <button type="button" class="p-tab ${state.xrayProto === p ? "on" : ""}" data-p="${p}">${p}</button>
           `).join("")}
         </div>
-        <input style="width:100%;padding:11px 14px;border-radius:13px;background:rgba(14,18,38,.94);border:1px solid rgba(168,85,247,.36);color:#fff" id="xrQ" type="search" placeholder="Search ${state.xrayProto} client..." value="${state.xraySearch}" />
+        <input style="width:100%;padding:11px 14px;border-radius:13px;background:rgba(15,20,44,.94);border:1px solid rgba(0,245,212,.36);color:#fff" id="xrQ" type="search" placeholder="Search ${state.xrayProto} client..." value="${state.xraySearch}" />
         ${rows.length === 0 ? `
-          <div class="lux-card"><span class="xs soft">No ${state.xrayProto} clients yet. Click "+ New ${state.xrayProto}" above.</span></div>
+          <div class="neon-card"><span class="xs soft">No ${state.xrayProto} clients yet. Click "+ New ${state.xrayProto}" above.</span></div>
         ` : rows.map(({ x, idx }) => {
           const st = getUsage(x.usedGb, x.limitGb);
           const ipLabel = x.userLimit === 0 ? "Unlimited IP" : `${x.userLimit} IP Limit`;
           return `
-            <div class="acc-lux">
-              <div class="acc-top">
-                <div class="acc-orb">${x.name[0].toUpperCase()}</div>
+            <div class="user-card">
+              <div class="u-top">
+                <div class="u-orb">${x.name[0].toUpperCase()}</div>
                 <div style="flex:1;min-width:0">
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                     <b>${x.name}</b>
-                    <span class="${x.status === "ACTIVE" ? "tag-ok" : "tag-off"}">${x.status}</span>
+                    <span class="${x.status === "ACTIVE" ? "s-on" : "s-off"}">${x.status}</span>
                   </div>
                   <div class="mono xs soft">${x.uuid.slice(0, 24)}… · ${ipLabel}</div>
                 </div>
               </div>
-              <div class="limit-strip">
-                <div class="limit-card">
+              <div class="lim-row">
+                <div class="lim-box">
                   <small>GB QUOTA LIMIT</small>
                   <b>${st.totalText}</b>
                   <span>Used ${st.usedText} · Left ${st.remText}</span>
                 </div>
-                <div class="limit-card">
+                <div class="lim-box">
                   <small>IP LIMIT</small>
                   <b>${ipLabel}</b>
                   <span>Active: ${x.liveUsers || 1} IP connected</span>
                 </div>
               </div>
-              <div class="prog-rail"><div class="prog-bar" style="width:${st.pct}%"></div></div>
-              <div class="acc-grid">
-                <div class="acc-box"><small>GB LIMIT</small><b>${st.totalText}</b></div>
-                <div class="acc-box"><small>IP LIMIT</small><b>${x.userLimit === 0 ? "∞ IP" : x.userLimit + " IP"}</b></div>
-                <div class="acc-box"><small>EXPIRY</small><b>${x.days}d</b></div>
+              <div class="meter-track"><div class="meter-fill" style="width:${st.pct}%"></div></div>
+              <div class="u-3">
+                <div class="u-cell"><small>GB LIMIT</small><b>${st.totalText}</b></div>
+                <div class="u-cell"><small>IP LIMIT</small><b>${x.userLimit === 0 ? "∞ IP" : x.userLimit + " IP"}</b></div>
+                <div class="u-cell"><small>EXPIRY</small><b>${x.days}d</b></div>
               </div>
-              <div class="acc-actions">
-                <button class="btn-act" style="flex:1" type="button" onclick="openXrayQr(${idx},0)">Links &amp; QR</button>
-                <button class="btn-sec sm" type="button" onclick="addXrayGb(${idx},50)">+50GB</button>
-                <button class="btn-sec sm" type="button" onclick="cycleXrayIpLimit(${idx})">IP Limit</button>
-                <button class="btn-sec sm" type="button" onclick="openSubModal('xray','${x.name}')">Sub</button>
-                <button class="btn-sec sm" type="button" onclick="toggleXrayUser(${idx})">${ICONS.power}</button>
-                <button class="btn-sec sm" type="button" onclick="openXrayModal(${idx})">${ICONS.edit}</button>
-                <button class="btn-sec sm danger" type="button" onclick="deleteXrayUser(${idx})">${ICONS.trash}</button>
+              <div class="u-btns">
+                <button class="btn-neon" style="flex:1" type="button" onclick="openXrayQr(${idx},0)">Links &amp; QR</button>
+                <button class="btn-ghost sm" type="button" onclick="addXrayGb(${idx},50)">+50GB</button>
+                <button class="btn-ghost sm" type="button" onclick="cycleXrayIpLimit(${idx})">IP Limit</button>
+                <button class="btn-ghost sm" type="button" onclick="openSubModal('xray','${x.name}')">Sub</button>
+                <button class="btn-ghost sm" type="button" onclick="toggleXrayUser(${idx})">${ICONS.power}</button>
+                <button class="btn-ghost sm" type="button" onclick="openXrayModal(${idx})">${ICONS.edit}</button>
+                <button class="btn-ghost sm danger" type="button" onclick="deleteXrayUser(${idx})">${ICONS.trash}</button>
               </div>
             </div>
           `;
@@ -1220,24 +1220,24 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">${state.settings.title} · DAEMON CONTROL</div>
-          <div class="bay-title">Services</div>
-          <div class="bay-sub">Start, restart or stop core services</div>
+          <div class="page-h1">Services</div>
+          <div class="page-sub">Start, restart or stop core services</div>
         </div>
-        <div class="head-btns">
-          <button class="btn-act" type="button" onclick="restartAllSvc()">↻ Restart All</button>
+        <div class="head-actions">
+          <button class="btn-neon" type="button" onclick="restartAllSvc()">↻ Restart All</button>
         </div>
       `;
       v.innerHTML = `
-        <div class="lux-card">
+        <div class="neon-card">
           ${state.services.map((s) => `
-            <div class="list-line">
+            <div class="row-item">
               <div>
                 <b>${s.name}</b>
-                <div class="xs ${s.state === "running" ? "tag-ok" : "tag-off"}">${s.state} · ${s.mem}</div>
+                <div class="xs ${s.state === "running" ? "s-on" : "s-off"}">${s.state} · ${s.mem}</div>
               </div>
               <div style="display:flex;gap:6px">
-                <button class="btn-sec sm" type="button" onclick="setSvc('${s.id}','running')">Restart</button>
-                <button class="btn-sec sm danger" type="button" onclick="setSvc('${s.id}','stopped')">Stop</button>
+                <button class="btn-ghost sm" type="button" onclick="setSvc('${s.id}','running')">Restart</button>
+                <button class="btn-ghost sm danger" type="button" onclick="setSvc('${s.id}','stopped')">Stop</button>
               </div>
             </div>
           `).join("")}
@@ -1247,40 +1247,40 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">${state.settings.title} · HOST NODE</div>
-          <div class="bay-title">Server Info</div>
-          <div class="bay-sub">VPS specifications &amp; banner</div>
+          <div class="page-h1">Server Info</div>
+          <div class="page-sub">VPS specifications &amp; banner</div>
         </div>
       `;
       v.innerHTML = `
-        <div class="lux-card">
-          <div class="list-line"><span class="soft xs">PANEL</span><b>${state.settings.title}</b></div>
-          <div class="list-line"><span class="soft xs">OWNER</span><b>${state.settings.owner}</b></div>
-          <div class="list-line"><span class="soft xs">IP ADDRESS</span><span class="mono xs">${state.vpsIp}</span></div>
-          <div class="list-line"><span class="soft xs">OS</span><b>${state.vpsOs}</b></div>
-          <div class="list-line"><span class="soft xs">UPTIME</span><span class="mono xs">${state.vpsUptime}</span></div>
-          <div class="list-line"><span class="soft xs">HOST</span><span class="mono xs">${state.settings.host}</span></div>
-          <div class="list-line"><span class="soft xs">STORAGE</span><span class="mono xs">${state.storageText}</span></div>
-          <div class="code-lux" style="margin-top:8px">${state.settings.banner}</div>
+        <div class="neon-card">
+          <div class="row-item"><span class="soft xs">PANEL</span><b>${state.settings.title}</b></div>
+          <div class="row-item"><span class="soft xs">OWNER</span><b>${state.settings.owner}</b></div>
+          <div class="row-item"><span class="soft xs">IP ADDRESS</span><span class="mono xs">${state.vpsIp}</span></div>
+          <div class="row-item"><span class="soft xs">OS</span><b>${state.vpsOs}</b></div>
+          <div class="row-item"><span class="soft xs">UPTIME</span><span class="mono xs">${state.vpsUptime}</span></div>
+          <div class="row-item"><span class="soft xs">HOST</span><span class="mono xs">${state.settings.host}</span></div>
+          <div class="row-item"><span class="soft xs">STORAGE</span><span class="mono xs">${state.storageText}</span></div>
+          <div class="code-box" style="margin-top:8px">${state.settings.banner}</div>
         </div>
       `;
     } else if (tab === "forge") {
       bh.innerHTML = `
         <div>
           <div class="kicker">${state.settings.title} · CONFIGURATION</div>
-          <div class="bay-title">Settings</div>
-          <div class="bay-sub">Panel title, owner, host, WS path &amp; banner</div>
+          <div class="page-h1">Settings</div>
+          <div class="page-sub">Panel title, owner, host, WS path &amp; banner</div>
         </div>
       `;
       v.innerHTML = `
-        <div class="lux-card" style="display:flex;flex-direction:column;gap:12px">
-          <label class="input-wrap"><span>PANEL TITLE</span><input id="cTitle" value="${state.settings.title}" /></label>
-          <label class="input-wrap"><span>OWNER NAME</span><input id="cOwner" value="${state.settings.owner}" /></label>
-          <label class="input-wrap"><span>HOST / DOMAIN</span><input id="cHost" value="${state.settings.host}" /></label>
-          <label class="input-wrap"><span>WS PATH</span><input id="cPath" value="${state.settings.wsPath}" /></label>
-          <label class="input-wrap"><span>BANNER</span><input id="cBanner" value="${state.settings.banner}" /></label>
+        <div class="neon-card" style="display:flex;flex-direction:column;gap:12px">
+          <label class="f-box"><span>PANEL TITLE</span><input id="cTitle" value="${state.settings.title}" /></label>
+          <label class="f-box"><span>OWNER NAME</span><input id="cOwner" value="${state.settings.owner}" /></label>
+          <label class="f-box"><span>HOST / DOMAIN</span><input id="cHost" value="${state.settings.host}" /></label>
+          <label class="f-box"><span>WS PATH</span><input id="cPath" value="${state.settings.wsPath}" /></label>
+          <label class="f-box"><span>BANNER</span><input id="cBanner" value="${state.settings.banner}" /></label>
           <div style="display:flex;gap:8px;margin-top:4px">
-            <button class="btn-sec" style="flex:1" type="button" onclick="copyText(JSON.stringify(state.settings,null,2),'Config')">Export JSON</button>
-            <button class="btn-act" style="flex:1" type="button" id="saveSetBtn">Save</button>
+            <button class="btn-ghost" style="flex:1" type="button" onclick="copyText(JSON.stringify(state.settings,null,2),'Config')">Export JSON</button>
+            <button class="btn-neon" style="flex:1" type="button" id="saveSetBtn">Save</button>
           </div>
         </div>
       `;
@@ -1297,15 +1297,15 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">${state.settings.title} · ACCESS CONTROL</div>
-          <div class="bay-title">Operators</div>
-          <div class="bay-sub">Manage panel operators</div>
+          <div class="page-h1">Operators</div>
+          <div class="page-sub">Manage panel operators</div>
         </div>
-        <div class="head-btns">
-          <button class="btn-act" type="button" onclick="openAdminModal()">+ Add Operator</button>
+        <div class="head-actions">
+          <button class="btn-neon" type="button" onclick="openAdminModal()">+ Add Operator</button>
         </div>
       `;
       v.innerHTML = `
-        <div class="lux-card tbl-wrap">
+        <div class="neon-card tbl-wrap">
           <table>
             <thead><tr><th>Operator</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>
@@ -1313,8 +1313,8 @@
                 <tr>
                   <td><b>${a.name}</b></td>
                   <td class="mono xs">${a.role}</td>
-                  <td><span class="tag-ok">${a.status}</span></td>
-                  <td><button class="btn-sec sm danger" type="button" onclick="removeAdmin(${i})">Remove</button></td>
+                  <td><span class="s-on">${a.status}</span></td>
+                  <td><button class="btn-ghost sm danger" type="button" onclick="removeAdmin(${i})">Remove</button></td>
                 </tr>
               `).join("")}
             </tbody>
@@ -1325,19 +1325,19 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">${state.settings.title} · NOTIFICATIONS</div>
-          <div class="bay-title">Telegram</div>
-          <div class="bay-sub">Bot token, chat ID &amp; alert toggles</div>
+          <div class="page-h1">Telegram</div>
+          <div class="page-sub">Bot token, chat ID &amp; alert toggles</div>
         </div>
       `;
       v.innerHTML = `
-        <div class="lux-card" style="display:flex;flex-direction:column;gap:12px">
-          <label class="input-wrap"><span>BOT TOKEN</span><input id="tTok" value="${state.settings.tgToken}" placeholder="123456:ABC..." /></label>
-          <label class="input-wrap"><span>CHAT ID</span><input id="tChat" value="${state.settings.tgChatId}" placeholder="-100..." /></label>
-          <label class="list-line" style="cursor:pointer"><span class="xs">Login Alerts</span><input type="checkbox" id="tLog" ${state.settings.tgNotifyLogin ? "checked" : ""} /></label>
-          <label class="list-line" style="cursor:pointer"><span class="xs">Quota Alerts</span><input type="checkbox" id="tQta" ${state.settings.tgNotifyQuota ? "checked" : ""} /></label>
+        <div class="neon-card" style="display:flex;flex-direction:column;gap:12px">
+          <label class="f-box"><span>BOT TOKEN</span><input id="tTok" value="${state.settings.tgToken}" placeholder="123456:ABC..." /></label>
+          <label class="f-box"><span>CHAT ID</span><input id="tChat" value="${state.settings.tgChatId}" placeholder="-100..." /></label>
+          <label class="row-item" style="cursor:pointer"><span class="xs">Login Alerts</span><input type="checkbox" id="tLog" ${state.settings.tgNotifyLogin ? "checked" : ""} /></label>
+          <label class="row-item" style="cursor:pointer"><span class="xs">Quota Alerts</span><input type="checkbox" id="tQta" ${state.settings.tgNotifyQuota ? "checked" : ""} /></label>
           <div style="display:flex;gap:8px">
-            <button class="btn-sec" style="flex:1" type="button" onclick="toast('Test alert sent')">Test</button>
-            <button class="btn-act" style="flex:1" type="button" id="saveTgBtn">Save</button>
+            <button class="btn-ghost" style="flex:1" type="button" onclick="toast('Test alert sent')">Test</button>
+            <button class="btn-neon" style="flex:1" type="button" id="saveTgBtn">Save</button>
           </div>
         </div>
       `;
@@ -1354,18 +1354,18 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">${state.settings.title} · ACTIVITY</div>
-          <div class="bay-title">Live Logs</div>
-          <div class="bay-sub">Live panel &amp; account events</div>
+          <div class="page-h1">Live Logs</div>
+          <div class="page-sub">Live panel &amp; account events</div>
         </div>
-        <div class="head-btns">
-          <button class="btn-sec sm" type="button" onclick="state.logFilter='ALL';renderView('audit')">All</button>
-          <button class="btn-sec sm" type="button" onclick="state.logFilter='SSH';renderView('audit')">SSH</button>
-          <button class="btn-sec sm" type="button" onclick="state.logFilter='XRAY';renderView('audit')">Xray</button>
-          <button class="btn-sec sm danger" type="button" onclick="state.logs=[];addLog('Logs cleared');renderView('audit');toast('Logs cleared')">Clear</button>
+        <div class="head-actions">
+          <button class="btn-ghost sm" type="button" onclick="state.logFilter='ALL';renderView('audit')">All</button>
+          <button class="btn-ghost sm" type="button" onclick="state.logFilter='SSH';renderView('audit')">SSH</button>
+          <button class="btn-ghost sm" type="button" onclick="state.logFilter='XRAY';renderView('audit')">Xray</button>
+          <button class="btn-ghost sm danger" type="button" onclick="state.logs=[];addLog('Logs cleared');renderView('audit');toast('Logs cleared')">Clear</button>
         </div>
       `;
       v.innerHTML = `
-        <div class="lux-card mono xs">
+        <div class="neon-card mono xs">
           ${shown.map((l) => `<div style="padding:7px 0;border-bottom:1px solid rgba(148,163,184,.12)">${l}</div>`).join("")}
         </div>
       `;
@@ -1423,12 +1423,12 @@
   /* ═════════════ SUBTLE BACKGROUND PARTICLES ═════════════ */
   const fxCan = $("fxCanvas");
   const fxCtx = fxCan.getContext("2d");
-  let sparks = [];
+  let pts = [];
 
-  function initSparks() {
+  function initPts() {
     fxCan.width = window.innerWidth;
     fxCan.height = window.innerHeight;
-    sparks = Array.from({ length: 34 }, () => ({
+    pts = Array.from({ length: 36 }, () => ({
       x: Math.random() * fxCan.width,
       y: Math.random() * fxCan.height,
       vx: (Math.random() - 0.5) * 0.35,
@@ -1436,15 +1436,15 @@
     }));
   }
   window.addEventListener("resize", () => {
-    initSparks();
+    initPts();
     if (state.tab === "core" && !$("app").hidden) drawGraph();
   });
-  initSparks();
+  initPts();
 
-  function tickSparks() {
+  function tickPts() {
     fxCtx.clearRect(0, 0, fxCan.width, fxCan.height);
-    for (let i = 0; i < sparks.length; i++) {
-      const a = sparks[i];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
       a.x += a.vx;
       a.y += a.vy;
       if (a.x < 0 || a.x > fxCan.width) a.vx *= -1;
@@ -1452,25 +1452,25 @@
 
       fxCtx.beginPath();
       fxCtx.arc(a.x, a.y, 1.5, 0, Math.PI * 2);
-      fxCtx.fillStyle = "rgba(0, 245, 212, 0.48)";
+      fxCtx.fillStyle = "rgba(0, 245, 212, 0.52)";
       fxCtx.fill();
 
-      for (let j = i + 1; j < sparks.length; j++) {
-        const b = sparks[j];
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 108) {
+        if (d < 110) {
           fxCtx.beginPath();
           fxCtx.moveTo(a.x, a.y);
           fxCtx.lineTo(b.x, b.y);
-          fxCtx.strokeStyle = `rgba(168, 85, 247, ${(1 - d / 108) * 0.16})`;
+          fxCtx.strokeStyle = `rgba(255, 42, 133, ${(1 - d / 110) * 0.16})`;
           fxCtx.lineWidth = 0.8;
           fxCtx.stroke();
         }
       }
     }
-    requestAnimationFrame(tickSparks);
+    requestAnimationFrame(tickPts);
   }
-  tickSparks();
+  tickPts();
 
   syncLiveBadge();
   renderSubscriptionPage();
