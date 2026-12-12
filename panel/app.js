@@ -60,13 +60,14 @@
       .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:linear-gradient(135deg,rgba(32,15,66,.9),rgba(14,9,32,.95));border:1px solid rgba(236,72,153,.35);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
       .ip-stat-pill .live-ico{width:16px;height:16px}
       .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#3b82f6 35%,#d946ef 70%,#ffbe0b 100%);color:#060412;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(217,70,239,.32);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+      .ip-full-fire .live-ico{width:16px;height:16px}
       .ip-proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
       .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(168,85,247,.26);background:rgba(24,12,50,.9);color:#e9d5ff;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer}
       .ip-proto-btn.on{background:linear-gradient(90deg,#00f5d4 0%,#3b82f6 34%,#ec4899 68%,#ffbe0b 100%);color:#060412;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 18px rgba(236,72,153,.42),inset 0 0 10px rgba(255,255,255,.22)}
       .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(168,85,247,.32);background:rgba(10,6,24,.92);color:#fff;font-size:14px;outline:none;margin-top:12px}
       .ip-search:focus{border-color:#00f5d4;box-shadow:0 0 0 3px rgba(0,245,212,.18)}
       .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:linear-gradient(90deg,rgba(0,245,212,.14),rgba(236,72,153,.14));border:1px solid rgba(0,245,212,.35);color:#67e8f9;font-size:12px;font-weight:700;margin:12px 0 16px}
-      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#00f5d4;box-shadow:0 0 8px #00f5d4;animation:dotPing 1.6s ease-out infinite}
+      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#00f5d4;box-shadow:0 0 8px #00f5d4;animation:dotRadar 1.6s ease-out infinite}
       .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.9),rgba(9,6,22,.96));backdrop-filter:blur(16px);border:1px solid rgba(217,70,239,.34);border-radius:20px;padding:18px 16px;margin-bottom:15px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.5)}
       .ip-acct-card::before{content:"";position:absolute;top:0;left:6%;right:6%;height:2px;background:linear-gradient(90deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b);pointer-events:none}
       .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:28px;height:28px;border-right:2.5px solid #ec4899;border-bottom:2.5px solid #00f5d4;border-bottom-right-radius:20px;pointer-events:none}
@@ -89,7 +90,9 @@
       .ip-mini-val{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .ip-btn-row{display:flex;align-items:center;gap:8px}
       .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:12px;background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899);color:#060412;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-btn-info .live-ico{width:15px;height:15px}
       .ip-btn-dis{flex:1;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,42,133,.42);background:linear-gradient(135deg,rgba(82,12,46,.9),rgba(42,8,28,.95));color:#fda4af;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-btn-dis .live-ico{width:15px;height:15px}
       .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(168,85,247,.28);background:rgba(24,13,52,.92);color:#e9d5ff;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
       .ip-sq-btn:hover{border-color:#00f5d4;color:#fff}
       .ip-sq-btn .live-ico{width:15px;height:15px}
@@ -117,7 +120,8 @@
     const anim = el.classList.contains("spin-slow") ? "spin-slow"
       : el.classList.contains("pulse") ? "pulse"
       : el.classList.contains("float-y") ? "float-y"
-      : el.classList.contains("wave") ? "wave" : "";
+      : el.classList.contains("wave") ? "wave"
+      : el.classList.contains("bolt-live") ? "bolt-live" : "";
     el.innerHTML = ICONS[el.dataset.i] || "";
     if (anim && !el.classList.contains("live-ico")) el.classList.add("live-ico", anim);
   });
