@@ -1,167 +1,137 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>ISMAIL WEBPANEL — Full Command Deck</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060412" />
+  <title>ISMAIL WEBPANEL</title>
+  <link rel="stylesheet" href="app.css?v=9.0" />
 </head>
 <body>
-  <canvas id="embers"></canvas>
-  <div class="aurora-layer"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="cyber-grid" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
 
-  <!-- Subscription Portal View -->
-  <section id="subView" class="sub-shell" hidden></section>
+  <!-- ═════════════ SUBSCRIPTION VIEW (FOR USERS) ═════════════ -->
+  <section id="subView" class="sub-page" hidden></section>
 
-  <!-- Login View -->
-  <section id="login" class="login-shell">
-    <div class="login-card">
-      <div class="login-pill">
-        <span class="pulse-dot"></span>
-        <span>ISMAIL WEBPANEL · FULL SUITE</span>
+  <!-- ═════════════ LOGIN ═════════════ -->
+  <section id="login" class="login">
+    <form class="login-card" id="loginForm" autocomplete="off">
+      <div class="login-logo">
+        <svg viewBox="0 0 64 64" class="flame-svg big"><use href="#prismLogo" /></svg>
+        <span class="login-ring"></span>
+        <span class="login-ring-inner"></span>
       </div>
-      <div class="login-head">
-        <div class="emblem-box live-ico spin-slow" data-i="core"></div>
-        <div>
-          <h1 class="login-title">ISMAIL WEBPANEL</h1>
-          <p class="login-sub">SSH · WS · SSL · Xray VLESS/VMess/Trojan</p>
-        </div>
-      </div>
-
-      <form id="loginForm" class="login-form">
-        <label class="field">
-          <span>ADMIN USERNAME</span>
-          <input name="username" type="text" placeholder="Enter admin username" autocomplete="username" />
-        </label>
-        <label class="field">
-          <span>PASSWORD</span>
-          <input name="password" type="password" placeholder="Enter password" autocomplete="current-password" />
-        </label>
-        <div id="loginErr" class="login-err"></div>
-        <button type="submit" class="btn-prism full">
-          <span class="live-ico bolt-live" data-i="bolt"></span>
-          <span>Unlock Command Deck</span>
-        </button>
-      </form>
-    </div>
+      <h1 class="brand-xl"><span>ISMAIL</span> WEBPANEL</h1>
+      <p class="muted center">Color-Powered Tunnel Command Deck</p>
+      <label class="field">
+        <span>USERNAME</span>
+        <input name="username" autocomplete="off" required placeholder="Enter username" value="" />
+      </label>
+      <label class="field">
+        <span>PASSWORD</span>
+        <input name="password" type="password" autocomplete="new-password" required placeholder="Enter password" value="" />
+      </label>
+      <button class="btn btn-flame wide" type="submit"><span>Open Command Deck</span></button>
+      <p class="login-err" id="loginErr"></p>
+      <p class="tiny dim center" id="loginFoot">live telemetry · color prism session · v9.0</p>
+    </form>
   </section>
 
-  <!-- Main Dashboard -->
+  <!-- ═════════════ APP SHELL ═════════════ -->
   <div id="app" class="app-shell" hidden>
-    <div id="sbBackdrop" class="sb-backdrop" hidden></div>
+    <div class="sb-backdrop" id="sbBackdrop" hidden></div>
 
-    <aside id="sidebar" class="sidebar">
-      <canvas id="sidebarFire"></canvas>
-      <div class="sb-content">
-        <div class="sb-header">
-          <div class="sb-brand">
-            <span class="sb-emblem live-ico spin-slow" data-i="core"></span>
-            <div>
-              <div class="sb-title">ISMAIL PANEL</div>
-              <div class="sb-badge">ALL MODULES LIVE</div>
-            </div>
-          </div>
-          <button id="sbClose" class="icon-btn live-ico pulse" type="button" title="Close" data-i="x"></button>
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+      <canvas id="sidebarFire" class="sidebar-fire" aria-hidden="true"></canvas>
+      <div class="sb-inner">
+        <div class="sb-brand">
+          <svg viewBox="0 0 64 64" class="flame-svg"><use href="#prismLogo" /></svg>
+          <div class="brand-txt"><b>ISMAIL</b><small>WEBPANEL</small></div>
+          <button class="icon-btn sm sb-close" id="sbClose" type="button" title="Close menu" data-i="x"></button>
         </div>
 
-        <nav class="sb-nav">
-          <button class="sb-item on" data-go="core" type="button">
-            <span class="nav-ico live-ico pulse" data-nav-i="core"></span>
-            <span>Core</span>
-          </button>
-          <button class="sb-item" data-go="tunnels" type="button">
-            <span class="nav-ico live-ico wave" data-nav-i="ssh"></span>
-            <span>SSH Accounts</span>
-          </button>
-          <button class="sb-item" data-go="xray" type="button">
-            <span class="nav-ico live-ico float-y" data-nav-i="xray"></span>
-            <span>Xray Clients</span>
-          </button>
-          <button class="sb-item" data-go="engine" type="button">
-            <span class="nav-ico live-ico spin-slow" data-nav-i="engine"></span>
-            <span>Engine</span>
-          </button>
-          <button class="sb-item" data-go="telemetry" type="button">
-            <span class="nav-ico live-ico pulse" data-nav-i="vps"></span>
-            <span>VPS Info</span>
-          </button>
-          <button class="sb-item" data-go="forge" type="button">
-            <span class="nav-ico live-ico wave" data-nav-i="settings"></span>
-            <span>Settings</span>
-          </button>
-          <button class="sb-item" data-go="admins" type="button">
-            <span class="nav-ico live-ico float-y" data-nav-i="admins"></span>
-            <span>Admins</span>
-          </button>
-          <button class="sb-item" data-go="signals" type="button">
-            <span class="nav-ico live-ico wave" data-nav-i="telegram"></span>
-            <span>Telegram</span>
-          </button>
-          <button class="sb-item" data-go="audit" type="button">
-            <span class="nav-ico live-ico pulse" data-nav-i="list"></span>
-            <span>List</span>
-          </button>
+        <nav class="sb-nav" id="sbNav">
+          <button data-go="core" class="sb-item on"><i data-nav-i="core"></i><span>Core</span></button>
+          <button data-go="tunnels" class="sb-item"><i data-nav-i="ssh"></i><span>SSH Accounts</span></button>
+          <button data-go="xray" class="sb-item"><i data-nav-i="xray"></i><span>Xray Accounts</span></button>
+          <button data-go="engine" class="sb-item"><i data-nav-i="engine"></i><span>Engine</span></button>
+          <button data-go="telemetry" class="sb-item"><i data-nav-i="vps"></i><span>VPS Info</span></button>
+          <button data-go="forge" class="sb-item"><i data-nav-i="settings"></i><span>Settings</span></button>
+          <button data-go="admins" class="sb-item"><i data-nav-i="admins"></i><span>Admins</span></button>
+          <button data-go="signals" class="sb-item"><i data-nav-i="telegram"></i><span>Telegram</span></button>
+          <button data-go="audit" class="sb-item"><i data-nav-i="list"></i><span>List</span></button>
         </nav>
 
         <div class="sb-foot">
-          <span class="pulse-dot"></span>
-          <span>Live Sync Every 2s</span>
+          <span class="dot lit"></span>
+          <span class="mono tiny muted">ISMAIL PANEL v9.0</span>
         </div>
       </div>
     </aside>
 
-    <div class="main-wrap">
-      <header class="topbar">
-        <div class="tb-left">
-          <button id="btnMobMenu" class="icon-btn live-ico pulse" type="button" title="Menu" data-i="menu"></button>
-          <div class="clock-box">
-            <span class="pulse-dot"></span>
-            <span id="hudClock" class="mono">00:00:00</span>
+    <div class="main-stage">
+      <header class="hud">
+        <div class="hud-left">
+          <button class="icon-btn mob-menu" id="btnMobMenu" type="button" title="Menu" data-i="menu"></button>
+          <div class="mob-brand">
+            <svg viewBox="0 0 64 64" class="flame-svg"><use href="#prismLogo" /></svg>
+            <div class="brand-txt"><b>ISMAIL</b><small>WEBPANEL</small></div>
           </div>
         </div>
 
-        <div class="tb-right">
-          <button id="btnPalette" class="jump-btn" type="button" title="Command Palette (Ctrl+K)">
-            <span class="live-ico pulse" data-i="search"></span>
-            <span>Jump</span>
-            <kbd>⌘K</kbd>
-          </button>
-          <button id="btnMe" class="me-btn" type="button" title="Lock Session">
-            <span id="meAv" class="me-av">I</span>
-            <span id="meName" class="me-name">ISMAIL</span>
+        <div class="hud-spacer"></div>
+
+        <div class="hud-right">
+          <span class="hud-clock mono" id="hudClock">--:--:--</span>
+          <button class="icon-btn" id="btnPalette" title="Command palette (Ctrl+K)" data-i="search"></button>
+          <button class="me" id="btnMe" title="Lock Session">
+            <span class="me-av" id="meAv">A</span>
+            <span class="me-meta"><b id="meName">admin</b><em class="role" id="meRole">ADMIN</em></span>
           </button>
         </div>
       </header>
 
-      <main class="page-container">
-        <div id="bayHead" class="bay-head"></div>
-        <div id="view" class="view-body"></div>
-      </main>
+      <div class="bay-head" id="bayHead"></div>
+      <main id="view" class="view"></main>
     </div>
   </div>
 
-  <!-- Modal -->
-  <div id="sheetWrap" class="sheet-wrap" hidden>
-    <div id="sheet" class="sheet-card"></div>
+  <!-- Modal / Sheet -->
+  <div class="sheet-wrap" id="sheetWrap" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
   </div>
 
   <!-- Command Palette -->
-  <div id="paletteWrap" class="palette-wrap" hidden>
-    <div class="palette-card">
-      <div class="palette-search">
-        <span class="live-ico pulse" data-i="search"></span>
-        <input id="paletteInput" type="text" placeholder="Jump to tab (core, ssh, xray, engine, vps, settings, admins, telegram, list)..." />
+  <div class="palette-wrap" id="paletteWrap" hidden>
+    <div class="palette">
+      <div class="palette-in">
+        <i data-i="search"></i>
+        <input id="paletteInput" placeholder="Type a command… (ssh, xray, settings, logs…)" autocomplete="off" />
       </div>
-      <ul id="paletteList" class="palette-list"></ul>
+      <ul id="paletteList"></ul>
     </div>
   </div>
 
-  <!-- Toasts -->
-  <div id="toasts" class="toasts"></div>
+  <div class="toasts" id="toasts"></div>
 
-  <script src="app.js"></script>
+  <!-- SVG Vibrant Prismatic Logo -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="gPrism" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#00f5d4" />
+        <stop offset="33%" stop-color="#3b82f6" />
+        <stop offset="66%" stop-color="#d946ef" />
+        <stop offset="100%" stop-color="#ffbe0b" />
+      </linearGradient>
+      <symbol id="prismLogo" viewBox="0 0 64 64">
+        <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="rgba(217,70,239,0.16)" stroke="url(#gPrism)" stroke-width="3.2" stroke-linejoin="round" />
+        <path d="M35 16L21 34h8l-3 14 15-18h-8l4-14z" fill="url(#gPrism)" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="app.js?v=9.0"></script>
 </body>
 </html>
