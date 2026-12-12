@@ -53,7 +53,7 @@
       .s-lbl{font-family:var(--font-mono);font-size:10.5px;color:#94a3b8;letter-spacing:.9px}
       .s-val{font-size:1.78rem;font-weight:900;margin:6px 0 3px}
       .s-sub{font-size:12px;color:#cbd5e1}
-      .prog-rail{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+      .prog-rail{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
       .prog-bar{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#38bdf8,#a855f7,#ff2a85)}
       .graph-lux{position:relative;background:linear-gradient(155deg,rgba(18,24,52,.94),rgba(7,10,23,.98));border:1px solid rgba(168,85,247,.36);border-radius:22px;padding:16px}
       .graph-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
@@ -70,6 +70,11 @@
       .acc-lux{position:relative;background:linear-gradient(155deg,rgba(18,24,52,.94),rgba(7,10,23,.98));border:1px solid rgba(168,85,247,.36);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
       .acc-top{display:flex;align-items:center;gap:12px}
       .acc-orb{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#00f5d4,#a855f7,#ff2a85);color:#fff;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(168,85,247,.35)}
+      .limit-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+      .limit-card{background:rgba(4,6,15,.9);border:1px solid rgba(0,245,212,.25);border-radius:14px;padding:10px 12px}
+      .limit-card small{display:block;font-family:var(--font-mono);font-size:10px;color:#00f5d4}
+      .limit-card b{display:block;font-size:13.5px;margin-top:3px}
+      .limit-card span{display:block;font-size:11px;color:#94a3b8;margin-top:2px}
       .acc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
       .acc-box{background:rgba(4,6,15,.88);border:1px solid rgba(168,85,247,.24);border-radius:12px;padding:9px 10px}
       .acc-box small{display:block;font-size:10px;color:#94a3b8;font-family:var(--font-mono)}
@@ -94,26 +99,26 @@
     sshSearch: "",
     xraySearch: "",
     logFilter: "ALL",
-    cpu: 17,
-    loadText: "0.36 · 0.24 · 0.11",
+    cpu: 18,
+    loadText: "0.38 · 0.25 · 0.12",
     memPct: 24,
-    memText: "916.20 MB / 3.82 GB",
+    memText: "922.40 MB / 3.82 GB",
     storagePct: 5,
-    storageText: "4.28 GB / 78.16 GB",
-    downBps: 620,
-    upBps: 385,
-    totalGb: "84.60 GB",
+    storageText: "4.30 GB / 78.16 GB",
+    downBps: 640,
+    upBps: 395,
+    totalGb: "92.80 GB",
     sslDays: 89,
     vpsIp: "172.104.189.194",
     vpsOs: "Ubuntu 24.04.5 LTS",
-    vpsUptime: "up 7d 11h 25m",
-    wavePts: [17, 25, 20, 32, 27, 22, 36, 42, 28, 23, 30, 34, 24, 19, 26, 21],
+    vpsUptime: "up 7d 14h 10m",
+    wavePts: [18, 26, 21, 33, 28, 23, 37, 43, 29, 24, 31, 35, 25, 20, 27, 22],
     settings: {
       title: "iSMaiL Web Panel",
       owner: "ISMAIL BUGTI",
       host: "mr.ismailbugti.ggff.net",
       wsPath: "/ismail",
-      banner: "ISMAIL BUGTI · PRISM PREMIUM NETWORK",
+      banner: "ISMAIL BUGTI · iSMaiL Web Panel NETWORK",
       tgToken: "",
       tgChatId: "",
       tgNotifyLogin: true,
@@ -126,16 +131,16 @@
       { id: "dropbear", name: "Dropbear SSH", desc: "Ports 109 / 143", mem: "1.2 MB", state: "running" },
       { id: "wsproxy", name: "WS-Proxy", desc: "WebSocket 101 Bridge", mem: "15.3 MB", state: "running" },
       { id: "xray", name: "Xray Core", desc: "VLESS · VMess · Trojan", mem: "41.8 MB", state: "running" },
-      { id: "guard", name: "Quota Guard", desc: "GB & Expiry Enforcer", mem: "16.7 MB", state: "running" },
+      { id: "guard", name: "Quota Guard", desc: "GB & IP Limit Enforcer", mem: "16.7 MB", state: "running" },
       { id: "tgbot", name: "Telegram Bot", desc: "Alerts & Control", mem: "-", state: "stopped" },
-      { id: "webpanel", name: "iSMaiL Panel", desc: "ISMAIL BUGTI UI", mem: "35.5 MB", state: "running" }
+      { id: "webpanel", name: "iSMaiL Web Panel", desc: "ISMAIL BUGTI UI", mem: "35.5 MB", state: "running" }
     ],
     sshUsers: [],
     xrayUsers: [],
     logs: [
-      "[CORE] iSMaiL Web Panel (ISMAIL BUGTI) premium deck ready",
-      "[SSH] SSH manager online",
-      "[XRAY] Xray manager online"
+      "[CORE] iSMaiL Web Panel (ISMAIL BUGTI) logo & limits active",
+      "[SSH] SSH GB & IP limit engine online",
+      "[XRAY] Xray GB & IP limit engine online"
     ]
   };
 
@@ -279,7 +284,7 @@
     if (!acc) {
       subEl.innerHTML = `
         <div class="sub-panel">
-          <div class="kicker">${state.settings.owner}</div>
+          <div class="kicker">${state.settings.title} · ${state.settings.owner}</div>
           <h3>Account Not Found</h3>
           <p class="xs soft">No account matching "${key}" in current session.</p>
           <button class="btn-act" type="button" onclick="window.location.hash='';location.reload()">Back to Panel</button>
@@ -289,6 +294,7 @@
     }
 
     const name = type === "ssh" ? acc.user : acc.name;
+    const ipCap = type === "ssh" ? acc.limit : acc.userLimit;
     const st = getUsage(acc.usedGb, acc.limitGb);
     const subUrl = getSubLink(type, name);
 
@@ -301,10 +307,9 @@
           </div>
           <span class="${acc.status === "ACTIVE" ? "tag-ok" : "tag-off"}">${acc.status}</span>
         </div>
-        <div class="acc-grid">
-          <div class="acc-box"><small>USED</small><b>${st.usedText}</b></div>
-          <div class="acc-box"><small>LEFT</small><b>${st.remText}</b></div>
-          <div class="acc-box"><small>QUOTA</small><b>${st.totalText}</b></div>
+        <div class="limit-strip">
+          <div class="limit-card"><small>GB QUOTA LIMIT</small><b>${st.totalText}</b><span>Used ${st.usedText} · Left ${st.remText}</span></div>
+          <div class="limit-card"><small>IP LIMIT</small><b>${ipCap === 0 ? "Unlimited IP" : `${ipCap} IP Max`}</b><span>Active: ${acc.liveUsers || 1} IP</span></div>
         </div>
         <div class="prog-rail"><div class="prog-bar" style="width:${st.pct}%"></div></div>
         <div class="code-lux">${subUrl}</div>
@@ -359,12 +364,20 @@
       if (u.status === "ACTIVE" && Math.random() > 0.65) {
         u.usedGb = Number((u.usedGb + 0.01).toFixed(2));
         inc += 0.01;
+        if (u.limitGb > 0 && u.usedGb >= u.limitGb) {
+          u.status = "EXPIRED";
+          addLog(`SSH "${u.user}" reached GB limit (${u.limitGb} GB)`);
+        }
       }
     });
     state.xrayUsers.forEach((x) => {
       if (x.status === "ACTIVE" && Math.random() > 0.65) {
         x.usedGb = Number((x.usedGb + 0.02).toFixed(2));
         inc += 0.02;
+        if (x.limitGb > 0 && x.usedGb >= x.limitGb) {
+          x.status = "EXPIRED";
+          addLog(`Xray "${x.name}" reached GB limit (${x.limitGb} GB)`);
+        }
       }
     });
     if (inc > 0) {
@@ -391,9 +404,9 @@
     $("login").hidden = true;
     $("app").hidden = false;
     syncLiveBadge();
-    addLog(`Signed in as "${u}"`);
+    addLog(`Signed in to iSMaiL Web Panel as "${u}"`);
     renderView("core");
-    toast(`Welcome, ${u}`);
+    toast(`Welcome to iSMaiL Web Panel, ${u}`);
   });
 
   function closeDrawer() {
@@ -437,20 +450,20 @@
     const acc = type === "ssh"
       ? state.sshUsers.find((u) => u.user === key)
       : state.xrayUsers.find((x) => x.name === key);
+    const ipCap = acc ? (type === "ssh" ? acc.limit : acc.userLimit) : 0;
     const st = acc ? getUsage(acc.usedGb, acc.limitGb) : { usedText: "0.00 GB", remText: "0.00 GB", totalText: "0 GB", pct: 0 };
 
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div class="kicker">SUBSCRIPTION URL</div>
+          <div class="kicker">${state.settings.title} · SUBSCRIPTION</div>
           <h3>${key} (${type.toUpperCase()})</h3>
         </div>
         <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
-      <div class="acc-grid">
-        <div class="acc-box"><small>USED</small><b>${st.usedText}</b></div>
-        <div class="acc-box"><small>LEFT</small><b>${st.remText}</b></div>
-        <div class="acc-box"><small>QUOTA</small><b>${st.totalText}</b></div>
+      <div class="limit-strip">
+        <div class="limit-card"><small>GB QUOTA</small><b>${st.totalText}</b><span>Used ${st.usedText} · Left ${st.remText}</span></div>
+        <div class="limit-card"><small>IP LIMIT</small><b>${ipCap === 0 ? "Unlimited IP" : `${ipCap} IP Max`}</b><span>Active: ${(acc && acc.liveUsers) || 1} IP</span></div>
       </div>
       <div class="code-lux">${subUrl}</div>
       <div style="display:flex;gap:8px">
@@ -464,9 +477,29 @@
     const u = state.sshUsers[idx];
     if (!u) return;
     u.usedGb = 0;
-    addLog(`Reset quota for SSH "${u.user}"`);
+    if (u.status === "EXPIRED") u.status = "ACTIVE";
+    addLog(`Reset GB quota for SSH "${u.user}"`);
     renderView("tunnels");
-    toast(`${u.user} quota reset`);
+    toast(`${u.user} GB quota reset`);
+  };
+
+  window.addSshGb = (idx, addGb = 50) => {
+    const u = state.sshUsers[idx];
+    if (!u) return;
+    u.limitGb = Number(u.limitGb || 0) + addGb;
+    if (u.status === "EXPIRED") u.status = "ACTIVE";
+    addLog(`Added +${addGb} GB limit to SSH "${u.user}" (Total ${u.limitGb} GB)`);
+    renderView("tunnels");
+    toast(`${u.user} GB limit -> ${u.limitGb} GB`);
+  };
+
+  window.cycleSshIpLimit = (idx) => {
+    const u = state.sshUsers[idx];
+    if (!u) return;
+    u.limit = (Number(u.limit || 0) + 1) % 8;
+    addLog(`Updated IP limit for SSH "${u.user}" -> ${u.limit === 0 ? "Unlimited" : u.limit + " IP"}`);
+    renderView("tunnels");
+    toast(`${u.user} IP limit: ${u.limit === 0 ? "Unlimited" : u.limit + " IP"}`);
   };
 
   window.renewSshDays = (idx, days = 30) => {
@@ -486,11 +519,13 @@
     const path = state.settings.wsPath || "/ismail";
     const payload = getSshPayload();
     const st = getUsage(u.usedGb, u.limitGb);
+    const ipText = u.limit === 0 ? "Unlimited IP" : `${u.liveUsers || 1} / ${u.limit} IP`;
     const fullText = [
       `${state.settings.title} (${state.settings.owner})`,
       `USER: ${u.user} | PASS: ${u.pass}`,
       `HOST: ${host} | EXP: ${u.expiry} (${u.days}d)`,
-      `USED: ${st.usedText} | LEFT: ${st.remText}`,
+      `GB LIMIT: ${st.totalText} | USED: ${st.usedText} | LEFT: ${st.remText}`,
+      `IP LIMIT: ${ipText}`,
       `PORTS: Direct 22,109,143 · SSL 443 · WS 80/443 (${path})`,
       `PAYLOAD: ${payload}`
     ].join("\n");
@@ -498,7 +533,7 @@
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div class="kicker">SSH CREDENTIALS</div>
+          <div class="kicker">${state.settings.title} · SSH CREDENTIALS</div>
           <h3>${u.user}</h3>
         </div>
         <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
@@ -507,7 +542,8 @@
       <div class="list-line"><span class="soft xs">PASSWORD</span><b>${u.pass}</b></div>
       <div class="list-line"><span class="soft xs">HOST</span><span class="mono xs">${host}</span></div>
       <div class="list-line"><span class="soft xs">EXPIRY</span><span>${u.expiry} (${u.days}d)</span></div>
-      <div class="list-line"><span class="soft xs">DATA</span><span>${st.usedText} / ${st.remText} left</span></div>
+      <div class="list-line"><span class="soft xs">GB LIMIT / USED</span><span>${st.totalText} · ${st.usedText} used (${st.remText} left)</span></div>
+      <div class="list-line"><span class="soft xs">IP LIMIT</span><b>${ipText}</b></div>
       <div class="kicker" style="margin-top:4px">CUSTOM PAYLOAD</div>
       <div class="code-lux">${payload}</div>
       <div style="display:flex;gap:8px;margin-top:4px">
@@ -529,7 +565,7 @@
       openModal(`
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div class="kicker">SSH PROVISIONER</div>
+            <div class="kicker">${state.settings.title} · SSH PROVISIONER</div>
             <h3>${existing ? "Edit SSH User" : "New SSH User"}</h3>
           </div>
           <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
@@ -537,9 +573,9 @@
         <label class="input-wrap"><span>USERNAME</span><input id="sshU" value="${userVal}" placeholder="e.g. ismail01" /></label>
         <label class="input-wrap"><span>PASSWORD</span><input id="sshP" value="${passVal}" placeholder="e.g. pass123" /></label>
         <div class="step-3">
-          <div class="input-wrap"><span>DAYS</span><div class="stepper"><button type="button" data-s="days:-1">−</button><b>${days}</b><button type="button" data-s="days:1">+</button></div></div>
-          <div class="input-wrap"><span>GB (0=∞)</span><div class="stepper"><button type="button" data-s="gb:-10">−</button><b>${gb}</b><button type="button" data-s="gb:10">+</button></div></div>
-          <div class="input-wrap"><span>IP (0=∞)</span><div class="stepper"><button type="button" data-s="ip:-1">−</button><b>${limit}</b><button type="button" data-s="ip:1">+</button></div></div>
+          <div class="input-wrap"><span>EXPIRY DAYS</span><div class="stepper"><button type="button" data-s="days:-1">−</button><b>${days}d</b><button type="button" data-s="days:1">+</button></div></div>
+          <div class="input-wrap"><span>GB LIMIT (0=∞)</span><div class="stepper"><button type="button" data-s="gb:-10">−</button><b>${gb === 0 ? "∞" : gb + "G"}</b><button type="button" data-s="gb:10">+</button></div></div>
+          <div class="input-wrap"><span>IP LIMIT (0=∞)</span><div class="stepper"><button type="button" data-s="ip:-1">−</button><b>${limit === 0 ? "∞" : limit + "IP"}</b><button type="button" data-s="ip:1">+</button></div></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:6px">
           <button class="btn-sec" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
@@ -567,7 +603,7 @@
         if (existing) {
           Object.assign(existing, { user, pass, days, expiry: calcExpiry(days), limitGb: gb, limit });
           await apiCall(`/ssh/${encodeURIComponent(user)}`, "PUT", existing);
-          addLog(`Updated SSH "${user}"`);
+          addLog(`Updated SSH "${user}" (GB: ${gb === 0 ? "∞" : gb + "GB"}, IP: ${limit === 0 ? "∞" : limit})`);
           closeModal();
           renderView("tunnels");
           toast("SSH account updated");
@@ -581,7 +617,7 @@
           };
           state.sshUsers.unshift(item);
           await apiCall("/ssh", "POST", item);
-          addLog(`Created SSH "${user}"`);
+          addLog(`Created SSH "${user}" (GB: ${gb === 0 ? "∞" : gb + "GB"}, IP: ${limit === 0 ? "∞" : limit})`);
           renderView("tunnels");
           openSshInfo(0);
           toast("SSH account created");
@@ -610,6 +646,25 @@
     toast("SSH account deleted");
   };
 
+  window.addXrayGb = (idx, addGb = 50) => {
+    const x = state.xrayUsers[idx];
+    if (!x) return;
+    x.limitGb = Number(x.limitGb || 0) + addGb;
+    if (x.status === "EXPIRED") x.status = "ACTIVE";
+    addLog(`Added +${addGb} GB limit to Xray "${x.name}" (Total ${x.limitGb} GB)`);
+    renderView("xray");
+    toast(`${x.name} GB limit -> ${x.limitGb} GB`);
+  };
+
+  window.cycleXrayIpLimit = (idx) => {
+    const x = state.xrayUsers[idx];
+    if (!x) return;
+    x.userLimit = (Number(x.userLimit || 0) + 1) % 8;
+    addLog(`Updated IP limit for Xray "${x.name}" -> ${x.userLimit === 0 ? "Unlimited" : x.userLimit + " IP"}`);
+    renderView("xray");
+    toast(`${x.name} IP limit: ${x.userLimit === 0 ? "Unlimited" : x.userLimit + " IP"}`);
+  };
+
   window.rotateXrayUuid = (idx) => {
     const x = state.xrayUsers[idx];
     if (!x) return;
@@ -630,7 +685,7 @@
     openModal(`
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div class="kicker">XRAY LINKS &amp; QR</div>
+          <div class="kicker">${state.settings.title} · XRAY LINKS &amp; QR</div>
           <h3>${x.name} · ${x.proto}</h3>
         </div>
         <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
@@ -670,7 +725,7 @@
       openModal(`
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div class="kicker">XRAY PROVISIONER</div>
+            <div class="kicker">${state.settings.title} · XRAY PROVISIONER</div>
             <h3>${existing ? "Edit Client" : "New Client"} (${proto})</h3>
           </div>
           <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
@@ -687,9 +742,9 @@
           </label>
         </div>
         <div class="step-3">
-          <div class="input-wrap"><span>DAYS</span><div class="stepper"><button type="button" data-x="days:-1">−</button><b>${days}</b><button type="button" data-x="days:1">+</button></div></div>
-          <div class="input-wrap"><span>GB (0=∞)</span><div class="stepper"><button type="button" data-x="gb:-10">−</button><b>${gb}</b><button type="button" data-x="gb:10">+</button></div></div>
-          <div class="input-wrap"><span>IP (0=∞)</span><div class="stepper"><button type="button" data-x="ip:-1">−</button><b>${userLimit}</b><button type="button" data-x="ip:1">+</button></div></div>
+          <div class="input-wrap"><span>EXPIRY DAYS</span><div class="stepper"><button type="button" data-x="days:-1">−</button><b>${days}d</b><button type="button" data-x="days:1">+</button></div></div>
+          <div class="input-wrap"><span>GB LIMIT (0=∞)</span><div class="stepper"><button type="button" data-x="gb:-10">−</button><b>${gb === 0 ? "∞" : gb + "G"}</b><button type="button" data-x="gb:10">+</button></div></div>
+          <div class="input-wrap"><span>IP LIMIT (0=∞)</span><div class="stepper"><button type="button" data-x="ip:-1">−</button><b>${userLimit === 0 ? "∞" : userLimit + "IP"}</b><button type="button" data-x="ip:1">+</button></div></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:6px">
           <button class="btn-sec" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
@@ -721,7 +776,7 @@
         if (existing) {
           Object.assign(existing, { name, proto, wsPath: `/ismail-${proto.toLowerCase()}`, days, expiry: calcExpiry(days), limitGb: gb, userLimit });
           await apiCall(`/xray/${encodeURIComponent(name)}`, "PUT", existing);
-          addLog(`Updated Xray "${name}"`);
+          addLog(`Updated Xray "${name}" (GB: ${gb === 0 ? "∞" : gb + "GB"}, IP: ${userLimit === 0 ? "∞" : userLimit})`);
           closeModal();
           renderView("xray");
           toast("Xray client updated");
@@ -732,11 +787,11 @@
             wsPath: `/ismail-${proto.toLowerCase()}`,
             days, expiry: calcExpiry(days),
             usedGb: 0, limitGb: gb, userLimit,
-            liveUsers: 0, status: "ACTIVE"
+            liveUsers: 1, status: "ACTIVE"
           };
           state.xrayUsers.unshift(item);
           await apiCall("/xray", "POST", item);
-          addLog(`Created Xray "${name}" (${proto})`);
+          addLog(`Created Xray "${name}" (${proto}, GB: ${gb === 0 ? "∞" : gb + "GB"}, IP: ${userLimit === 0 ? "∞" : userLimit})`);
           renderView("xray");
           openXrayQr(0, 0);
           toast("Xray client created");
@@ -806,7 +861,7 @@
 
   window.openAdminModal = () => {
     openModal(`
-      <div class="kicker">ACCESS CONTROL</div>
+      <div class="kicker">${state.settings.title} · ACCESS CONTROL</div>
       <h3>Add Operator</h3>
       <label class="input-wrap"><span>USERNAME</span><input id="admN" placeholder="Operator name" /></label>
       <label class="input-wrap">
@@ -901,7 +956,7 @@
         <div>
           <div class="kicker">${state.settings.title} · ${state.settings.owner}</div>
           <div class="bay-title">Dashboard</div>
-          <div class="bay-sub">Live telemetry, live bandwidth curve &amp; service control</div>
+          <div class="bay-sub">Live telemetry, GB &amp; IP limits, bandwidth &amp; services</div>
         </div>
         <div class="head-btns">
           <button class="btn-sec" type="button" id="refreshStatsBtn">↻ Refresh</button>
@@ -910,6 +965,17 @@
       `;
 
       v.innerHTML = `
+        <section class="dash-brand-banner">
+          <div class="dash-logo-pill">
+            <span class="dash-logo-badge">${state.settings.title}</span>
+            <div>
+              <b style="font-size:.92rem">${state.settings.owner}</b>
+              <div class="xs soft mono">${state.settings.host} · Path ${state.settings.wsPath}</div>
+            </div>
+          </div>
+          <span class="tag-ok">● GB &amp; IP LIMIT GUARD ACTIVE</span>
+        </section>
+
         <section class="stat-grid-4">
           <div class="stat-lux">
             <div class="s-lbl">CPU LOAD</div>
@@ -924,10 +990,10 @@
             <div class="prog-rail"><div class="prog-bar" style="width:${state.memPct}%"></div></div>
           </div>
           <div class="stat-lux" onclick="switchTab('tunnels')">
-            <div class="s-lbl">SSH USERS</div>
-            <div class="s-val" style="color:#34d399">${state.sshUsers.length}</div>
-            <div class="s-sub">Path ${state.settings.wsPath}</div>
-            <div class="prog-rail"><div class="prog-bar" style="width:${Math.min(100, state.sshUsers.length * 20)}%"></div></div>
+            <div class="s-lbl">SSH &amp; XRAY</div>
+            <div class="s-val" style="color:#34d399">${state.sshUsers.length + state.xrayUsers.length}</div>
+            <div class="s-sub">SSH ${state.sshUsers.length} · Xray ${state.xrayUsers.length}</div>
+            <div class="prog-rail"><div class="prog-bar" style="width:${Math.min(100, (state.sshUsers.length + state.xrayUsers.length) * 15)}%"></div></div>
           </div>
           <div class="stat-lux" onclick="switchTab('engine')">
             <div class="s-lbl">SERVICES</div>
@@ -940,7 +1006,7 @@
         <section class="graph-lux">
           <div class="graph-top">
             <div>
-              <div class="kicker">LIVE FLOW</div>
+              <div class="kicker">${state.settings.title} · LIVE FLOW</div>
               <b style="font-size:.95rem">Live Traffic Graph</b>
             </div>
             <span class="mono xs" style="color:#00f5d4">↓ ${state.downBps} B/s · ↑ ${state.upBps} B/s</span>
@@ -990,7 +1056,7 @@
 
       bh.innerHTML = `
         <div>
-          <div class="kicker">SSH · WS · SSL</div>
+          <div class="kicker">${state.settings.title} · SSH · GB &amp; IP LIMIT</div>
           <div class="bay-title">SSH Users</div>
           <div class="bay-sub">Direct (22, 109, 143) · SSL (443) · WS (80 / 443)</div>
         </div>
@@ -1002,19 +1068,32 @@
       v.innerHTML = `
         <input style="width:100%;padding:11px 14px;border-radius:13px;background:rgba(14,18,38,.94);border:1px solid rgba(168,85,247,.36);color:#fff" id="sshQ" type="search" placeholder="Search SSH user..." value="${state.sshSearch}" />
         ${rows.length === 0 ? `
-          <div class="lux-card"><span class="xs soft">No SSH users yet. Click "+ Create SSH" above.</span></div>
+          <div class="lux-card"><span class="xs soft">No SSH users yet. Click "+ Create SSH" above to set GB Limit &amp; IP Limit.</span></div>
         ` : rows.map(({ u, idx }) => {
           const st = getUsage(u.usedGb, u.limitGb);
+          const ipLabel = u.limit === 0 ? "Unlimited IP" : `${u.limit} IP Limit`;
           return `
             <div class="acc-lux">
               <div class="acc-top">
                 <div class="acc-orb">${u.user[0].toUpperCase()}</div>
                 <div style="flex:1;min-width:0">
-                  <div style="display:flex;align-items:center;gap:8px">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                     <b>${u.user}</b>
                     <span class="${u.status === "ACTIVE" ? "tag-ok" : "tag-off"}">${u.status}</span>
                   </div>
-                  <div class="xs soft">Exp ${u.expiry} (${u.days}d) · IP Cap: ${u.limit === 0 ? "∞" : u.limit}</div>
+                  <div class="xs soft">Exp ${u.expiry} (${u.days}d) · GB Limit: ${st.totalText} · ${ipLabel}</div>
+                </div>
+              </div>
+              <div class="limit-strip">
+                <div class="limit-card">
+                  <small>GB QUOTA LIMIT</small>
+                  <b>${st.totalText}</b>
+                  <span>Used ${st.usedText} · Left ${st.remText}</span>
+                </div>
+                <div class="limit-card">
+                  <small>IP LIMIT</small>
+                  <b>${ipLabel}</b>
+                  <span>Active: ${u.liveUsers || 1} IP connected</span>
                 </div>
               </div>
               <div>
@@ -1026,13 +1105,16 @@
               </div>
               <div class="acc-grid">
                 <div class="acc-box"><small>PASSWORD</small><b>${u.pass}</b></div>
-                <div class="acc-box"><small>QUOTA</small><b>${st.totalText}</b></div>
-                <div class="acc-box"><small>SUB</small><b><a href="javascript:void(0)" style="color:#00f5d4;text-decoration:none" onclick="openSubModal('ssh','${u.user}')">Link</a></b></div>
+                <div class="acc-box"><small>GB LIMIT</small><b>${st.totalText}</b></div>
+                <div class="acc-box"><small>IP LIMIT</small><b>${u.limit === 0 ? "∞ IP" : u.limit + " IP"}</b></div>
               </div>
               <div class="acc-actions">
                 <button class="btn-act" style="flex:1" type="button" onclick="openSshInfo(${idx})">Info &amp; Payload</button>
+                <button class="btn-sec sm" type="button" onclick="addSshGb(${idx},50)">+50GB</button>
+                <button class="btn-sec sm" type="button" onclick="cycleSshIpLimit(${idx})">IP Limit</button>
                 <button class="btn-sec sm" type="button" onclick="resetSshQuota(${idx})">Reset GB</button>
                 <button class="btn-sec sm" type="button" onclick="renewSshDays(${idx},30)">+30d</button>
+                <button class="btn-sec sm" type="button" onclick="openSubModal('ssh','${u.user}')">Sub</button>
                 <button class="btn-sec sm" type="button" onclick="toggleSshUser(${idx})">${ICONS.power}</button>
                 <button class="btn-sec sm" type="button" onclick="openSshModal(${idx})">${ICONS.edit}</button>
                 <button class="btn-sec sm danger" type="button" onclick="deleteSshUser(${idx})">${ICONS.trash}</button>
@@ -1056,9 +1138,9 @@
 
       bh.innerHTML = `
         <div>
-          <div class="kicker">XRAY CORE</div>
+          <div class="kicker">${state.settings.title} · XRAY CORE</div>
           <div class="bay-title">Xray Clients</div>
-          <div class="bay-sub">VLESS · VMess · Trojan over WS, XHTTP &amp; gRPC</div>
+          <div class="bay-sub">VLESS · VMess · Trojan · GB &amp; IP Limit</div>
         </div>
         <div class="head-btns">
           <button class="btn-act" type="button" onclick="openXrayModal()">+ New ${state.xrayProto}</button>
@@ -1073,29 +1155,44 @@
         </div>
         <input style="width:100%;padding:11px 14px;border-radius:13px;background:rgba(14,18,38,.94);border:1px solid rgba(168,85,247,.36);color:#fff" id="xrQ" type="search" placeholder="Search ${state.xrayProto} client..." value="${state.xraySearch}" />
         ${rows.length === 0 ? `
-          <div class="lux-card"><span class="xs soft">No ${state.xrayProto} clients yet.</span></div>
+          <div class="lux-card"><span class="xs soft">No ${state.xrayProto} clients yet. Click "+ New ${state.xrayProto}" above.</span></div>
         ` : rows.map(({ x, idx }) => {
           const st = getUsage(x.usedGb, x.limitGb);
+          const ipLabel = x.userLimit === 0 ? "Unlimited IP" : `${x.userLimit} IP Limit`;
           return `
             <div class="acc-lux">
               <div class="acc-top">
                 <div class="acc-orb">${x.name[0].toUpperCase()}</div>
                 <div style="flex:1;min-width:0">
-                  <div style="display:flex;align-items:center;gap:8px">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                     <b>${x.name}</b>
                     <span class="${x.status === "ACTIVE" ? "tag-ok" : "tag-off"}">${x.status}</span>
                   </div>
-                  <div class="mono xs soft">${x.uuid.slice(0, 24)}…</div>
+                  <div class="mono xs soft">${x.uuid.slice(0, 24)}… · ${ipLabel}</div>
+                </div>
+              </div>
+              <div class="limit-strip">
+                <div class="limit-card">
+                  <small>GB QUOTA LIMIT</small>
+                  <b>${st.totalText}</b>
+                  <span>Used ${st.usedText} · Left ${st.remText}</span>
+                </div>
+                <div class="limit-card">
+                  <small>IP LIMIT</small>
+                  <b>${ipLabel}</b>
+                  <span>Active: ${x.liveUsers || 1} IP connected</span>
                 </div>
               </div>
               <div class="prog-rail"><div class="prog-bar" style="width:${st.pct}%"></div></div>
               <div class="acc-grid">
-                <div class="acc-box"><small>USED</small><b>${st.usedText}</b></div>
-                <div class="acc-box"><small>LEFT</small><b>${st.remText}</b></div>
+                <div class="acc-box"><small>GB LIMIT</small><b>${st.totalText}</b></div>
+                <div class="acc-box"><small>IP LIMIT</small><b>${x.userLimit === 0 ? "∞ IP" : x.userLimit + " IP"}</b></div>
                 <div class="acc-box"><small>EXPIRY</small><b>${x.days}d</b></div>
               </div>
               <div class="acc-actions">
                 <button class="btn-act" style="flex:1" type="button" onclick="openXrayQr(${idx},0)">Links &amp; QR</button>
+                <button class="btn-sec sm" type="button" onclick="addXrayGb(${idx},50)">+50GB</button>
+                <button class="btn-sec sm" type="button" onclick="cycleXrayIpLimit(${idx})">IP Limit</button>
                 <button class="btn-sec sm" type="button" onclick="openSubModal('xray','${x.name}')">Sub</button>
                 <button class="btn-sec sm" type="button" onclick="toggleXrayUser(${idx})">${ICONS.power}</button>
                 <button class="btn-sec sm" type="button" onclick="openXrayModal(${idx})">${ICONS.edit}</button>
@@ -1122,7 +1219,7 @@
     } else if (tab === "engine") {
       bh.innerHTML = `
         <div>
-          <div class="kicker">DAEMON CONTROL</div>
+          <div class="kicker">${state.settings.title} · DAEMON CONTROL</div>
           <div class="bay-title">Services</div>
           <div class="bay-sub">Start, restart or stop core services</div>
         </div>
@@ -1149,13 +1246,14 @@
     } else if (tab === "telemetry") {
       bh.innerHTML = `
         <div>
-          <div class="kicker">HOST NODE</div>
+          <div class="kicker">${state.settings.title} · HOST NODE</div>
           <div class="bay-title">Server Info</div>
           <div class="bay-sub">VPS specifications &amp; banner</div>
         </div>
       `;
       v.innerHTML = `
         <div class="lux-card">
+          <div class="list-line"><span class="soft xs">PANEL</span><b>${state.settings.title}</b></div>
           <div class="list-line"><span class="soft xs">OWNER</span><b>${state.settings.owner}</b></div>
           <div class="list-line"><span class="soft xs">IP ADDRESS</span><span class="mono xs">${state.vpsIp}</span></div>
           <div class="list-line"><span class="soft xs">OS</span><b>${state.vpsOs}</b></div>
@@ -1168,7 +1266,7 @@
     } else if (tab === "forge") {
       bh.innerHTML = `
         <div>
-          <div class="kicker">CONFIGURATION</div>
+          <div class="kicker">${state.settings.title} · CONFIGURATION</div>
           <div class="bay-title">Settings</div>
           <div class="bay-sub">Panel title, owner, host, WS path &amp; banner</div>
         </div>
@@ -1198,7 +1296,7 @@
     } else if (tab === "admins") {
       bh.innerHTML = `
         <div>
-          <div class="kicker">ACCESS CONTROL</div>
+          <div class="kicker">${state.settings.title} · ACCESS CONTROL</div>
           <div class="bay-title">Operators</div>
           <div class="bay-sub">Manage panel operators</div>
         </div>
@@ -1226,7 +1324,7 @@
     } else if (tab === "signals") {
       bh.innerHTML = `
         <div>
-          <div class="kicker">NOTIFICATIONS</div>
+          <div class="kicker">${state.settings.title} · NOTIFICATIONS</div>
           <div class="bay-title">Telegram</div>
           <div class="bay-sub">Bot token, chat ID &amp; alert toggles</div>
         </div>
@@ -1255,7 +1353,7 @@
       const shown = state.logs.filter((l) => state.logFilter === "ALL" || l.includes(`[${state.logFilter}]`));
       bh.innerHTML = `
         <div>
-          <div class="kicker">ACTIVITY</div>
+          <div class="kicker">${state.settings.title} · ACTIVITY</div>
           <div class="bay-title">Live Logs</div>
           <div class="bay-sub">Live panel &amp; account events</div>
         </div>
