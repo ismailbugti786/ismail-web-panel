@@ -1,4 +1,29 @@
 (() => {
+  /* ═════════════ LIVE API HOOKS (OPTIONAL BACKEND) ═════════════
+     If you connect a live backend API (e.g. Node/Python/Go on your VPS),
+     set `enabled: true` and your base URL. When `enabled: false`,
+     the panel runs in instant Live Local/Simulated Mode with full state.
+  ═════════════════════════════════════════════════════════════ */
+  const API_CONFIG = {
+    enabled: false,
+    baseUrl: "" // e.g. "https://mr.ismailbugti.ggff.net:2096/api"
+  };
+
+  async function apiCall(path, method = "GET", body = null) {
+    if (!API_CONFIG.enabled || !API_CONFIG.baseUrl) return null;
+    try {
+      const res = await fetch(`${API_CONFIG.baseUrl}${path}`, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (_) {
+      return null;
+    }
+  }
+
   const ICONS = {
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>',
@@ -42,66 +67,71 @@
       .reactor-card .m-head .mono{white-space:nowrap;font-size:11px;flex-shrink:0}
       .reactor-card .m-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.35}
       .ip-core-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-      .ip-core-tile{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.92),rgba(9,6,22,.97));border:1px solid rgba(168,85,247,.32);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;min-height:142px;cursor:pointer;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-      .ip-core-tile:hover{border-color:#00f5d4;box-shadow:0 0 20px rgba(0,245,212,.2)}
-      .ip-core-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1px;color:#e9d5ff}
+      .ip-core-tile{position:relative;background:linear-gradient(155deg,rgba(28,14,58,.94),rgba(7,5,18,.98));border:1px solid rgba(236,72,153,.34);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;min-height:142px;cursor:pointer;overflow:hidden;box-shadow:0 14px 32px rgba(0,0,0,.48);transition:transform .16s ease,border-color .2s ease,box-shadow .2s ease}
+      .ip-core-tile::before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:linear-gradient(90deg,#00f5d4,#ec4899,#ffbe0b);opacity:.85}
+      .ip-core-tile:hover{border-color:#00f5d4;box-shadow:0 0 22px rgba(0,245,212,.22);transform:translateY(-2px)}
+      .ip-core-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1px;color:#f3e8ff}
       .ip-core-top svg{width:15px;height:15px;flex-shrink:0}
       .ip-core-big{font-family:var(--font-display);font-size:2rem;font-weight:800;line-height:1.05;margin:8px 0 4px;color:#fff}
       .ip-core-big span{font-size:1rem;color:#cbd5e1;font-weight:600}
-      .ip-core-sub{font-size:12px;color:#d8b4fe;line-height:1.35}
+      .ip-core-sub{font-size:12px;color:#e9d5ff;line-height:1.35}
       .ip-core-foot{font-family:var(--font-mono);font-size:12px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .ip-stream-card{background:linear-gradient(155deg,rgba(26,13,54,.92),rgba(9,6,22,.97));border:1px solid rgba(236,72,153,.36);border-radius:22px;padding:18px 16px;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+      .ip-stream-card{position:relative;background:linear-gradient(155deg,rgba(26,13,54,.94),rgba(7,5,18,.98));border:1px solid rgba(0,245,212,.38);border-radius:22px;padding:18px 16px;box-shadow:0 16px 38px rgba(0,0,0,.52)}
       .ip-stream-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
       .ip-stream-title{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:0.86rem;font-weight:800;letter-spacing:1.1px;color:#fff}
       .ip-stream-rates{font-family:var(--font-mono);font-size:12px;color:#00f5d4;text-align:right;white-space:nowrap}
-      .ip-stream-canvas{width:100%;height:112px;display:block;border-radius:14px;background:rgba(7,4,18,.85);border:1px solid rgba(168,85,247,.2)}
+      .ip-stream-canvas{width:100%;height:116px;display:block;border-radius:14px;background:rgba(6,4,16,.88);border:1px solid rgba(236,72,153,.24)}
       .ip-pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:linear-gradient(135deg,rgba(32,15,66,.9),rgba(14,9,32,.95));border:1px solid rgba(236,72,153,.35);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
-      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#3b82f6 35%,#d946ef 70%,#ffbe0b 100%);color:#060412;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(217,70,239,.32);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:linear-gradient(135deg,rgba(30,14,62,.92),rgba(13,8,30,.96));border:1px solid rgba(236,72,153,.38);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .18s ease}
+      .ip-stat-pill:hover{border-color:#00f5d4}
+      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#3b82f6 35%,#ec4899 70%,#ffbe0b 100%);color:#04030c;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 28px rgba(236,72,153,.35);display:inline-flex;align-items:center;justify-content:center;gap:8px}
       .ip-proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-      .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(168,85,247,.26);background:rgba(24,12,50,.9);color:#e9d5ff;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer}
-      .ip-proto-btn.on{background:linear-gradient(90deg,#00f5d4 0%,#3b82f6 34%,#ec4899 68%,#ffbe0b 100%);color:#060412;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 18px rgba(236,72,153,.42),inset 0 0 10px rgba(255,255,255,.22)}
-      .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(168,85,247,.32);background:rgba(10,6,24,.92);color:#fff;font-size:14px;outline:none;margin-top:12px}
-      .ip-search:focus{border-color:#00f5d4;box-shadow:0 0 0 3px rgba(0,245,212,.18)}
-      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:linear-gradient(90deg,rgba(0,245,212,.14),rgba(236,72,153,.14));border:1px solid rgba(0,245,212,.35);color:#67e8f9;font-size:12px;font-weight:700;margin:12px 0 16px}
-      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#00f5d4;box-shadow:0 0 8px #00f5d4}
-      .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.9),rgba(9,6,22,.96));backdrop-filter:blur(16px);border:1px solid rgba(217,70,239,.34);border-radius:20px;padding:18px 16px;margin-bottom:15px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+      .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(168,85,247,.28);background:rgba(22,11,46,.92);color:#e9d5ff;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer}
+      .ip-proto-btn.on{background:linear-gradient(90deg,#00f5d4 0%,#3b82f6 34%,#ec4899 68%,#ffbe0b 100%);color:#04030c;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 20px rgba(236,72,153,.45),inset 0 0 10px rgba(255,255,255,.22)}
+      .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(168,85,247,.34);background:rgba(8,5,20,.94);color:#fff;font-size:14px;outline:none;margin-top:12px}
+      .ip-search:focus{border-color:#00f5d4;box-shadow:0 0 0 3px rgba(0,245,212,.2)}
+      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:linear-gradient(90deg,rgba(0,245,212,.14),rgba(236,72,153,.14));border:1px solid rgba(0,245,212,.38);color:#67e8f9;font-size:12px;font-weight:700;margin:12px 0 16px}
+      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#00f5d4;box-shadow:0 0 8px #00f5d4;animation:pulseLive 1.4s ease-in-out infinite}
+      .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(28,14,58,.92),rgba(7,5,18,.97));backdrop-filter:blur(16px);border:1px solid rgba(236,72,153,.36);border-radius:20px;padding:18px 16px;margin-bottom:15px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.52)}
       .ip-acct-card::before{content:"";position:absolute;top:0;left:6%;right:6%;height:2px;background:linear-gradient(90deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b);pointer-events:none}
       .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:28px;height:28px;border-right:2.5px solid #ec4899;border-bottom:2.5px solid #00f5d4;border-bottom-right-radius:20px;pointer-events:none}
       .ip-card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
       .ip-hex{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#7e22ce,#db2777);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
-      .ip-hex.hot{background:linear-gradient(135deg,#00f5d4,#ffbe0b);color:#060412}
+      .ip-hex.hot{background:linear-gradient(135deg,#00f5d4,#ffbe0b);color:#04030c}
       .ip-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
       .ip-uname{font-size:17px;font-weight:800;color:#fff}
       .ip-tag-off{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(148,163,184,.16);color:#cbd5e1}
       .ip-tag-on{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(0,245,212,.18);color:#00f5d4;font-weight:700}
-      .ip-sub-meta{font-size:12px;color:#d8b4fe;margin-top:3px}
+      .ip-sub-meta{font-size:12px;color:#e9d5ff;margin-top:3px}
       .ip-uuid-row{display:flex;align-items:center;gap:8px;font-family:monospace;font-size:12px;color:#e2e8f0;margin-top:5px}
       .ip-quota-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.6px;margin-bottom:6px}
       .ip-bar-bg{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:14px}
       .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b)}
       .ip-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
       .ip-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-      .ip-mini-box{background:rgba(10,6,24,.9);border:1px solid rgba(168,85,247,.24);border-radius:12px;padding:10px 11px}
-      .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#c084fc;margin-bottom:3px}
+      .ip-mini-box{background:rgba(8,5,20,.92);border:1px solid rgba(168,85,247,.26);border-radius:12px;padding:10px 11px}
+      .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#d8b4fe;margin-bottom:3px}
       .ip-mini-val{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .ip-btn-row{display:flex;align-items:center;gap:8px}
-      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:12px;background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899);color:#060412;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,42,133,.42);background:linear-gradient(135deg,rgba(82,12,46,.9),rgba(42,8,28,.95));color:#fda4af;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-      .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(168,85,247,.28);background:rgba(24,13,52,.92);color:#e9d5ff;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
+      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:12px;background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899);color:#04030c;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,42,133,.45);background:linear-gradient(135deg,rgba(82,12,46,.92),rgba(42,8,28,.96));color:#fda4af;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(168,85,247,.3);background:rgba(22,12,48,.94);color:#e9d5ff;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
       .ip-sq-btn:hover{border-color:#00f5d4;color:#fff}
       .ip-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0;align-items:end}
       .ip-step-grid .field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:100%}
-      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,24,.92);border:1px solid rgba(168,85,247,.28);border-radius:12px;padding:7px 6px;min-height:40px}
+      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(8,5,20,.94);border:1px solid rgba(168,85,247,.3);border-radius:12px;padding:7px 6px;min-height:40px}
       .ip-step-btn{width:26px;height:26px;border:none;border-radius:8px;background:rgba(0,245,212,.18);color:#00f5d4;font-weight:800;font-size:15px;cursor:pointer}
-      .ip-info-hero{background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b);border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#060412;font-weight:800;margin:4px 0}
+      .ip-info-hero{background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b);border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#04030c;font-weight:800;margin:4px 0}
       .ip-kv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:13px}
-      .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#c084fc}
+      .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#d8b4fe}
       .ip-kv-val-wrap{display:inline-flex;align-items:center;gap:8px}
-      .ip-payload{background:#090517;border:1px solid rgba(236,72,153,.3);border-radius:12px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#00f5d4;word-break:break-all;margin:4px 0}
+      .ip-payload{background:#070414;border:1px solid rgba(236,72,153,.34);border-radius:12px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#00f5d4;word-break:break-all;margin:4px 0}
       .ip-qr-box{background:#fff;padding:10px;border-radius:14px;width:180px;height:180px;margin:4px auto;display:grid;place-items:center}
-      .ip-uri-item{background:rgba(14,8,32,.94);border:1px solid rgba(168,85,247,.26);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-      .ip-banner-box{background:#090517;border:1px dashed rgba(255,190,11,.42);border-radius:12px;padding:10px 12px;font-family:monospace;font-size:12px;color:#fde047}
+      .ip-uri-item{background:rgba(13,8,30,.95);border:1px solid rgba(168,85,247,.28);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .ip-banner-box{background:#070414;border:1px dashed rgba(255,190,11,.46);border-radius:12px;padding:10px 12px;font-family:monospace;font-size:12px;color:#fde047}
+      .sub-hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0}
+      .sub-stat-box{background:rgba(8,5,20,.92);border:1px solid rgba(168,85,247,.28);border-radius:13px;padding:10px;text-align:center}
+      .sub-stat-num{font-family:var(--font-display);font-size:1rem;font-weight:800;margin-top:3px}
     `;
     document.head.appendChild(st);
   }
@@ -131,7 +161,8 @@
     vpsUptime: "up 5d 0h 48m",
     streamHistory: [12, 15, 13, 18, 14, 16, 22, 34, 24, 17, 15, 19, 14, 13, 16, 14, 12],
     settings: {
-      title: "ISMAIL WEBPANEL",
+      title: "iSMaiL Web Panel",
+      owner: "ISMAIL BUGTI",
       host: "mr.ismailbugti.ggff.net",
       wsPath: "/ismail",
       banner: "ISMAIL BUGTI VPS · ULTRA FAST ROUTE",
@@ -141,7 +172,7 @@
       tgNotifyQuota: true
     },
     admins: [
-      { name: "ISMAIL BUGTI", role: "SUPER", status: "active" }
+      { name: "ISMAIL BUGTI", role: "OWNER", status: "active" }
     ],
     services: [
       { id: "haproxy", name: "HAProxy Router", desc: "Public 80 / 443 Multiplexer", mem: "running 44.12 MB", state: "running", icon: "gear" },
@@ -151,18 +182,35 @@
       { id: "xray", name: "Xray-Core Engine", desc: "VLESS · VMess · Trojan · XHTTP", mem: "running 41.20 MB", state: "running", icon: "bolt" },
       { id: "guard", name: "iSMaiL Guard", desc: "GB Quota · Expiry · IP Enforcer", mem: "running 16.10 MB", state: "running", icon: "gear" },
       { id: "tgbot", name: "Telegram Bot", desc: "Full User & Server Control", mem: "-", state: "stopped", icon: "send" },
-      { id: "webpanel", name: "iSMaiL Webpanel", desc: "Command Deck", mem: "running 35.18 MB", state: "running", icon: "gear" }
+      { id: "webpanel", name: "iSMaiL Webpanel", desc: "ISMAIL BUGTI Command Deck", mem: "running 35.18 MB", state: "running", icon: "gear" }
     ],
     sshUsers: [],
     xrayUsers: [],
     logs: [
-      "[CORE] ISMAIL WEBPANEL initialized",
+      "[CORE] iSMaiL Web Panel (ISMAIL BUGTI) live stream started",
       "[SSH] 0 SSH accounts active",
       "[XRAY] 0 Xray accounts active"
     ]
   };
 
   const $ = (id) => document.getElementById(id);
+
+  function syncLivePill() {
+    const btn = $("btnLiveToggle");
+    const dot = $("liveDot");
+    const lbl = $("liveLabel");
+    if (!btn || !dot || !lbl) return;
+    btn.classList.toggle("paused", !state.liveAuto);
+    dot.classList.toggle("paused", !state.liveAuto);
+    lbl.textContent = state.liveAuto ? "LIVE" : "PAUSED";
+  }
+
+  $("btnLiveToggle").onclick = () => {
+    state.liveAuto = !state.liveAuto;
+    syncLivePill();
+    addLog(state.liveAuto ? "Resumed live telemetry stream" : "Paused live telemetry stream");
+    toast(state.liveAuto ? "Live telemetry active" : "Live telemetry paused");
+  };
 
   function addLog(msg) {
     const t = new Date().toTimeString().split(" ")[0];
@@ -235,7 +283,7 @@
     const host = state.settings.host || "mr.ismailbugti.ggff.net";
     const st = getUsageStats(u.usedGb, u.limitGb);
     return [
-      `=== ${state.settings.title} — SSH ACCOUNT ===`,
+      `=== ${state.settings.title} (${state.settings.owner}) — SSH ACCOUNT ===`,
       `USERNAME: ${u.user}`,
       `PASSWORD: ${u.pass}`,
       `HOST / SNI: ${host}`,
@@ -311,7 +359,7 @@
         } else {
           on = (((h >>> ((r * n + c) % 24)) ^ (r * 11 + c * 17)) & 1) === 1;
         }
-        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#060412"/>`);
+        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#04030c"/>`);
       }
     }
     return `<svg viewBox="0 0 ${n} ${n}" width="156" height="156" shape-rendering="crispEdges">${rects.join("")}</svg>`;
@@ -343,7 +391,7 @@
     if (!account) {
       subEl.innerHTML = `
         <div class="sub-card">
-          <div class="kicker">SUBSCRIPTION PORTAL</div>
+          <div class="kicker">SUBSCRIPTION PORTAL · ${state.settings.owner}</div>
           <h2 style="font-family:var(--font-display)">Account Not Found</h2>
           <p class="tiny muted">Subscription key "${key}" is not found in current session.</p>
           <button class="btn btn-flame" type="button" onclick="window.location.hash='';location.reload()">Back to Panel</button>
@@ -431,12 +479,21 @@
     $("hudClock").textContent = new Date().toTimeString().split(" ")[0];
   }, 1000);
 
-  setInterval(() => {
+  setInterval(async () => {
     if (!state.liveAuto || $("app").hidden) return;
-    state.cpu = Math.max(5, Math.min(48, state.cpu + Math.floor(Math.random() * 5) - 2));
-    state.memPct = Math.max(12, Math.min(45, state.memPct + Math.floor(Math.random() * 3) - 1));
-    state.downBps = Math.floor(160 + Math.random() * 520);
-    state.upBps = Math.floor(110 + Math.random() * 340);
+
+    const remoteStats = await apiCall("/stats");
+    if (remoteStats && typeof remoteStats.cpu === "number") {
+      state.cpu = remoteStats.cpu;
+      if (typeof remoteStats.memPct === "number") state.memPct = remoteStats.memPct;
+      if (typeof remoteStats.downBps === "number") state.downBps = remoteStats.downBps;
+      if (typeof remoteStats.upBps === "number") state.upBps = remoteStats.upBps;
+    } else {
+      state.cpu = Math.max(5, Math.min(48, state.cpu + Math.floor(Math.random() * 5) - 2));
+      state.memPct = Math.max(12, Math.min(45, state.memPct + Math.floor(Math.random() * 3) - 1));
+      state.downBps = Math.floor(160 + Math.random() * 520);
+      state.upBps = Math.floor(110 + Math.random() * 340);
+    }
 
     const nextSample = Math.max(8, Math.min(46, Math.round((state.downBps + state.upBps) / 22)));
     state.streamHistory.push(nextSample);
@@ -464,7 +521,7 @@
     }
   }, 2000);
 
-  $("loginForm").addEventListener("submit", (e) => {
+  $("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
     const u = (fd.get("username") || "").trim();
@@ -473,11 +530,13 @@
       $("loginErr").textContent = "Enter username and password.";
       return;
     }
+    await apiCall("/login", "POST", { username: u, password: p });
     $("meName").textContent = u;
     $("meAv").textContent = u[0].toUpperCase();
     $("login").hidden = true;
     $("app").hidden = false;
-    addLog(`Admin "${u}" logged in`);
+    syncLivePill();
+    addLog(`Operator "${u}" signed in (${state.settings.owner})`);
     renderView("core");
     toast(`Welcome ${u}`);
   });
@@ -727,12 +786,13 @@
         };
       });
 
-      $("createSshBtn").onclick = () => {
+      $("createSshBtn").onclick = async () => {
         const user = $("sshU").value.trim();
         const pass = $("sshP").value.trim();
         if (!user || !pass) return toast("Username and password required.");
         if (existing) {
           Object.assign(existing, { user, pass, days, expiry: calcExpiry(days), limitGb: gb, limit });
+          await apiCall(`/ssh/${encodeURIComponent(user)}`, "PUT", existing);
           addLog(`Updated SSH user "${user}"`);
           closeModal();
           renderView("tunnels");
@@ -751,6 +811,7 @@
             status: "ACTIVE"
           };
           state.sshUsers.unshift(item);
+          await apiCall("/ssh", "POST", item);
           addLog(`Created SSH user "${user}" (${gb === 0 ? "∞" : gb}GB, ${limit} IP)`);
           renderView("tunnels");
           openSshInfo(0);
@@ -762,17 +823,19 @@
     drawSshForm();
   };
 
-  window.toggleSshUser = (idx) => {
+  window.toggleSshUser = async (idx) => {
     const u = state.sshUsers[idx];
     if (!u) return;
     u.status = u.status === "ACTIVE" ? "DISABLED" : "ACTIVE";
+    await apiCall(`/ssh/${encodeURIComponent(u.user)}/toggle`, "POST", { status: u.status });
     addLog(`SSH user "${u.user}" set to ${u.status}`);
     renderView("tunnels");
     toast(`${u.user}: ${u.status}`);
   };
 
-  window.deleteSshUser = (idx) => {
+  window.deleteSshUser = async (idx) => {
     const removed = state.sshUsers[idx];
+    if (removed) await apiCall(`/ssh/${encodeURIComponent(removed.user)}`, "DELETE");
     state.sshUsers.splice(idx, 1);
     addLog(`Removed SSH user "${removed ? removed.user : idx}"`);
     renderView("tunnels");
@@ -919,18 +982,19 @@
         };
       });
 
-      $("createXrBtn").onclick = () => {
+      $("createXrBtn").onclick = async () => {
         const name = $("xrN").value.trim();
         if (!name) return toast("Username required.");
         if (existing) {
           Object.assign(existing, { name, proto, wsPath: `/ismail-${proto.toLowerCase()}`, days, expiry: calcExpiry(days), limitGb: gb, userLimit });
+          await apiCall(`/xray/${encodeURIComponent(name)}`, "PUT", existing);
           addLog(`Updated Xray user "${name}" (${proto})`);
           closeModal();
           renderView("xray");
           toast(`Xray account "${name}" updated`);
         } else {
           state.xrayProto = proto;
-          state.xrayUsers.unshift({
+          const item = {
             name,
             proto,
             uuid: genUuid,
@@ -942,7 +1006,9 @@
             userLimit,
             liveUsers: 0,
             status: "ACTIVE"
-          });
+          };
+          state.xrayUsers.unshift(item);
+          await apiCall("/xray", "POST", item);
           addLog(`Created Xray user "${name}" (${proto}, ${gb === 0 ? "∞" : gb}GB, ${userLimit} IP)`);
           renderView("xray");
           openXrayQr(0, 0);
@@ -954,17 +1020,19 @@
     drawXrayForm();
   };
 
-  window.toggleXrayUser = (idx) => {
+  window.toggleXrayUser = async (idx) => {
     const x = state.xrayUsers[idx];
     if (!x) return;
     x.status = x.status === "ACTIVE" ? "DISABLED" : "ACTIVE";
+    await apiCall(`/xray/${encodeURIComponent(x.name)}/toggle`, "POST", { status: x.status });
     addLog(`Xray user "${x.name}" set to ${x.status}`);
     renderView("xray");
     toast(`${x.name}: ${x.status}`);
   };
 
-  window.deleteXrayUser = (idx) => {
+  window.deleteXrayUser = async (idx) => {
     const removed = state.xrayUsers[idx];
+    if (removed) await apiCall(`/xray/${encodeURIComponent(removed.name)}`, "DELETE");
     state.xrayUsers.splice(idx, 1);
     addLog(`Removed Xray user "${removed ? removed.name : idx}"`);
     renderView("xray");
@@ -987,22 +1055,24 @@
     `);
   };
 
-  window.setSvcState = (id, nextState) => {
+  window.setSvcState = async (id, nextState) => {
     const svc = state.services.find((s) => s.id === id);
     if (!svc) return;
     svc.state = nextState;
     svc.mem = nextState === "running" ? `running ${(12 + Math.random() * 28).toFixed(2)} MB` : "-";
+    await apiCall(`/services/${encodeURIComponent(id)}`, "POST", { state: nextState });
     addLog(`Service "${svc.name}" set to ${nextState}`);
     closeModal();
     renderView(state.tab);
     toast(`${svc.name}: ${nextState}`);
   };
 
-  window.restartAllServices = () => {
+  window.restartAllServices = async () => {
     state.services.forEach((s) => {
       s.state = "running";
       s.mem = `running ${(12 + Math.random() * 28).toFixed(2)} MB`;
     });
+    await apiCall("/services/restart-all", "POST");
     addLog("Restarted all core VPS services");
     renderView("engine");
     toast("All services restarted");
@@ -1018,6 +1088,7 @@
       <label class="field">
         <span>ROLE</span>
         <select id="admRole">
+          <option value="OWNER">OWNER</option>
           <option value="SUPER">SUPER</option>
           <option value="RESELLER">RESELLER</option>
         </select>
@@ -1086,7 +1157,7 @@
     const dpr = window.devicePixelRatio || 1;
     const rect = can.getBoundingClientRect();
     const w = Math.max(240, Math.floor(rect.width || 340));
-    const h = 112;
+    const h = 116;
     can.width = w * dpr;
     can.height = h * dpr;
 
@@ -1115,8 +1186,8 @@
     });
 
     const gradFill = ctx.createLinearGradient(0, 0, w, 0);
-    gradFill.addColorStop(0, "rgba(0, 245, 212, 0.24)");
-    gradFill.addColorStop(0.5, "rgba(236, 72, 153, 0.24)");
+    gradFill.addColorStop(0, "rgba(0, 245, 212, 0.25)");
+    gradFill.addColorStop(0.5, "rgba(236, 72, 153, 0.25)");
     gradFill.addColorStop(1, "rgba(255, 190, 11, 0.22)");
 
     ctx.beginPath();
@@ -1143,7 +1214,7 @@
     coords.forEach((p, i) => {
       if (i % 2 === 0 || i === coords.length - 1) {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, i === coords.length - 1 ? 4.4 : 2.6, 0, Math.PI * 2);
         ctx.fillStyle = i === coords.length - 1 ? "#ffbe0b" : "#00f5d4";
         ctx.fill();
       }
@@ -1161,7 +1232,7 @@
 
       bh.innerHTML = `
         <div>
-          <div class="kicker">ISMAIL WEBPANEL · ${runningCount}/${state.services.length} DAEMONS ACTIVE</div>
+          <div class="kicker">${state.settings.title} · ${state.settings.owner} · ${runningCount}/${state.services.length} ACTIVE</div>
           <div class="bay-title">Core</div>
           <div class="bay-sub">Real-time reactor load, multiplexed 80/443 health &amp; interactive service tiles</div>
         </div>
@@ -1528,6 +1599,7 @@
       `;
       v.innerHTML = `
         <div class="card">
+          <div class="row-between"><span class="muted">Owner</span><b>${state.settings.owner}</b></div>
           <div class="row-between"><span class="muted">IP Address</span><span class="mono">${state.vpsIp}</span></div>
           <div class="row-between"><span class="muted">OS</span><b>${state.vpsOs}</b></div>
           <div class="row-between"><span class="muted">Uptime</span><span class="mono">${state.vpsUptime}</span></div>
@@ -1543,12 +1615,13 @@
         <div>
           <div class="kicker">PANEL CONFIG</div>
           <div class="bay-title">Settings</div>
-          <div class="bay-sub">Customize panel title, host domain, WebSocket path, and banner</div>
+          <div class="bay-sub">Customize panel title, owner brand, host domain, WebSocket path &amp; banner</div>
         </div>
       `;
       v.innerHTML = `
         <div class="card">
           <label class="field"><span>PANEL TITLE</span><input id="cfgTitle" value="${state.settings.title}" /></label>
+          <label class="field"><span>OWNER / BRAND</span><input id="cfgOwner" value="${state.settings.owner}" /></label>
           <label class="field"><span>DOMAIN / HOST</span><input id="cfgHost" value="${state.settings.host}" /></label>
           <label class="field"><span>WEBSOCKET PATH</span><input id="cfgPath" value="${state.settings.wsPath}" /></label>
           <label class="field"><span>SSH BANNER</span><input id="cfgBanner" value="${state.settings.banner}" /></label>
@@ -1559,7 +1632,8 @@
         </div>
       `;
       $("saveCfgBtn").onclick = () => {
-        state.settings.title = $("cfgTitle").value.trim() || "ISMAIL WEBPANEL";
+        state.settings.title = $("cfgTitle").value.trim() || "iSMaiL Web Panel";
+        state.settings.owner = $("cfgOwner").value.trim() || "ISMAIL BUGTI";
         state.settings.host = $("cfgHost").value.trim();
         state.settings.wsPath = $("cfgPath").value.trim() || "/ismail";
         state.settings.banner = $("cfgBanner").value.trim();
@@ -1643,7 +1717,7 @@
         <div>
           <div class="kicker">EVENT LOGS</div>
           <div class="bay-title">List</div>
-          <div class="bay-sub">Live activity stream inside ISMAIL WEBPANEL</div>
+          <div class="bay-sub">Live activity stream inside ${state.settings.title}</div>
         </div>
         <div class="head-actions">
           <button class="btn-sync" type="button" onclick="state.logFilter='ALL';renderView('audit')">All</button>
@@ -1795,5 +1869,6 @@
   }
   loop();
 
+  syncLivePill();
   renderSubscriptionPage();
 })();
