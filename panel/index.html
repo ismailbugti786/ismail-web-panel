@@ -3,142 +3,134 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#070412" />
-  <title>ISMAIL WEBPANEL · Command Deck</title>
-  <link rel="stylesheet" href="app.css?v=11.0" />
+  <meta name="theme-color" content="#050b14" />
+  <title>ISMAIL WEBPANEL · Cyber Matrix</title>
+  <link rel="stylesheet" href="app.css?v=20.0" />
 </head>
 <body>
-  <canvas id="embers" aria-hidden="true"></canvas>
-  <div class="aurora" aria-hidden="true"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
-  <!-- ═════════════ SUBSCRIPTION VIEW (FOR USERS) ═════════════ -->
+  <!-- Subscription View -->
   <section id="subView" class="sub-page" hidden></section>
 
-  <!-- ═════════════ LIVE STREAMING LOGIN ═════════════ -->
-  <section id="login" class="login">
-    <form class="login-card live-stream-login" id="loginForm" autocomplete="off">
-      <canvas id="loginStreamBg" class="login-stream-bg" aria-hidden="true"></canvas>
-
-      <div class="login-live-bar">
-        <span class="login-live-pill"><i class="live-dot"></i> LIVE STREAM ACTIVE</span>
-        <span class="mono tiny login-live-rate" id="loginStreamRate">↓ 1.52 KB/s · ↑ 4.56 KB/s</span>
+  <!-- Live Login -->
+  <section id="login" class="login-wrap">
+    <form class="cyber-login" id="loginForm" autocomplete="off">
+      <div class="top-live-strip">
+        <span class="live-badge"><i class="pulse-dot"></i> LIVE STREAM</span>
+        <span class="mono tiny cyber-rate" id="loginRate">↓ 2.40 KB/s · ↑ 5.10 KB/s</span>
       </div>
 
-      <div class="login-logo">
-        <svg viewBox="0 0 64 64" class="flame-svg big"><use href="#flameLogo" /></svg>
-        <span class="login-ring"></span>
-        <span class="login-pulse-ring"></span>
+      <div class="brand-crest">
+        <span class="crest-ring"></span>
+        <span class="crest-live-icon"><i class="pulse-dot"></i></span>
+        <svg viewBox="0 0 24 24" class="crest-svg"><use href="#nodeLogo" /></svg>
       </div>
 
-      <div class="owner-pill">OWNER · iSMaiL_BuGTi</div>
-      <h1 class="brand-xl"><span>ISMAIL</span> WEBPANEL</h1>
-      <p class="muted center tiny">Command Deck · Live Telemetry</p>
+      <div class="owner-chip">OWNER · iSMaiL_BuGTi</div>
+      <h1 class="cyber-title">ISMAIL <span>WEBPANEL</span></h1>
+      <p class="tiny muted center">New Cyber Matrix UI · Live Telemetry</p>
 
-      <label class="field">
-        <span>USERNAME</span>
-        <input name="username" autocomplete="off" required placeholder="Enter admin username" value="" />
+      <label class="c-field">
+        <span>ADMIN USERNAME</span>
+        <input name="username" required placeholder="Enter admin username" autocomplete="off" />
       </label>
-      <label class="field">
+
+      <label class="c-field">
         <span>PASSWORD</span>
-        <input name="password" type="password" autocomplete="new-password" required placeholder="Enter password" value="" />
+        <input name="password" type="password" required placeholder="Enter password" autocomplete="new-password" />
       </label>
-      <button class="btn btn-flame wide" type="submit"><span>Enter Command Deck</span></button>
-      <p class="login-err" id="loginErr"></p>
-      <p class="tiny dim center" id="loginFoot">live stream · v11.0</p>
+
+      <button class="c-btn primary full" type="submit">Launch Live Panel</button>
+      <p class="c-err" id="loginErr"></p>
     </form>
   </section>
 
-  <!-- ═════════════ APP SHELL ═════════════ -->
-  <div id="app" class="app-shell" hidden>
-    <div class="sb-backdrop" id="sbBackdrop" hidden></div>
+  <!-- App Shell -->
+  <div id="app" class="shell" hidden>
+    <div class="drawer-mask" id="drawerMask" hidden></div>
 
-    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
-      <canvas id="sidebarFire" class="sidebar-fire" aria-hidden="true"></canvas>
-      <div class="sb-inner">
-        <div class="sb-brand">
-          <svg viewBox="0 0 64 64" class="flame-svg"><use href="#flameLogo" /></svg>
-          <div class="brand-txt"><b>ISMAIL</b><small>WEBPANEL</small></div>
-          <button class="icon-btn sm sb-close" id="sbClose" type="button" title="Close menu" data-i="x"></button>
+    <aside class="rail" id="rail">
+      <div class="rail-head">
+        <div class="rail-brand">
+          <span class="live-icon-box"><i class="pulse-dot"></i></span>
+          <div>
+            <div class="rail-name">ISMAIL WEBPANEL</div>
+            <div class="rail-sub mono">LIVE · iSMaiL_BuGTi</div>
+          </div>
         </div>
+        <button class="c-icon-btn sm rail-close" id="railClose" type="button" data-i="x"></button>
+      </div>
 
-        <nav class="sb-nav" id="sbNav">
-          <button data-go="core" class="sb-item on"><i data-nav-i="core"></i><span>Core</span></button>
-          <button data-go="tunnels" class="sb-item"><i data-nav-i="ssh"></i><span>SSH Accounts</span></button>
-          <button data-go="xray" class="sb-item"><i data-nav-i="xray"></i><span>Xray Accounts</span></button>
-          <button data-go="engine" class="sb-item"><i data-nav-i="engine"></i><span>Engine</span></button>
-          <button data-go="telemetry" class="sb-item"><i data-nav-i="vps"></i><span>VPS Info</span></button>
-          <button data-go="forge" class="sb-item"><i data-nav-i="settings"></i><span>Settings</span></button>
-          <button data-go="admins" class="sb-item"><i data-nav-i="admins"></i><span>Admins</span></button>
-          <button data-go="signals" class="sb-item"><i data-nav-i="telegram"></i><span>Telegram</span></button>
-          <button data-go="audit" class="sb-item"><i data-nav-i="list"></i><span>List</span></button>
-        </nav>
+      <nav class="rail-nav" id="railNav">
+        <button data-go="core" class="rail-link active"><i data-nav-i="core"></i><span>Core</span><em class="live-mini">LIVE</em></button>
+        <button data-go="tunnels" class="rail-link"><i data-nav-i="ssh"></i><span>SSH Accounts</span></button>
+        <button data-go="xray" class="rail-link"><i data-nav-i="xray"></i><span>Xray Accounts</span></button>
+        <button data-go="engine" class="rail-link"><i data-nav-i="engine"></i><span>Engine</span></button>
+        <button data-go="telemetry" class="rail-link"><i data-nav-i="vps"></i><span>VPS Info</span></button>
+        <button data-go="forge" class="rail-link"><i data-nav-i="settings"></i><span>Settings</span></button>
+        <button data-go="admins" class="rail-link"><i data-nav-i="admins"></i><span>Admins</span></button>
+        <button data-go="signals" class="rail-link"><i data-nav-i="telegram"></i><span>Telegram</span></button>
+        <button data-go="audit" class="rail-link"><i data-nav-i="list"></i><span>List</span></button>
+      </nav>
 
-        <div class="sb-foot">
-          <span class="dot lit"></span>
-          <span class="mono tiny muted">FLAME ENGINE v1.0</span>
-        </div>
+      <div class="rail-foot mono tiny">
+        <span class="pulse-dot"></span>
+        <span>MATRIX ENGINE v2.0 · LIVE</span>
       </div>
     </aside>
 
-    <div class="main-stage">
-      <header class="hud">
-        <div class="hud-left">
-          <button class="icon-btn mob-menu" id="btnMobMenu" type="button" title="Menu" data-i="menu"></button>
-          <div class="mob-brand">
-            <svg viewBox="0 0 64 64" class="flame-svg"><use href="#flameLogo" /></svg>
-            <div class="brand-txt"><b>ISMAIL</b><small>WEBPANEL</small></div>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="tb-left">
+          <button class="c-icon-btn mob-only" id="btnDrawer" type="button" data-i="menu"></button>
+          <div class="tb-brand">
+            <span class="live-icon-box sm"><i class="pulse-dot"></i></span>
+            <span class="tb-title">ISMAIL WEBPANEL</span>
+            <span class="live-pill-sm"><i class="pulse-dot"></i> LIVE</span>
           </div>
         </div>
 
-        <div class="hud-spacer"></div>
-
-        <div class="hud-right">
-          <span class="hud-clock mono" id="hudClock">--:--:--</span>
-          <button class="icon-btn" id="btnPalette" title="Command palette (Ctrl+K)" data-i="search"></button>
-          <button class="me" id="btnMe" title="Lock Session">
-            <span class="me-av" id="meAv">A</span>
-            <span class="me-meta"><b id="meName">admin</b><em class="role" id="meRole">ADMIN</em></span>
+        <div class="tb-right">
+          <span class="mono tiny tb-clock" id="tbClock">--:--:--</span>
+          <button class="c-icon-btn" id="btnSearch" type="button" title="Quick Jump" data-i="search"></button>
+          <button class="user-chip" id="btnLock" type="button" title="Lock Session">
+            <span class="user-av" id="userAv">I</span>
+            <span class="user-txt" id="userName">admin</span>
           </button>
         </div>
       </header>
 
-      <div class="bay-head" id="bayHead"></div>
-      <main id="view" class="view"></main>
+      <div class="page-head" id="pageHead"></div>
+      <main id="stage" class="stage"></main>
     </div>
   </div>
 
-  <!-- Modal / Sheet -->
-  <div class="sheet-wrap" id="sheetWrap" hidden>
-    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+  <!-- Modal -->
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal-box" id="modalBox" role="dialog" aria-modal="true"></div>
   </div>
 
-  <!-- Command Palette -->
-  <div class="palette-wrap" id="paletteWrap" hidden>
-    <div class="palette">
-      <div class="palette-in">
+  <!-- Quick Jump -->
+  <div class="modal-mask" id="jumpMask" hidden>
+    <div class="jump-box">
+      <div class="jump-top">
         <i data-i="search"></i>
-        <input id="paletteInput" placeholder="Type a command…" autocomplete="off" />
+        <input id="jumpInput" placeholder="Jump to section…" autocomplete="off" />
       </div>
-      <ul id="paletteList"></ul>
+      <ul id="jumpList"></ul>
     </div>
   </div>
 
-  <div class="toasts" id="toasts"></div>
+  <div class="toast-stack" id="toastStack"></div>
 
-  <!-- SVG Flame Logo -->
   <svg width="0" height="0" style="position:absolute">
-    <defs>
-      <linearGradient id="gFlame" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0%" stop-color="#ff2a85" />
-        <stop offset="50%" stop-color="#ff6b00" />
-        <stop offset="100%" stop-color="#ffbe0b" />
-      </linearGradient>
-      <symbol id="flameLogo" viewBox="0 0 64 64">
-        <path d="M34 6c2 10-5 15-5 22 0 4 3 6 6 6 5 0 9-5 8-12 6 4 11 11 11 20 0 11-9 19-21 19S11 53 11 41c0-13 9-22 23-35z" fill="url(#gFlame)" />
-      </symbol>
-    </defs>
+    <symbol id="nodeLogo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polygon points="12 2 20 7 20 17 12 22 4 17 4 7 12 2" />
+      <circle cx="12" cy="12" r="3" />
+    </symbol>
   </svg>
 
-  <script src="app.js?v=11.0"></script>
+  <script src="app.js?v=20.0"></script>
 </body>
 </html>
