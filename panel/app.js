@@ -1,29 +1,10 @@
 (() => {
-  const API_CONFIG = {
-    enabled: false,
-    baseUrl: ""
-  };
-
-  async function apiCall(path, method = "GET", body = null) {
-    if (!API_CONFIG.enabled || !API_CONFIG.baseUrl) return null;
-    try {
-      const res = await fetch(`${API_CONFIG.baseUrl}${path}`, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: body ? JSON.stringify(body) : undefined
-      });
-      if (!res.ok) return null;
-      return await res.json();
-    } catch (_) {
-      return null;
-    }
-  }
-
   const ICONS = {
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
     core: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
-    ssh: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#55f2d2" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>',
+    ssh: '<svg viewBox="0 0 24 24" fill="none" stroke="#00f5d4" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>',
     xray: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
     engine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     vps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
@@ -31,45 +12,119 @@
     admins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
-    copy: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-    power: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>',
-    edit: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
-    trash: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
-    qrGrid: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
-    refresh: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>',
-    link: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="#00f5d4" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="#ffbe0b"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    power: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
+    qrGrid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+    signal: '<svg viewBox="0 0 24 24" fill="none" stroke="#00f5d4" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
+    pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>',
+    refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffbe0b" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    server: '<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
+    wave: '<svg viewBox="0 0 24 24" fill="none" stroke="#00f5d4" stroke-width="2"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M6 14l4-4 3 3 5-5"/></svg>'
   };
 
-  if (!document.getElementById("ismail-extra-styles")) {
+  if (!document.getElementById("ismail-pro-styles")) {
     const st = document.createElement("style");
-    st.id = "ismail-extra-styles";
+    st.id = "ismail-pro-styles";
     st.textContent = `
-      .ip-limit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-      .ip-limit-box{background:#0a1221;border:1px solid rgba(85,242,210,.22);border-radius:12px;padding:10px 12px}
-      .ip-limit-box small{display:block;font:700 9px var(--font-mono);color:var(--cyan);letter-spacing:1px}
-      .ip-limit-box b{display:block;font-size:14px;margin-top:3px;color:var(--text)}
-      .ip-limit-box span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
-      .ip-acct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-      .ip-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-      .ip-stepper{display:flex;align-items:center;justify-content:space-between;background:#0a1221;border:1px solid var(--line);border-radius:10px;padding:6px;margin-top:6px}
-      .ip-stepper button{width:26px;height:26px;border:0;border-radius:7px;background:#18243a;color:var(--cyan);font-weight:800}
-      .ip-kv{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
-      .ip-kv:last-child{border-bottom:0}
-      .ip-uri-item{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
-      .ip-uri-btns{display:flex;gap:6px;flex-shrink:0}
-      .ip-ok{color:var(--cyan);font:700 10px var(--font-mono)}
-      .ip-off{color:#ff8b9e;font:700 10px var(--font-mono)}
-      .ip-svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-      .service-card{padding:15px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:112px}
-      .ip-graph{width:100%;height:126px;display:block;border-radius:12px;background:#080f1c;border:1px solid var(--line)}
-      @media(max-width:900px){.ip-svc-grid{grid-template-columns:repeat(2,1fr)}}
-      @media(max-width:760px){.ip-limit-grid,.ip-acct-grid{grid-template-columns:1fr 1fr}.ip-step-grid{grid-template-columns:1fr}}
+      #sheetWrap{overflow-y:auto;padding:16px}
+      #sheet{max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+      .reactor-card .metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;align-items:start}
+      .reactor-card .metrics-grid > div{display:flex;flex-direction:column;gap:4px;min-width:0}
+      .reactor-card .m-head{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
+      .reactor-card .m-dot-wrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.5px}
+      .reactor-card .m-head .mono{white-space:nowrap;font-size:11px;flex-shrink:0}
+      .reactor-card .m-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.35}
+      .ip-core-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .ip-core-tile{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.92),rgba(9,6,22,.97));border:1px solid rgba(168,85,247,.32);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;min-height:142px;cursor:pointer;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+      .ip-core-tile:hover{border-color:#00f5d4;box-shadow:0 0 20px rgba(0,245,212,.2)}
+      .ip-core-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1px;color:#e9d5ff}
+      .ip-core-top .live-ico{width:16px;height:16px}
+      .ip-core-big{font-family:var(--font-display);font-size:2rem;font-weight:800;line-height:1.05;margin:8px 0 4px;color:#fff}
+      .ip-core-big span{font-size:1rem;color:#cbd5e1;font-weight:600}
+      .ip-core-sub{font-size:12px;color:#d8b4fe;line-height:1.35}
+      .ip-core-foot{font-family:var(--font-mono);font-size:12px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ip-stream-card{background:linear-gradient(155deg,rgba(26,13,54,.92),rgba(9,6,22,.97));border:1px solid rgba(236,72,153,.36);border-radius:22px;padding:18px 16px;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+      .ip-stream-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+      .ip-stream-title{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:0.86rem;font-weight:800;letter-spacing:1.1px;color:#fff}
+      .ip-stream-title .live-ico{width:17px;height:17px}
+      .ip-stream-rates{font-family:var(--font-mono);font-size:12px;color:#00f5d4;text-align:right;white-space:nowrap}
+      .ip-stream-canvas{width:100%;height:112px;display:block;border-radius:14px;background:rgba(7,4,18,.85);border:1px solid rgba(168,85,247,.2)}
+      .ip-pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:linear-gradient(135deg,rgba(32,15,66,.9),rgba(14,9,32,.95));border:1px solid rgba(236,72,153,.35);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+      .ip-stat-pill .live-ico{width:16px;height:16px}
+      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#3b82f6 35%,#d946ef 70%,#ffbe0b 100%);color:#060412;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(217,70,239,.32);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+      .ip-proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+      .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(168,85,247,.26);background:rgba(24,12,50,.9);color:#e9d5ff;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer}
+      .ip-proto-btn.on{background:linear-gradient(90deg,#00f5d4 0%,#3b82f6 34%,#ec4899 68%,#ffbe0b 100%);color:#060412;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 18px rgba(236,72,153,.42),inset 0 0 10px rgba(255,255,255,.22)}
+      .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(168,85,247,.32);background:rgba(10,6,24,.92);color:#fff;font-size:14px;outline:none;margin-top:12px}
+      .ip-search:focus{border-color:#00f5d4;box-shadow:0 0 0 3px rgba(0,245,212,.18)}
+      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:linear-gradient(90deg,rgba(0,245,212,.14),rgba(236,72,153,.14));border:1px solid rgba(0,245,212,.35);color:#67e8f9;font-size:12px;font-weight:700;margin:12px 0 16px}
+      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#00f5d4;box-shadow:0 0 8px #00f5d4;animation:dotPing 1.6s ease-out infinite}
+      .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.9),rgba(9,6,22,.96));backdrop-filter:blur(16px);border:1px solid rgba(217,70,239,.34);border-radius:20px;padding:18px 16px;margin-bottom:15px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+      .ip-acct-card::before{content:"";position:absolute;top:0;left:6%;right:6%;height:2px;background:linear-gradient(90deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b);pointer-events:none}
+      .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:28px;height:28px;border-right:2.5px solid #ec4899;border-bottom:2.5px solid #00f5d4;border-bottom-right-radius:20px;pointer-events:none}
+      .ip-card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+      .ip-hex{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#7e22ce,#db2777);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
+      .ip-hex.hot{background:linear-gradient(135deg,#00f5d4,#ffbe0b);color:#060412}
+      .ip-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+      .ip-uname{font-size:17px;font-weight:800;color:#fff}
+      .ip-tag-off{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(148,163,184,.16);color:#cbd5e1}
+      .ip-tag-on{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(0,245,212,.18);color:#00f5d4;font-weight:700}
+      .ip-sub-meta{font-size:12px;color:#d8b4fe;margin-top:3px}
+      .ip-uuid-row{display:flex;align-items:center;gap:8px;font-family:monospace;font-size:12px;color:#e2e8f0;margin-top:5px}
+      .ip-quota-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.6px;margin-bottom:6px}
+      .ip-bar-bg{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:14px}
+      .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b)}
+      .ip-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+      .ip-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+      .ip-mini-box{background:rgba(10,6,24,.9);border:1px solid rgba(168,85,247,.24);border-radius:12px;padding:10px 11px}
+      .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#c084fc;margin-bottom:3px}
+      .ip-mini-val{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ip-btn-row{display:flex;align-items:center;gap:8px}
+      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:12px;background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899);color:#060412;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,42,133,.42);background:linear-gradient(135deg,rgba(82,12,46,.9),rgba(42,8,28,.95));color:#fda4af;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+      .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(168,85,247,.28);background:rgba(24,13,52,.92);color:#e9d5ff;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
+      .ip-sq-btn:hover{border-color:#00f5d4;color:#fff}
+      .ip-sq-btn .live-ico{width:15px;height:15px}
+      .ip-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0;align-items:end}
+      .ip-step-grid .field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:100%}
+      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,24,.92);border:1px solid rgba(168,85,247,.28);border-radius:12px;padding:7px 6px;min-height:40px}
+      .ip-step-btn{width:26px;height:26px;border:none;border-radius:8px;background:rgba(0,245,212,.18);color:#00f5d4;font-weight:800;font-size:15px;cursor:pointer}
+      .ip-info-hero{background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b);border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#060412;font-weight:800;margin:4px 0}
+      .ip-kv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:13px}
+      .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#c084fc}
+      .ip-kv-val-wrap{display:inline-flex;align-items:center;gap:8px}
+      .ip-payload{background:#090517;border:1px solid rgba(236,72,153,.3);border-radius:12px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#00f5d4;word-break:break-all;margin:4px 0}
+      .ip-qr-box{background:#fff;padding:10px;border-radius:14px;width:180px;height:180px;margin:4px auto;display:grid;place-items:center}
+      .ip-uri-item{background:rgba(14,8,32,.94);border:1px solid rgba(168,85,247,.26);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .ip-banner-box{background:#090517;border:1px dashed rgba(255,190,11,.42);border-radius:12px;padding:10px 12px;font-family:monospace;font-size:12px;color:#fde047}
     `;
     document.head.appendChild(st);
   }
 
-  document.querySelectorAll("[data-i]").forEach((el) => (el.innerHTML = ICONS[el.dataset.i] || ""));
-  document.querySelectorAll("[data-nav-i]").forEach((el) => (el.innerHTML = ICONS[el.dataset.navI] || ""));
+  function ico(name, animClass = "") {
+    return `<span class="live-ico ${animClass}">${ICONS[name] || ""}</span>`;
+  }
+
+  document.querySelectorAll("[data-i]").forEach((el) => {
+    const anim = el.classList.contains("spin-slow") ? "spin-slow"
+      : el.classList.contains("pulse") ? "pulse"
+      : el.classList.contains("float-y") ? "float-y"
+      : el.classList.contains("wave") ? "wave" : "";
+    el.innerHTML = ICONS[el.dataset.i] || "";
+    if (anim && !el.classList.contains("live-ico")) el.classList.add("live-ico", anim);
+  });
+
+  document.querySelectorAll("[data-nav-i]").forEach((el) => {
+    el.innerHTML = ICONS[el.dataset.navI] || "";
+  });
 
   const state = {
     tab: "core",
@@ -78,48 +133,49 @@
     sshSearch: "",
     xraySearch: "",
     logFilter: "ALL",
-    cpu: 18,
-    loadText: "0.38 · 0.25 · 0.12",
-    memPct: 24,
-    memText: "922.40 MB / 3.82 GB",
-    storagePct: 5,
-    storageText: "4.30 GB / 78.16 GB",
-    downBps: 640,
-    upBps: 395,
-    totalGb: "92.80 GB",
-    sslDays: 89,
+    cpu: 12,
+    loadText: "0.34 · 0.16 · 0.05",
+    memPct: 18,
+    memText: "692.40 MB / 3.82 GB",
+    storagePct: 4,
+    storageText: "3.48 GB / 78.16 GB",
+    downBps: 428,
+    upBps: 264,
+    totalGb: "53.41 GB",
+    sslDays: 84,
     vpsIp: "172.104.189.194",
     vpsOs: "Ubuntu 24.04.5 LTS",
-    vpsUptime: "up 7d 14h 10m",
-    wavePts: [18, 26, 21, 33, 28, 23, 37, 43, 29, 24, 31, 35, 25, 20, 27, 22],
+    vpsUptime: "up 5d 0h 48m",
+    streamHistory: [12, 15, 13, 18, 14, 16, 22, 34, 24, 17, 15, 19, 14, 13, 16, 14, 12],
     settings: {
-      title: "iSMaiL Web Panel",
-      owner: "ISMAIL BUGTI",
+      title: "ISMAIL WEBPANEL",
       host: "mr.ismailbugti.ggff.net",
       wsPath: "/ismail",
-      banner: "ISMAIL BUGTI · iSMaiL Web Panel NETWORK",
+      banner: "ISMAIL BUGTI VPS · ULTRA FAST ROUTE",
       tgToken: "",
       tgChatId: "",
       tgNotifyLogin: true,
       tgNotifyQuota: true
     },
-    admins: [{ name: "ISMAIL BUGTI", role: "OWNER", status: "active" }],
+    admins: [
+      { name: "ISMAIL BUGTI", role: "SUPER", status: "active" }
+    ],
     services: [
-      { id: "haproxy", name: "HAProxy Edge", desc: "80 / 443 Router", mem: "43.6 MB", state: "running" },
-      { id: "nginx", name: "Nginx TLS", desc: "HTTPS & Proxy", mem: "39.2 MB", state: "running" },
-      { id: "dropbear", name: "Dropbear SSH", desc: "Ports 109 / 143", mem: "1.2 MB", state: "running" },
-      { id: "wsproxy", name: "WS-Proxy", desc: "WebSocket 101 Bridge", mem: "15.3 MB", state: "running" },
-      { id: "xray", name: "Xray Core", desc: "VLESS · VMess · Trojan", mem: "41.8 MB", state: "running" },
-      { id: "guard", name: "Quota Guard", desc: "GB & IP Limit Enforcer", mem: "16.7 MB", state: "running" },
-      { id: "tgbot", name: "Telegram Bot", desc: "Alerts & Control", mem: "-", state: "stopped" },
-      { id: "webpanel", name: "iSMaiL Web Panel", desc: "ISMAIL BUGTI UI", mem: "35.5 MB", state: "running" }
+      { id: "haproxy", name: "HAProxy Router", desc: "Public 80 / 443 Multiplexer", mem: "running 44.12 MB", state: "running", icon: "gear", anim: "spin-slow" },
+      { id: "nginx", name: "Nginx Router & TLS", desc: "ACME & Panel HTTPS", mem: "running 39.05 MB", state: "running", icon: "gear", anim: "spin-slow" },
+      { id: "dropbear", name: "Dropbear SSH", desc: "Direct Tunnel Ports 109 / 143", mem: "running 1.05 MB", state: "running", icon: "gear", anim: "pulse" },
+      { id: "wsproxy", name: "iSMaiL WS-Proxy", desc: "GET /ismail 101 + Real-IP Bridge", mem: "running 13.84 MB", state: "running", icon: "gear", anim: "wave" },
+      { id: "xray", name: "Xray-Core Engine", desc: "VLESS · VMess · Trojan · XHTTP", mem: "running 41.20 MB", state: "running", icon: "bolt", anim: "bolt-live" },
+      { id: "guard", name: "iSMaiL Guard", desc: "GB Quota · Expiry · IP Enforcer", mem: "running 16.10 MB", state: "running", icon: "gear", anim: "pulse" },
+      { id: "tgbot", name: "Telegram Bot", desc: "Full User & Server Control", mem: "-", state: "stopped", icon: "send", anim: "float-y" },
+      { id: "webpanel", name: "iSMaiL Webpanel", desc: "Command Deck", mem: "running 35.18 MB", state: "running", icon: "gear", anim: "spin-slow" }
     ],
     sshUsers: [],
     xrayUsers: [],
     logs: [
-      "[CORE] iSMaiL Web Panel (ISMAIL BUGTI) ready",
-      "[SSH] SSH GB & IP limit engine online",
-      "[XRAY] Xray GB & IP limit engine online"
+      "[CORE] ISMAIL WEBPANEL initialized",
+      "[SSH] 0 SSH accounts active",
+      "[XRAY] 0 Xray accounts active"
     ]
   };
 
@@ -132,11 +188,11 @@
   }
 
   function toast(msg) {
-    const el = document.createElement("div");
-    el.className = "toast";
-    el.textContent = msg;
-    $("toasts").appendChild(el);
-    setTimeout(() => el.remove(), 3000);
+    const t = document.createElement("div");
+    t.className = "toast";
+    t.textContent = msg;
+    $("toasts").appendChild(t);
+    setTimeout(() => t.remove(), 3200);
   }
 
   function copyText(txt, label = "Copied") {
@@ -155,60 +211,95 @@
   window.copyText = copyText;
 
   function calcExpiry(days) {
-    return new Date(Date.now() + Number(days) * 86400000).toISOString().slice(0, 10);
+    const d = new Date(Date.now() + Number(days) * 86400000);
+    return d.toISOString().slice(0, 10);
   }
 
   function getSubLink(type, key) {
-    return `${window.location.origin}${window.location.pathname}#sub/${type}/${encodeURIComponent(key)}`;
+    const base = `${window.location.origin}${window.location.pathname}`;
+    return `${base}#sub/${type}/${encodeURIComponent(key)}`;
   }
+  window.getSubLink = getSubLink;
 
-  function getUsage(usedGb, limitGb) {
+  function getUsageStats(usedGb, limitGb) {
     const used = Number(usedGb || 0);
     if (!limitGb || limitGb <= 0) {
-      return { usedText: `${used.toFixed(2)} GB`, remText: "Unlimited", totalText: "∞ GB", pct: 15 };
+      return {
+        usedText: `${used.toFixed(2)} GB`,
+        remText: "Unlimited (∞)",
+        totalText: "∞ GB",
+        pct: 12
+      };
     }
     const rem = Math.max(0, limitGb - used);
+    const pct = Math.min(100, Math.round((used / limitGb) * 100));
     return {
       usedText: `${used.toFixed(2)} GB`,
       remText: `${rem.toFixed(2)} GB`,
       totalText: `${limitGb} GB`,
-      pct: Math.min(100, Math.round((used / limitGb) * 100))
+      pct
     };
   }
 
   function getSshPayload() {
-    const host = state.settings.host || "mr.ismailbugti.ggff.net";
     const path = state.settings.wsPath || "/ismail";
+    const host = state.settings.host || "mr.ismailbugti.ggff.net";
     return `GET ${path} HTTP/1.1[crlf]Host: ${host}[crlf]Upgrade: websocket[crlf]Connection: Upgrade[crlf][crlf]`;
+  }
+
+  function getSshFullText(u) {
+    const path = state.settings.wsPath || "/ismail";
+    const host = state.settings.host || "mr.ismailbugti.ggff.net";
+    const st = getUsageStats(u.usedGb, u.limitGb);
+    return [
+      `=== ${state.settings.title} — SSH ACCOUNT ===`,
+      `USERNAME: ${u.user}`,
+      `PASSWORD: ${u.pass}`,
+      `HOST / SNI: ${host}`,
+      `EXPIRY: ${u.expiry} (${u.days}d)`,
+      `USED GB: ${st.usedText}`,
+      `REMAINING GB: ${st.remText}`,
+      `TOTAL QUOTA: ${st.totalText}`,
+      `IP / USER LIMIT: ${u.limit === 0 ? "Unlimited" : u.limit + " Users"}`,
+      `SUBSCRIPTION LINK: ${getSubLink("ssh", u.user)}`,
+      `SSH DIRECT: 22, 109, 143`,
+      `SSH SSL: 443`,
+      `SSH WS: 80 -> ${path}`,
+      `SSH WS SSL: 443 -> ${path}`,
+      `PAYLOAD: ${getSshPayload()}`
+    ].join("\n");
   }
 
   function buildXrayConfigs(x) {
     const host = state.settings.host || "mr.ismailbugti.ggff.net";
-    const path = x.wsPath || `/ismail-${x.proto.toLowerCase()}`;
+    const path = x.wsPath || "/ismail-vless";
     const encPath = encodeURIComponent(path);
     const tag = encodeURIComponent(`${x.name}-${x.proto}`);
 
     if (x.proto === "TROJAN") {
       return [
-        { label: "Trojan WS Mux TLS (443)", uri: `trojan://${x.uuid}@${host}:443?security=tls&type=ws&host=${host}&sni=${host}&path=${encPath}#${tag}-Mux` },
-        { label: "Trojan WS TLS (443)", uri: `trojan://${x.uuid}@${host}:443?security=tls&type=ws&host=${host}&sni=${host}&path=${encPath}#${tag}-TLS` },
-        { label: "Trojan WS HTTP (80)", uri: `trojan://${x.uuid}@${host}:80?security=none&type=ws&host=${host}&path=${encPath}#${tag}-WS80` },
-        { label: "Trojan XHTTP TLS (443)", uri: `trojan://${x.uuid}@${host}:443?security=tls&type=xhttp&host=${host}&sni=${host}&path=${encPath}#${tag}-XHTTP` },
-        { label: "Trojan gRPC TLS (443)", uri: `trojan://${x.uuid}@${host}:443?security=tls&type=grpc&serviceName=ismail-grpc&sni=${host}#${tag}-gRPC` }
+        { label: "TROJAN WS Mux TLS (443)", uri: `trojan://${x.uuid}@${host}:443?security=tls&type=ws&host=${host}&sni=${host}&path=${encPath}#${tag}-Mux` },
+        { label: "TROJAN WS TLS (443)", uri: `trojan://${x.uuid}@${host}:443?security=tls&type=ws&host=${host}&sni=${host}&path=${encPath}#${tag}-TLS` },
+        { label: "TROJAN WS HTTP (80)", uri: `trojan://${x.uuid}@${host}:80?security=none&type=ws&host=${host}&path=${encPath}#${tag}-WS80` },
+        { label: "TROJAN XHTTP TLS (443)", uri: `trojan://${x.uuid}@${host}:443?security=tls&type=xhttp&host=${host}&sni=${host}&path=${encPath}#${tag}-XHTTP` },
+        { label: "TROJAN gRPC TLS (443)", uri: `trojan://${x.uuid}@${host}:443?security=tls&type=grpc&serviceName=ismail-grpc&sni=${host}#${tag}-gRPC` }
       ];
     }
+
     if (x.proto === "VMESS") {
-      const mk = (ps, port, tls, net, pth) => "vmess://" + btoa(JSON.stringify({
-        v: "2", ps, add: host, port: String(port), id: x.uuid, aid: "0", scy: "auto", net, type: "none", host, path: pth, tls, sni: tls ? host : ""
-      }));
+      const mkVmess = (ps, port, tls, net, pth) => {
+        const obj = { v: "2", ps, add: host, port: String(port), id: x.uuid, aid: "0", scy: "auto", net, type: "none", host, path: pth, tls, sni: tls ? host : "" };
+        return "vmess://" + btoa(JSON.stringify(obj));
+      };
       return [
-        { label: "VMess WS Mux TLS (443)", uri: mk(`${x.name}-Mux`, 443, "tls", "ws", path) },
-        { label: "VMess WS TLS (443)", uri: mk(`${x.name}-TLS`, 443, "tls", "ws", path) },
-        { label: "VMess WS HTTP (80)", uri: mk(`${x.name}-WS80`, 80, "", "ws", path) },
-        { label: "VMess XHTTP TLS (443)", uri: mk(`${x.name}-XHTTP`, 443, "tls", "xhttp", path) },
-        { label: "VMess gRPC TLS (443)", uri: mk(`${x.name}-gRPC`, 443, "tls", "grpc", "ismail-grpc") }
+        { label: "VMESS WS Mux TLS (443)", uri: mkVmess(`${x.name}-Mux`, 443, "tls", "ws", path) },
+        { label: "VMESS WS TLS (443)", uri: mkVmess(`${x.name}-TLS`, 443, "tls", "ws", path) },
+        { label: "VMESS WS HTTP (80)", uri: mkVmess(`${x.name}-WS80`, 80, "", "ws", path) },
+        { label: "VMESS XHTTP TLS (443)", uri: mkVmess(`${x.name}-XHTTP`, 443, "tls", "xhttp", path) },
+        { label: "VMESS gRPC TLS (443)", uri: mkVmess(`${x.name}-gRPC`, 443, "tls", "grpc", "ismail-grpc") }
       ];
     }
+
     return [
       { label: "VLESS WS Mux TLS (443)", uri: `vless://${x.uuid}@${host}:443?encryption=none&security=tls&type=ws&host=${host}&sni=${host}&path=${encPath}#${tag}-Mux` },
       { label: "VLESS WS TLS (443)", uri: `vless://${x.uuid}@${host}:443?encryption=none&security=tls&type=ws&host=${host}&sni=${host}&path=${encPath}#${tag}-TLS` },
@@ -235,127 +326,154 @@
           const cc = c >= n - 7 ? c - (n - 7) : c;
           on = rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4);
         } else {
-          on = (((h >>> ((r * n + c) % 24)) ^ (r * 13 + c * 19)) & 1) === 1;
+          on = (((h >>> ((r * n + c) % 24)) ^ (r * 11 + c * 17)) & 1) === 1;
         }
-        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#080b16"/>`);
+        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#060412"/>`);
       }
     }
-    return `<svg viewBox="0 0 ${n} ${n}" width="150" height="150" shape-rendering="crispEdges">${rects.join("")}</svg>`;
+    return `<svg viewBox="0 0 ${n} ${n}" width="156" height="156" shape-rendering="crispEdges">${rects.join("")}</svg>`;
   }
 
   function renderSubscriptionPage() {
-    const match = (window.location.hash || "").match(/^#sub\/(ssh|xray)\/(.+)$/);
+    const h = window.location.hash || "";
+    const match = h.match(/^#sub\/(ssh|xray)\/(.+)$/);
     const subEl = $("subView");
     if (!match) {
       subEl.hidden = true;
       return false;
     }
+
     const type = match[1];
     const key = decodeURIComponent(match[2]);
-    const acc = type === "ssh"
-      ? state.sshUsers.find((u) => u.user === key)
-      : state.xrayUsers.find((x) => x.name === key || x.uuid === key);
+    let account = null;
+
+    if (type === "ssh") {
+      account = state.sshUsers.find((u) => u.user === key);
+    } else {
+      account = state.xrayUsers.find((x) => x.name === key || x.uuid === key);
+    }
 
     $("login").hidden = true;
     $("app").hidden = true;
     subEl.hidden = false;
 
-    if (!acc) {
+    if (!account) {
       subEl.innerHTML = `
-        <div class="panel-card" style="max-width:440px;margin:40px auto">
-          <div class="kicker">${state.settings.title} · ${state.settings.owner}</div>
-          <h3>Account Not Found</h3>
-          <p class="tiny muted">No account matching "${key}" in current session.</p>
-          <button class="btn btn-primary" type="button" onclick="window.location.hash='';location.reload()">Back to Panel</button>
+        <div class="sub-card">
+          <div class="kicker">SUBSCRIPTION PORTAL</div>
+          <h2 style="font-family:var(--font-display)">Account Not Found</h2>
+          <p class="tiny muted">Subscription key "${key}" is not found in current session.</p>
+          <button class="btn btn-flame" type="button" onclick="window.location.hash='';location.reload()">Back to Panel</button>
         </div>
       `;
       return true;
     }
 
-    const name = type === "ssh" ? acc.user : acc.name;
-    const ipCap = type === "ssh" ? acc.limit : acc.userLimit;
-    const st = getUsage(acc.usedGb, acc.limitGb);
+    const name = type === "ssh" ? account.user : account.name;
+    const st = getUsageStats(account.usedGb, account.limitGb);
     const subUrl = getSubLink(type, name);
+    const extraHtml = type === "xray"
+      ? buildXrayConfigs(account).slice(0, 2).map((c) => `
+          <div class="ip-uri-item">
+            <div style="min-width:0;flex:1">
+              <div style="font-size:12px;font-weight:700">${c.label}</div>
+              <div class="mono tiny muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.uri}</div>
+            </div>
+            <button class="ip-sq-btn" type="button" onclick="copyText('${c.uri}','Config Link')">${ico("copy", "pulse")}</button>
+          </div>
+        `).join("")
+      : `<div class="ip-payload">${getSshPayload()}</div>`;
 
     subEl.innerHTML = `
-      <div class="panel-card" style="max-width:440px;margin:40px auto;display:flex;flex-direction:column;gap:12px">
+      <div class="sub-card">
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
             <div class="kicker">${state.settings.title} · SUBSCRIPTION</div>
-            <h3 style="margin:0">${name}</h3>
+            <h2 style="font-family:var(--font-display);font-size:1.45rem">${name}</h2>
           </div>
-          <span class="${acc.status === "ACTIVE" ? "ip-ok" : "ip-off"}">${acc.status}</span>
+          <span class="${account.status === "ACTIVE" ? "ip-tag-on" : "ip-tag-off"}">${account.status}</span>
         </div>
-        <div class="ip-limit-grid">
-          <div class="ip-limit-box"><small>GB QUOTA LIMIT</small><b>${st.totalText}</b><span>Used ${st.usedText} · Left ${st.remText}</span></div>
-          <div class="ip-limit-box"><small>IP LIMIT</small><b>${ipCap === 0 ? "Unlimited IP" : `${ipCap} IP Max`}</b><span>Active: ${acc.liveUsers || 1} IP</span></div>
+
+        <div class="sub-hero-stats">
+          <div class="sub-stat-box">
+            <div class="ip-mini-lbl">USED GB</div>
+            <div class="sub-stat-num" style="color:#00f5d4">${st.usedText}</div>
+          </div>
+          <div class="sub-stat-box">
+            <div class="ip-mini-lbl">REMAINING GB</div>
+            <div class="sub-stat-num" style="color:#ffbe0b">${st.remText}</div>
+          </div>
+          <div class="sub-stat-box">
+            <div class="ip-mini-lbl">TOTAL QUOTA</div>
+            <div class="sub-stat-num" style="color:#ec4899">${st.totalText}</div>
+          </div>
         </div>
-        <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${st.pct}%"></div></div>
-        <div class="ip-payload">${subUrl}</div>
-        <div style="display:flex;gap:8px">
-          <button class="btn" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">Copy Link</button>
-          <button class="btn btn-primary" style="flex:1" type="button" onclick="window.location.hash='';location.reload()">Open Panel</button>
+
+        <div>
+          <div class="ip-quota-hdr">
+            <span class="muted">DATA USAGE</span>
+            <span>${st.pct}% USED</span>
+          </div>
+          <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${st.pct}%"></div></div>
+        </div>
+
+        <div class="ip-grid-2">
+          <div class="ip-mini-box">
+            <div class="ip-mini-lbl">EXPIRY DATE</div>
+            <div class="ip-mini-val">${account.expiry} (${account.days}d)</div>
+          </div>
+          <div class="ip-mini-box">
+            <div class="ip-mini-lbl">PROTOCOL / ROUTE</div>
+            <div class="ip-mini-val">${type === "ssh" ? "SSH · WS · SSL" : account.proto}</div>
+          </div>
+        </div>
+
+        <div class="kicker" style="margin-top:2px">${type === "ssh" ? "SSH PAYLOAD" : "QUICK CONFIG LINKS"}</div>
+        ${extraHtml}
+
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button class="btn" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ico("copy", "pulse")} Copy Sub Link</button>
+          <button class="btn btn-flame" style="flex:1" type="button" onclick="window.location.hash='';location.reload()">Open Panel</button>
         </div>
       </div>
     `;
     return true;
   }
 
-  window.addEventListener("hashchange", renderSubscriptionPage);
-
-  function syncLiveBadge() {
-    const lbl = $("liveLabel");
-    if (lbl) lbl.textContent = state.liveAuto ? "LIVE STREAM" : "PAUSED";
-  }
-
-  $("btnLiveToggle").onclick = () => {
-    state.liveAuto = !state.liveAuto;
-    syncLiveBadge();
-    addLog(state.liveAuto ? "Live stream enabled" : "Live stream paused");
-    toast(state.liveAuto ? "Live stream running" : "Live stream paused");
-  };
+  window.addEventListener("hashchange", () => {
+    renderSubscriptionPage();
+  });
 
   setInterval(() => {
     $("hudClock").textContent = new Date().toTimeString().split(" ")[0];
   }, 1000);
 
-  setInterval(async () => {
+  setInterval(() => {
     if (!state.liveAuto || $("app").hidden) return;
-    const remote = await apiCall("/stats");
-    if (remote && typeof remote.cpu === "number") {
-      state.cpu = remote.cpu;
-    } else {
-      state.cpu = Math.max(6, Math.min(46, state.cpu + Math.floor(Math.random() * 5) - 2));
-      state.memPct = Math.max(14, Math.min(44, state.memPct + Math.floor(Math.random() * 3) - 1));
-      state.downBps = Math.floor(240 + Math.random() * 620);
-      state.upBps = Math.floor(150 + Math.random() * 390);
-    }
-    state.wavePts.push(Math.max(8, Math.min(48, Math.round((state.downBps + state.upBps) / 24))));
-    if (state.wavePts.length > 20) state.wavePts.shift();
+    state.cpu = Math.max(5, Math.min(48, state.cpu + Math.floor(Math.random() * 5) - 2));
+    state.memPct = Math.max(12, Math.min(45, state.memPct + Math.floor(Math.random() * 3) - 1));
+    state.downBps = Math.floor(160 + Math.random() * 520);
+    state.upBps = Math.floor(110 + Math.random() * 340);
 
-    let inc = 0;
+    const nextSample = Math.max(8, Math.min(46, Math.round((state.downBps + state.upBps) / 22)));
+    state.streamHistory.push(nextSample);
+    if (state.streamHistory.length > 22) state.streamHistory.shift();
+
+    let addedGb = 0;
     state.sshUsers.forEach((u) => {
       if (u.status === "ACTIVE" && Math.random() > 0.65) {
         u.usedGb = Number((u.usedGb + 0.01).toFixed(2));
-        inc += 0.01;
-        if (u.limitGb > 0 && u.usedGb >= u.limitGb) {
-          u.status = "EXPIRED";
-          addLog(`SSH "${u.user}" reached GB limit (${u.limitGb} GB)`);
-        }
+        addedGb += 0.01;
       }
     });
     state.xrayUsers.forEach((x) => {
       if (x.status === "ACTIVE" && Math.random() > 0.65) {
         x.usedGb = Number((x.usedGb + 0.02).toFixed(2));
-        inc += 0.02;
-        if (x.limitGb > 0 && x.usedGb >= x.limitGb) {
-          x.status = "EXPIRED";
-          addLog(`Xray "${x.name}" reached GB limit (${x.limitGb} GB)`);
-        }
+        addedGb += 0.02;
       }
     });
-    if (inc > 0) {
-      state.totalGb = (Number(state.totalGb.split(" ")[0]) + inc).toFixed(2) + " GB";
+    if (addedGb > 0) {
+      state.totalGb = (Number(state.totalGb.split(" ")[0]) + addedGb).toFixed(2) + " GB";
     }
 
     if (state.tab === "core" && !document.activeElement.closest("#sheetWrap, #paletteWrap")) {
@@ -363,24 +481,22 @@
     }
   }, 2000);
 
-  $("loginForm").addEventListener("submit", async (e) => {
+  $("loginForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
     const u = (fd.get("username") || "").trim();
     const p = (fd.get("password") || "").trim();
     if (!u || !p) {
-      $("loginErr").textContent = "Please enter username and password.";
+      $("loginErr").textContent = "Enter username and password.";
       return;
     }
-    await apiCall("/login", "POST", { username: u, password: p });
     $("meName").textContent = u;
     $("meAv").textContent = u[0].toUpperCase();
     $("login").hidden = true;
     $("app").hidden = false;
-    syncLiveBadge();
-    addLog(`Signed in to iSMaiL Web Panel as "${u}"`);
+    addLog(`Admin "${u}" logged in`);
     renderView("core");
-    toast(`Welcome to iSMaiL Web Panel, ${u}`);
+    toast(`Welcome ${u}`);
   });
 
   function closeDrawer() {
@@ -421,28 +537,40 @@
 
   window.openSubModal = (type, key) => {
     const subUrl = getSubLink(type, key);
-    const acc = type === "ssh"
+    const account = type === "ssh"
       ? state.sshUsers.find((u) => u.user === key)
       : state.xrayUsers.find((x) => x.name === key);
-    const ipCap = acc ? (type === "ssh" ? acc.limit : acc.userLimit) : 0;
-    const st = acc ? getUsage(acc.usedGb, acc.limitGb) : { usedText: "0.00 GB", remText: "0.00 GB", totalText: "0 GB", pct: 0 };
+    const st = account ? getUsageStats(account.usedGb, account.limitGb) : { usedText: "0.00 GB", remText: "0.00 GB", totalText: "0 GB", pct: 0 };
 
     openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div>
-          <div class="kicker">${state.settings.title} · SUBSCRIPTION</div>
-          <h3 style="margin:0">${key} (${type.toUpperCase()})</h3>
+          <div class="kicker">SUBSCRIPTION LINK</div>
+          <h3 style="font-family:var(--font-display);margin:2px 0 0">${key} (${type.toUpperCase()})</h3>
         </div>
-        <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
+        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
       </div>
-      <div class="ip-limit-grid" style="margin:12px 0">
-        <div class="ip-limit-box"><small>GB QUOTA</small><b>${st.totalText}</b><span>Used ${st.usedText} · Left ${st.remText}</span></div>
-        <div class="ip-limit-box"><small>IP LIMIT</small><b>${ipCap === 0 ? "Unlimited IP" : `${ipCap} IP Max`}</b><span>Active: ${(acc && acc.liveUsers) || 1} IP</span></div>
+
+      <div class="sub-hero-stats">
+        <div class="sub-stat-box">
+          <div class="ip-mini-lbl">USED</div>
+          <div class="sub-stat-num" style="color:#00f5d4">${st.usedText}</div>
+        </div>
+        <div class="sub-stat-box">
+          <div class="ip-mini-lbl">LEFT</div>
+          <div class="sub-stat-num" style="color:#ffbe0b">${st.remText}</div>
+        </div>
+        <div class="sub-stat-box">
+          <div class="ip-mini-lbl">QUOTA</div>
+          <div class="sub-stat-num" style="color:#ec4899">${st.totalText}</div>
+        </div>
       </div>
+
       <div class="ip-payload">${subUrl}</div>
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <button class="btn" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.copy} Copy</button>
-        <button class="btn btn-primary" style="flex:1" type="button" onclick="closeModal();window.location.hash='#sub/${type}/${encodeURIComponent(key)}';renderSubscriptionPage()">Open Page</button>
+
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="btn" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ico("copy", "pulse")} Copy Link</button>
+        <button class="btn btn-flame" style="flex:1" type="button" onclick="closeModal();window.location.hash='#sub/${type}/${encodeURIComponent(key)}';renderSubscriptionPage()">Preview Page</button>
       </div>
     `);
   };
@@ -451,39 +579,19 @@
     const u = state.sshUsers[idx];
     if (!u) return;
     u.usedGb = 0;
-    if (u.status === "EXPIRED") u.status = "ACTIVE";
-    addLog(`Reset GB quota for SSH "${u.user}"`);
+    addLog(`Reset data quota for SSH user "${u.user}"`);
     renderView("tunnels");
-    toast(`${u.user} GB quota reset`);
+    toast(`${u.user} quota reset to 0.00 GB`);
   };
 
-  window.addSshGb = (idx, addGb = 50) => {
+  window.renewSshDays = (idx, addDays = 30) => {
     const u = state.sshUsers[idx];
     if (!u) return;
-    u.limitGb = Number(u.limitGb || 0) + addGb;
-    if (u.status === "EXPIRED") u.status = "ACTIVE";
-    addLog(`Added +${addGb} GB limit to SSH "${u.user}" (Total ${u.limitGb} GB)`);
-    renderView("tunnels");
-    toast(`${u.user} GB limit -> ${u.limitGb} GB`);
-  };
-
-  window.cycleSshIpLimit = (idx) => {
-    const u = state.sshUsers[idx];
-    if (!u) return;
-    u.limit = (Number(u.limit || 0) + 1) % 8;
-    addLog(`Updated IP limit for SSH "${u.user}" -> ${u.limit === 0 ? "Unlimited" : u.limit + " IP"}`);
-    renderView("tunnels");
-    toast(`${u.user} IP limit: ${u.limit === 0 ? "Unlimited" : u.limit + " IP"}`);
-  };
-
-  window.renewSshDays = (idx, days = 30) => {
-    const u = state.sshUsers[idx];
-    if (!u) return;
-    u.days += days;
+    u.days += addDays;
     u.expiry = calcExpiry(u.days);
-    addLog(`Extended SSH "${u.user}" +${days}d`);
+    addLog(`Extended SSH user "${u.user}" by +${addDays} days`);
     renderView("tunnels");
-    toast(`${u.user} +${days} days`);
+    toast(`${u.user} extended +${addDays}d`);
   };
 
   window.openSshInfo = (idx) => {
@@ -492,41 +600,74 @@
     const host = state.settings.host || "mr.ismailbugti.ggff.net";
     const path = state.settings.wsPath || "/ismail";
     const payload = getSshPayload();
-    const st = getUsage(u.usedGb, u.limitGb);
-    const ipText = u.limit === 0 ? "Unlimited IP" : `${u.liveUsers || 1} / ${u.limit} IP`;
-    const fullText = [
-      `${state.settings.title} (${state.settings.owner})`,
-      `USER: ${u.user} | PASS: ${u.pass}`,
-      `HOST: ${host} | EXP: ${u.expiry} (${u.days}d)`,
-      `GB LIMIT: ${st.totalText} | USED: ${st.usedText} | LEFT: ${st.remText}`,
-      `IP LIMIT: ${ipText}`,
-      `PORTS: Direct 22,109,143 · SSL 443 · WS 80/443 (${path})`,
-      `PAYLOAD: ${payload}`
-    ].join("\n");
+    const st = getUsageStats(u.usedGb, u.limitGb);
+    const subUrl = getSubLink("ssh", u.user);
 
     openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div>
-          <div class="kicker">${state.settings.title} · SSH CREDENTIALS</div>
-          <h3 style="margin:0">${u.user}</h3>
+          <div class="kicker">ACCOUNT INFO</div>
+          <h3 style="font-family:var(--font-display);margin:2px 0 0">SSH Account: ${u.user}</h3>
         </div>
-        <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
+        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
       </div>
-      <div style="margin-top:10px">
-        <div class="ip-kv"><span class="ip-kv-k">USERNAME</span><b>${u.user}</b></div>
-        <div class="ip-kv"><span class="ip-kv-k">PASSWORD</span><b>${u.pass}</b></div>
-        <div class="ip-kv"><span class="ip-kv-k">HOST</span><span class="mono tiny">${host}</span></div>
-        <div class="ip-kv"><span class="ip-kv-k">EXPIRY</span><span>${u.expiry} (${u.days}d)</span></div>
-        <div class="ip-kv"><span class="ip-kv-k">GB LIMIT / USED</span><span>${st.totalText} · ${st.usedText} used (${st.remText} left)</span></div>
-        <div class="ip-kv"><span class="ip-kv-k">IP LIMIT</span><b>${ipText}</b></div>
+
+      <div class="ip-info-hero">
+        <span>${u.user}</span>
+        <span style="font-size:12px;letter-spacing:.7px">SSH · WS · SSL</span>
       </div>
-      <div class="kicker" style="margin-top:12px">CUSTOM PAYLOAD</div>
+
+      <div style="border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:8px">
+        <div class="ip-kv">
+          <span class="ip-kv-k">USERNAME</span>
+          <span class="ip-kv-val-wrap"><b>${u.user}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${u.user}','Username')">${ico("copy", "pulse")}</button></span>
+        </div>
+        <div class="ip-kv">
+          <span class="ip-kv-k">PASSWORD</span>
+          <span class="ip-kv-val-wrap"><b>${u.pass}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${u.pass}','Password')">${ico("copy", "pulse")}</button></span>
+        </div>
+        <div class="ip-kv">
+          <span class="ip-kv-k">HOST / SNI</span>
+          <span class="ip-kv-val-wrap mono tiny"><b>${host}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${host}','Host')">${ico("copy", "pulse")}</button></span>
+        </div>
+        <div class="ip-kv">
+          <span class="ip-kv-k">EXPIRY</span>
+          <span>${u.expiry} (${u.days}d)</span>
+        </div>
+        <div class="ip-kv">
+          <span class="ip-kv-k">USED / LEFT</span>
+          <span><b>${st.usedText} used · ${st.remText} left</b></span>
+        </div>
+        <div class="ip-kv">
+          <span class="ip-kv-k">SUB LINK</span>
+          <span class="ip-kv-val-wrap"><button class="btn sm" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ico("link", "pulse")} Copy Sub</button></span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+        <button class="btn sm" type="button" onclick="resetSshQuota(${idx});openSshInfo(${idx})">${ico("refresh", "spin-slow")} Reset GB</button>
+        <button class="btn sm" type="button" onclick="renewSshDays(${idx},30);openSshInfo(${idx})">+30 Days</button>
+      </div>
+
+      <div class="kicker" style="margin-top:4px">PORTS &amp; ROUTING</div>
+      <div style="border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:8px">
+        <div class="ip-kv"><span class="ip-kv-k">SSH DIRECT</span><span class="mono">22, 109, 143</span></div>
+        <div class="ip-kv"><span class="ip-kv-k">SSH SSL</span><span class="mono">443</span></div>
+        <div class="ip-kv"><span class="ip-kv-k">SSH WS</span><span class="mono">80 → ${path}</span></div>
+        <div class="ip-kv"><span class="ip-kv-k">SSH WS SSL</span><span class="mono">443 → ${path}</span></div>
+      </div>
+
+      <div class="kicker" style="margin-top:4px">HTTP INJECTOR / CUSTOM PAYLOAD</div>
       <div class="ip-payload">${payload}</div>
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <button class="btn" style="flex:1" type="button" onclick="copyText(${JSON.stringify(payload)},'Payload')">Copy Payload</button>
-        <button class="btn btn-primary" style="flex:1" type="button" onclick="copyText(${JSON.stringify(fullText)},'Account Details')">Copy All</button>
+
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="btn" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px" type="button" id="btnCopySshPayload">${ico("copy", "pulse")} Copy Payload</button>
+        <button class="btn btn-flame" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px" type="button" id="btnCopySshFull">${ico("copy", "pulse")} Copy Full Account</button>
       </div>
     `);
+
+    $("btnCopySshPayload").onclick = () => copyText(payload, "Payload");
+    $("btnCopySshFull").onclick = () => copyText(getSshFullText(u), "Full SSH Account");
   };
 
   window.openSshModal = (editIdx = null) => {
@@ -537,155 +678,177 @@
     let userVal = existing ? existing.user : "";
     let passVal = existing ? existing.pass : "";
 
-    function draw() {
+    function drawSshForm() {
       openModal(`
-        <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
           <div>
-            <div class="kicker">${state.settings.title} · SSH PROVISIONER</div>
-            <h3 style="margin:0">${existing ? "Edit SSH User" : "New SSH User"}</h3>
+            <div class="kicker">SSH PROVISIONER</div>
+            <h3 style="font-family:var(--font-display);margin:2px 0 0">${existing ? "Edit SSH Account" : "Create SSH Account"}</h3>
           </div>
-          <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
+          <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
         </div>
-        <label class="field"><span>USERNAME</span><input id="sshU" value="${userVal}" placeholder="e.g. ismail01" /></label>
-        <label class="field"><span>PASSWORD</span><input id="sshP" value="${passVal}" placeholder="e.g. pass123" /></label>
+
+        <label class="field">
+          <span>USERNAME</span>
+          <input id="sshU" value="${userVal}" placeholder="Enter username" />
+          <span class="tiny muted">a-z, A-Z, 0-9, _ - (max 31 chars)</span>
+        </label>
+        <label class="field">
+          <span>PASSWORD</span>
+          <input id="sshP" value="${passVal}" placeholder="Enter password" />
+        </label>
+
         <div class="ip-step-grid">
-          <div class="ip-step-box"><span class="ip-mini-lbl">EXPIRY DAYS</span><div class="ip-stepper"><button type="button" data-s="days:-1">−</button><b>${days}d</b><button type="button" data-s="days:1">+</button></div></div>
-          <div class="ip-step-box"><span class="ip-mini-lbl">GB LIMIT (0=∞)</span><div class="ip-stepper"><button type="button" data-s="gb:-10">−</button><b>${gb === 0 ? "∞" : gb + "G"}</b><button type="button" data-s="gb:10">+</button></div></div>
-          <div class="ip-step-box"><span class="ip-mini-lbl">IP LIMIT (0=∞)</span><div class="ip-stepper"><button type="button" data-s="ip:-1">−</button><b>${limit === 0 ? "∞" : limit + "IP"}</b><button type="button" data-s="ip:1">+</button></div></div>
+          <div class="field">
+            <span>DAYS</span>
+            <div class="ip-step-box">
+              <button type="button" class="ip-step-btn" data-st="days:-1">−</button>
+              <b>${days}</b>
+              <button type="button" class="ip-step-btn" data-st="days:1">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <span>GB (0=∞)</span>
+            <div class="ip-step-box">
+              <button type="button" class="ip-step-btn" data-st="gb:-10">−</button>
+              <b>${gb}</b>
+              <button type="button" class="ip-step-btn" data-st="gb:10">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <span>IP LIMIT (0=∞)</span>
+            <div class="ip-step-box">
+              <button type="button" class="ip-step-btn" data-st="ip:-1">−</button>
+              <b>${limit}</b>
+              <button type="button" class="ip-step-btn" data-st="ip:1">+</button>
+            </div>
+          </div>
         </div>
+
         <div style="display:flex;gap:8px;margin-top:8px">
           <button class="btn" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
-          <button class="btn btn-primary" style="flex:1" type="button" id="saveSshBtn">${existing ? "Save" : "Create"}</button>
+          <button class="btn btn-flame" style="flex:1" type="button" id="createSshBtn">${existing ? "Save Changes" : "Create SSH Account"}</button>
         </div>
       `);
 
-      $("sheet").querySelectorAll("[data-s]").forEach((b) => {
+      $("sheet").querySelectorAll("[data-st]").forEach((b) => {
         b.onclick = () => {
           userVal = $("sshU").value;
           passVal = $("sshP").value;
-          const [k, d] = b.dataset.s.split(":");
-          const v = Number(d);
-          if (k === "days") days = Math.max(1, days + v);
-          if (k === "gb") gb = Math.max(0, gb + v);
-          if (k === "ip") limit = Math.max(0, limit + v);
-          draw();
+          const [k, d] = b.dataset.st.split(":");
+          const delta = Number(d);
+          if (k === "days") days = Math.max(1, days + delta);
+          if (k === "gb") gb = Math.max(0, gb + delta);
+          if (k === "ip") limit = Math.max(0, limit + delta);
+          drawSshForm();
         };
       });
 
-      $("saveSshBtn").onclick = async () => {
+      $("createSshBtn").onclick = () => {
         const user = $("sshU").value.trim();
         const pass = $("sshP").value.trim();
-        if (!user || !pass) return toast("Username & password required");
+        if (!user || !pass) return toast("Username and password required.");
         if (existing) {
           Object.assign(existing, { user, pass, days, expiry: calcExpiry(days), limitGb: gb, limit });
-          await apiCall(`/ssh/${encodeURIComponent(user)}`, "PUT", existing);
-          addLog(`Updated SSH "${user}" (GB: ${gb === 0 ? "∞" : gb + "GB"}, IP: ${limit === 0 ? "∞" : limit})`);
+          addLog(`Updated SSH user "${user}"`);
           closeModal();
           renderView("tunnels");
-          toast("SSH account updated");
+          toast(`SSH account "${user}" updated`);
         } else {
           const item = {
-            user, pass,
-            owner: $("meName").textContent || "ismail",
-            days, expiry: calcExpiry(days),
-            usedGb: 0, limitGb: gb, limit,
-            liveUsers: 1, status: "ACTIVE"
+            user,
+            pass,
+            owner: $("meName").textContent || "admin",
+            days,
+            expiry: calcExpiry(days),
+            usedGb: 0,
+            limitGb: gb,
+            limit,
+            liveUsers: 1,
+            status: "ACTIVE"
           };
           state.sshUsers.unshift(item);
-          await apiCall("/ssh", "POST", item);
-          addLog(`Created SSH "${user}" (GB: ${gb === 0 ? "∞" : gb + "GB"}, IP: ${limit === 0 ? "∞" : limit})`);
+          addLog(`Created SSH user "${user}" (${gb === 0 ? "∞" : gb}GB, ${limit} IP)`);
           renderView("tunnels");
           openSshInfo(0);
-          toast("SSH account created");
+          toast(`SSH account "${user}" created`);
         }
       };
     }
-    draw();
+
+    drawSshForm();
   };
 
-  window.toggleSshUser = async (idx) => {
+  window.toggleSshUser = (idx) => {
     const u = state.sshUsers[idx];
     if (!u) return;
     u.status = u.status === "ACTIVE" ? "DISABLED" : "ACTIVE";
-    await apiCall(`/ssh/${encodeURIComponent(u.user)}/toggle`, "POST", { status: u.status });
-    addLog(`SSH "${u.user}" -> ${u.status}`);
+    addLog(`SSH user "${u.user}" set to ${u.status}`);
     renderView("tunnels");
     toast(`${u.user}: ${u.status}`);
   };
 
-  window.deleteSshUser = async (idx) => {
+  window.deleteSshUser = (idx) => {
     const removed = state.sshUsers[idx];
-    if (removed) await apiCall(`/ssh/${encodeURIComponent(removed.user)}`, "DELETE");
     state.sshUsers.splice(idx, 1);
-    addLog(`Deleted SSH "${removed ? removed.user : idx}"`);
+    addLog(`Removed SSH user "${removed ? removed.user : idx}"`);
     renderView("tunnels");
     toast("SSH account deleted");
-  };
-
-  window.addXrayGb = (idx, addGb = 50) => {
-    const x = state.xrayUsers[idx];
-    if (!x) return;
-    x.limitGb = Number(x.limitGb || 0) + addGb;
-    if (x.status === "EXPIRED") x.status = "ACTIVE";
-    addLog(`Added +${addGb} GB limit to Xray "${x.name}" (Total ${x.limitGb} GB)`);
-    renderView("xray");
-    toast(`${x.name} GB limit -> ${x.limitGb} GB`);
-  };
-
-  window.cycleXrayIpLimit = (idx) => {
-    const x = state.xrayUsers[idx];
-    if (!x) return;
-    x.userLimit = (Number(x.userLimit || 0) + 1) % 8;
-    addLog(`Updated IP limit for Xray "${x.name}" -> ${x.userLimit === 0 ? "Unlimited" : x.userLimit + " IP"}`);
-    renderView("xray");
-    toast(`${x.name} IP limit: ${x.userLimit === 0 ? "Unlimited" : x.userLimit + " IP"}`);
   };
 
   window.rotateXrayUuid = (idx) => {
     const x = state.xrayUsers[idx];
     if (!x) return;
-    x.uuid = crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(16)}-7a19-4f82-8e33-445566778899`;
-    addLog(`Rotated UUID for "${x.name}"`);
+    x.uuid = crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(16)}-8b4c-4e12-9a01-5510a9e2c771`;
+    addLog(`Rotated UUID for Xray user "${x.name}"`);
     renderView("xray");
     openXrayQr(idx, 0);
-    toast("UUID rotated");
+    toast(`New UUID generated for ${x.name}`);
   };
 
   window.openXrayQr = (idx, linkIdx = 0) => {
     const x = state.xrayUsers[idx];
     if (!x) return;
-    const cfgs = buildXrayConfigs(x);
-    const active = cfgs[linkIdx] || cfgs[0];
+    const configs = buildXrayConfigs(x);
+    const active = configs[linkIdx] || configs[0];
     const subUrl = getSubLink("xray", x.name);
 
     openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div>
-          <div class="kicker">${state.settings.title} · XRAY LINKS &amp; QR</div>
-          <h3 style="margin:0">${x.name} · ${x.proto}</h3>
+          <div class="kicker">XRAY URIS, SUB &amp; QR</div>
+          <h3 style="font-family:var(--font-display);margin:2px 0 0">${x.name} · ${x.proto}</h3>
         </div>
-        <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
+        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
       </div>
+
       <div class="ip-qr-box">${makeQrSvg(active.uri)}</div>
-      <div class="tiny mono" style="text-align:center;color:var(--cyan)">${active.label}</div>
-      <div style="display:flex;gap:8px;margin-top:8px">
-        <button class="btn sm" style="flex:1" type="button" onclick="copyText('${subUrl}','Sub Link')">${ICONS.link} Sub Link</button>
-        <button class="btn sm" style="flex:1" type="button" onclick="rotateXrayUuid(${idx})">${ICONS.refresh} New UUID</button>
+      <div style="text-align:center;font-size:12px;color:#00f5d4;font-weight:700">${active.label}</div>
+
+      <div style="display:flex;gap:8px">
+        <button class="btn sm" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ico("link", "pulse")} Copy Sub Link</button>
+        <button class="btn sm" style="flex:1" type="button" onclick="rotateXrayUuid(${idx})">${ico("refresh", "spin-slow")} Rotate UUID</button>
       </div>
-      ${cfgs.map((c, i) => `
+
+      ${configs.map((cfg, i) => `
         <div class="ip-uri-item">
           <div style="min-width:0;flex:1">
-            <div style="font-size:12px;font-weight:700">${c.label}</div>
-            <div class="mono tiny muted" style="overflow:hidden;text-overflow:ellipsis">${c.uri}</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:2px">${cfg.label}</div>
+            <div class="mono tiny muted" style="word-break:break-all">${cfg.uri.slice(0, 46)}...</div>
           </div>
-          <div class="ip-uri-btns">
-            <button class="ip-sq-btn" type="button" onclick="openXrayQr(${idx},${i})">${ICONS.qrGrid}</button>
-            <button class="ip-sq-btn" type="button" onclick="copyText('${c.uri}','Config URI')">${ICONS.copy}</button>
+          <div style="display:flex;gap:6px">
+            <button class="ip-sq-btn" type="button" title="Show QR" onclick="openXrayQr(${idx}, ${i})">${ico("qrGrid", "pulse")}</button>
+            <button class="ip-sq-btn" type="button" title="Copy Link" onclick="copyText('${cfg.uri}', '${x.proto} Link')">${ico("copy", "pulse")}</button>
           </div>
         </div>
       `).join("")}
-      <button class="btn btn-primary" style="width:100%;margin-top:10px" type="button" onclick="copyText(${JSON.stringify(cfgs.map((c) => c.uri).join("\n"))},'All 5 URIs')">Copy All 5 Links</button>
+
+      <button class="ip-full-fire" style="margin-top:4px" type="button" id="copyAllXrayBtn">${ico("copy", "pulse")} Copy All 5 Config Links</button>
     `);
+
+    $("copyAllXrayBtn").onclick = () => {
+      copyText(configs.map((c) => c.uri).join("\n"), "All 5 Config Links");
+    };
   };
 
   window.openXrayModal = (editIdx = null) => {
@@ -695,19 +858,23 @@
     let days = existing ? existing.days : 30;
     let gb = existing ? existing.limitGb : 100;
     let userLimit = existing ? existing.userLimit : 2;
-    const uuid = existing ? existing.uuid : (crypto.randomUUID ? crypto.randomUUID() : "8b51f39d-2c4a-48e1-9a77-112233445566");
+    const genUuid = existing ? existing.uuid : (crypto.randomUUID ? crypto.randomUUID() : "7a12b34c-5d6e-4f70-8a9b-0123456789ab");
 
-    function draw() {
+    function drawXrayForm() {
       openModal(`
-        <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
           <div>
-            <div class="kicker">${state.settings.title} · XRAY PROVISIONER</div>
-            <h3 style="margin:0">${existing ? "Edit Client" : "New Client"} (${proto})</h3>
+            <div class="kicker">XRAY PROVISIONER</div>
+            <h3 style="font-family:var(--font-display);margin:2px 0 0">${existing ? "Edit" : "Create"} ${proto} Client</h3>
           </div>
-          <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
+          <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
         </div>
+
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <label class="field"><span>NAME</span><input id="xrN" value="${nameVal}" placeholder="e.g. node01" /></label>
+          <label class="field">
+            <span>USERNAME</span>
+            <input id="xrN" value="${nameVal}" placeholder="Enter username" />
+          </label>
           <label class="field">
             <span>PROTOCOL</span>
             <select id="xrP">
@@ -717,299 +884,417 @@
             </select>
           </label>
         </div>
+
         <div class="ip-step-grid">
-          <div class="ip-step-box"><span class="ip-mini-lbl">EXPIRY DAYS</span><div class="ip-stepper"><button type="button" data-x="days:-1">−</button><b>${days}d</b><button type="button" data-x="days:1">+</button></div></div>
-          <div class="ip-step-box"><span class="ip-mini-lbl">GB LIMIT (0=∞)</span><div class="ip-stepper"><button type="button" data-x="gb:-10">−</button><b>${gb === 0 ? "∞" : gb + "G"}</b><button type="button" data-x="gb:10">+</button></div></div>
-          <div class="ip-step-box"><span class="ip-mini-lbl">IP LIMIT (0=∞)</span><div class="ip-stepper"><button type="button" data-x="ip:-1">−</button><b>${userLimit === 0 ? "∞" : userLimit + "IP"}</b><button type="button" data-x="ip:1">+</button></div></div>
+          <div class="field">
+            <span>DAYS</span>
+            <div class="ip-step-box">
+              <button type="button" class="ip-step-btn" data-xst="days:-1">−</button>
+              <b>${days}</b>
+              <button type="button" class="ip-step-btn" data-xst="days:1">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <span>GB (0=∞)</span>
+            <div class="ip-step-box">
+              <button type="button" class="ip-step-btn" data-xst="gb:-10">−</button>
+              <b>${gb}</b>
+              <button type="button" class="ip-step-btn" data-xst="gb:10">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <span>IP LIMIT (0=∞)</span>
+            <div class="ip-step-box">
+              <button type="button" class="ip-step-btn" data-xst="ip:-1">−</button>
+              <b>${userLimit}</b>
+              <button type="button" class="ip-step-btn" data-xst="ip:1">+</button>
+            </div>
+          </div>
         </div>
+
         <div style="display:flex;gap:8px;margin-top:8px">
           <button class="btn" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
-          <button class="btn btn-primary" style="flex:1" type="button" id="saveXrBtn">${existing ? "Save" : "Create"}</button>
+          <button class="btn btn-flame" style="flex:1" type="button" id="createXrBtn">${existing ? "Save Client" : "Create Client"}</button>
         </div>
       `);
 
       $("xrP").onchange = (e) => {
         nameVal = $("xrN").value;
         proto = e.target.value;
-        draw();
+        drawXrayForm();
       };
 
-      $("sheet").querySelectorAll("[data-x]").forEach((b) => {
+      $("sheet").querySelectorAll("[data-xst]").forEach((b) => {
         b.onclick = () => {
           nameVal = $("xrN").value;
-          const [k, d] = b.dataset.x.split(":");
-          const v = Number(d);
-          if (k === "days") days = Math.max(1, days + v);
-          if (k === "gb") gb = Math.max(0, gb + v);
-          if (k === "ip") userLimit = Math.max(0, userLimit + v);
-          draw();
+          const [k, d] = b.dataset.xst.split(":");
+          const delta = Number(d);
+          if (k === "days") days = Math.max(1, days + delta);
+          if (k === "gb") gb = Math.max(0, gb + delta);
+          if (k === "ip") userLimit = Math.max(0, userLimit + delta);
+          drawXrayForm();
         };
       });
 
-      $("saveXrBtn").onclick = async () => {
+      $("createXrBtn").onclick = () => {
         const name = $("xrN").value.trim();
-        if (!name) return toast("Client name required");
+        if (!name) return toast("Username required.");
         if (existing) {
           Object.assign(existing, { name, proto, wsPath: `/ismail-${proto.toLowerCase()}`, days, expiry: calcExpiry(days), limitGb: gb, userLimit });
-          await apiCall(`/xray/${encodeURIComponent(name)}`, "PUT", existing);
-          addLog(`Updated Xray "${name}" (GB: ${gb === 0 ? "∞" : gb + "GB"}, IP: ${userLimit === 0 ? "∞" : userLimit})`);
+          addLog(`Updated Xray user "${name}" (${proto})`);
           closeModal();
           renderView("xray");
-          toast("Xray client updated");
+          toast(`Xray account "${name}" updated`);
         } else {
           state.xrayProto = proto;
-          const item = {
-            name, proto, uuid,
+          state.xrayUsers.unshift({
+            name,
+            proto,
+            uuid: genUuid,
             wsPath: `/ismail-${proto.toLowerCase()}`,
-            days, expiry: calcExpiry(days),
-            usedGb: 0, limitGb: gb, userLimit,
-            liveUsers: 1, status: "ACTIVE"
-          };
-          state.xrayUsers.unshift(item);
-          await apiCall("/xray", "POST", item);
-          addLog(`Created Xray "${name}" (${proto}, GB: ${gb === 0 ? "∞" : gb + "GB"}, IP: ${userLimit === 0 ? "∞" : userLimit})`);
+            days,
+            expiry: calcExpiry(days),
+            usedGb: 0,
+            limitGb: gb,
+            userLimit,
+            liveUsers: 0,
+            status: "ACTIVE"
+          });
+          addLog(`Created Xray user "${name}" (${proto}, ${gb === 0 ? "∞" : gb}GB, ${userLimit} IP)`);
           renderView("xray");
           openXrayQr(0, 0);
-          toast("Xray client created");
+          toast(`Xray account "${name}" created`);
         }
       };
     }
-    draw();
+
+    drawXrayForm();
   };
 
-  window.toggleXrayUser = async (idx) => {
+  window.toggleXrayUser = (idx) => {
     const x = state.xrayUsers[idx];
     if (!x) return;
     x.status = x.status === "ACTIVE" ? "DISABLED" : "ACTIVE";
-    await apiCall(`/xray/${encodeURIComponent(x.name)}/toggle`, "POST", { status: x.status });
-    addLog(`Xray "${x.name}" -> ${x.status}`);
+    addLog(`Xray user "${x.name}" set to ${x.status}`);
     renderView("xray");
     toast(`${x.name}: ${x.status}`);
   };
 
-  window.deleteXrayUser = async (idx) => {
+  window.deleteXrayUser = (idx) => {
     const removed = state.xrayUsers[idx];
-    if (removed) await apiCall(`/xray/${encodeURIComponent(removed.name)}`, "DELETE");
     state.xrayUsers.splice(idx, 1);
-    addLog(`Deleted Xray "${removed ? removed.name : idx}"`);
+    addLog(`Removed Xray user "${removed ? removed.name : idx}"`);
     renderView("xray");
-    toast("Xray client deleted");
+    toast("Xray account deleted");
   };
 
-  window.openServiceModal = (id) => {
-    const s = state.services.find((x) => x.id === id);
-    if (!s) return;
+  window.openServiceSheet = (id) => {
+    const svc = state.services.find((s) => s.id === id);
+    if (!svc) return;
     openModal(`
-      <h3 style="margin:0">${s.name}</h3>
-      <p class="tiny muted">${s.desc}</p>
-      <div class="ip-payload">STATE: ${s.state.toUpperCase()} · MEM: ${s.mem}</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
-        <button class="btn btn-primary" type="button" onclick="setSvc('${s.id}','running')">Start</button>
-        <button class="btn" type="button" onclick="setSvc('${s.id}','running')">Restart</button>
-        <button class="btn danger" type="button" onclick="setSvc('${s.id}','stopped')">Stop</button>
-        <button class="btn" type="button" onclick="toast('${s.name}: ${s.state}');closeModal()">Status</button>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="width:24px;height:24px" class="live-ico ${svc.anim || "spin-slow"}">${ICONS[svc.icon] || ""}</span>
+          <h3 style="font-family:var(--font-display);margin:0">${svc.name}</h3>
+        </div>
+        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
+      </div>
+      <p class="tiny muted">${svc.desc}</p>
+      <div class="ip-banner-box">PID Status: ${svc.state.toUpperCase()} · Memory: ${svc.mem}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
+        <button class="btn btn-flame" onclick="setSvcState('${svc.id}','running')">Start</button>
+        <button class="btn" onclick="setSvcState('${svc.id}','running')">Restart</button>
+        <button class="btn danger" onclick="setSvcState('${svc.id}','stopped')">Stop</button>
+        <button class="btn" onclick="toast('${svc.name}: ${svc.mem}');closeModal()">Logs</button>
       </div>
     `);
   };
 
-  window.setSvc = async (id, next) => {
-    const s = state.services.find((x) => x.id === id);
-    if (!s) return;
-    s.state = next;
-    s.mem = next === "running" ? `${(12 + Math.random() * 28).toFixed(1)} MB` : "-";
-    await apiCall(`/services/${encodeURIComponent(id)}`, "POST", { state: next });
-    addLog(`Service "${s.name}" -> ${next}`);
+  window.setSvcState = (id, nextState) => {
+    const svc = state.services.find((s) => s.id === id);
+    if (!svc) return;
+    svc.state = nextState;
+    svc.mem = nextState === "running" ? `running ${(12 + Math.random() * 28).toFixed(2)} MB` : "-";
+    addLog(`Service "${svc.name}" set to ${nextState}`);
     closeModal();
     renderView(state.tab);
-    toast(`${s.name}: ${next}`);
+    toast(`${svc.name}: ${nextState}`);
   };
 
-  window.restartAllSvc = async () => {
+  window.restartAllServices = () => {
     state.services.forEach((s) => {
       s.state = "running";
-      s.mem = `${(12 + Math.random() * 28).toFixed(1)} MB`;
+      s.mem = `running ${(12 + Math.random() * 28).toFixed(2)} MB`;
     });
-    await apiCall("/services/restart-all", "POST");
-    addLog("Restarted all services");
+    addLog("Restarted all core VPS services");
     renderView("engine");
-    toast("All services running");
+    toast("All services restarted");
   };
 
-  window.openAdminModal = () => {
+  window.openAddAdminModal = () => {
     openModal(`
-      <div class="kicker">${state.settings.title} · ACCESS CONTROL</div>
-      <h3 style="margin:0">Add Operator</h3>
-      <label class="field"><span>USERNAME</span><input id="admN" placeholder="Operator name" /></label>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div class="kicker">ACCESS CONTROL</div>
+          <h3 style="font-family:var(--font-display);margin:2px 0 0">Add Panel Operator</h3>
+        </div>
+        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
+      </div>
+      <label class="field"><span>ADMIN USERNAME</span><input id="admName" placeholder="Enter username" /></label>
       <label class="field">
         <span>ROLE</span>
-        <select id="admR"><option>OWNER</option><option>SUPER</option><option>RESELLER</option></select>
+        <select id="admRole">
+          <option value="SUPER">SUPER</option>
+          <option value="RESELLER">RESELLER</option>
+        </select>
       </label>
-      <div style="display:flex;gap:8px;margin-top:8px">
-        <button class="btn" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
-        <button class="btn btn-primary" style="flex:1" type="button" id="addAdmBtn">Add</button>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn" style="flex:1" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-flame" style="flex:1" id="saveAdmBtn">Add Admin</button>
       </div>
     `);
-    $("addAdmBtn").onclick = () => {
-      const name = $("admN").value.trim();
-      const role = $("admR").value;
-      if (!name) return toast("Username required");
+    $("saveAdmBtn").onclick = () => {
+      const name = $("admName").value.trim();
+      const role = $("admRole").value;
+      if (!name) return toast("Enter admin username");
       state.admins.push({ name, role, status: "active" });
-      addLog(`Added operator "${name}"`);
+      addLog(`Added admin "${name}" (${role})`);
       closeModal();
       renderView("admins");
-      toast("Operator added");
+      toast(`Admin "${name}" added`);
     };
   };
 
-  window.removeAdmin = (idx) => {
-    if (state.admins.length <= 1) return toast("At least 1 operator required");
+  window.deleteAdmin = (idx) => {
+    if (state.admins.length <= 1) return toast("At least one admin must remain");
     const removed = state.admins[idx];
     state.admins.splice(idx, 1);
-    addLog(`Removed operator "${removed.name}"`);
+    addLog(`Removed admin "${removed.name}"`);
     renderView("admins");
-    toast("Operator removed");
+    toast("Admin removed");
   };
 
-  function drawGraph() {
-    const can = $("flowCan");
+  function drawReactor() {
+    const c = $("reactorCanvas");
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    const cx = 120, cy = 120;
+    ctx.clearRect(0, 0, 240, 240);
+
+    const rings = [
+      { r: 102, color: "#00f5d4", frac: Math.min(0.95, 0.22 + state.cpu / 100) },
+      { r: 88, color: "#ec4899", frac: Math.min(0.95, 0.2 + state.memPct / 100) },
+      { r: 74, color: "#ffbe0b", frac: 0.28 },
+      { r: 60, color: "#3b82f6", frac: 0.18 }
+    ];
+
+    rings.forEach((rg, idx) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255,255,255,0.07)";
+      ctx.lineWidth = 7;
+      ctx.stroke();
+
+      const start = -Math.PI * 0.42 + idx * 0.14;
+      const end = start + Math.PI * 2 * rg.frac;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rg.r, start, end);
+      ctx.strokeStyle = rg.color;
+      ctx.lineWidth = 7;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    });
+  }
+
+  function drawStreamGraph() {
+    const can = $("streamCanvas");
     if (!can) return;
     const dpr = window.devicePixelRatio || 1;
-    const w = Math.max(240, Math.floor(can.getBoundingClientRect().width || 340));
-    const h = 126;
+    const rect = can.getBoundingClientRect();
+    const w = Math.max(240, Math.floor(rect.width || 340));
+    const h = 112;
     can.width = w * dpr;
     can.height = h * dpr;
+
     const ctx = can.getContext("2d");
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
 
-    ctx.strokeStyle = "rgba(148,163,184,0.12)";
-    for (let y = 26; y < h; y += 30) {
+    ctx.strokeStyle = "rgba(168, 85, 247, 0.12)";
+    ctx.lineWidth = 1;
+    for (let y = 24; y < h; y += 28) {
       ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(w, y);
       ctx.stroke();
     }
 
-    const pts = state.wavePts;
+    const pts = state.streamHistory;
     if (!pts.length) return;
-    const step = w / Math.max(1, pts.length - 1);
-    const coords = pts.map((v, i) => ({
-      x: i * step,
-      y: h - 14 - Math.min(1, Math.max(0.08, v / 50)) * (h - 28)
-    }));
+    const stepX = w / Math.max(1, pts.length - 1);
+    const coords = pts.map((val, idx) => {
+      const norm = Math.min(1, Math.max(0.06, val / 50));
+      return {
+        x: idx * stepX,
+        y: h - 14 - norm * (h - 28)
+      };
+    });
 
-    const fill = ctx.createLinearGradient(0, 0, 0, h);
-    fill.addColorStop(0, "rgba(85,242,210,0.24)");
-    fill.addColorStop(1, "rgba(108,140,255,0.02)");
+    const gradFill = ctx.createLinearGradient(0, 0, w, 0);
+    gradFill.addColorStop(0, "rgba(0, 245, 212, 0.24)");
+    gradFill.addColorStop(0.5, "rgba(236, 72, 153, 0.24)");
+    gradFill.addColorStop(1, "rgba(255, 190, 11, 0.22)");
+
     ctx.beginPath();
     ctx.moveTo(coords[0].x, h);
     coords.forEach((p) => ctx.lineTo(p.x, p.y));
     ctx.lineTo(coords[coords.length - 1].x, h);
     ctx.closePath();
-    ctx.fillStyle = fill;
+    ctx.fillStyle = gradFill;
     ctx.fill();
 
-    const line = ctx.createLinearGradient(0, 0, w, 0);
-    line.addColorStop(0, "#55f2d2");
-    line.addColorStop(0.55, "#6c8cff");
-    line.addColorStop(1, "#ee78c8");
+    const gradLine = ctx.createLinearGradient(0, 0, w, 0);
+    gradLine.addColorStop(0, "#00f5d4");
+    gradLine.addColorStop(0.5, "#ec4899");
+    gradLine.addColorStop(1, "#ffbe0b");
+
     ctx.beginPath();
     coords.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-    ctx.strokeStyle = line;
+    ctx.strokeStyle = gradLine;
     ctx.lineWidth = 2.6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
     ctx.stroke();
+
+    coords.forEach((p, i) => {
+      if (i % 2 === 0 || i === coords.length - 1) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = i === coords.length - 1 ? "#ffbe0b" : "#00f5d4";
+        ctx.fill();
+      }
+    });
   }
 
   function renderView(tab) {
     state.tab = tab;
     const bh = $("bayHead");
     const v = $("view");
-    if ($("crumbCur")) $("crumbCur").textContent = tab.toUpperCase();
-    const activeSvc = state.services.filter((s) => s.state === "running").length;
 
     if (tab === "core") {
+      const runningCount = state.services.filter((s) => s.state === "running").length;
+      const sshLiveCount = state.sshUsers.reduce((acc, u) => acc + (u.status === "ACTIVE" ? (u.liveUsers || 0) : 0), 0);
+
       bh.innerHTML = `
         <div>
-          <div class="kicker">${state.settings.title} · ${state.settings.owner}</div>
-          <div class="bay-title">Dashboard</div>
-          <div class="bay-sub">Live telemetry, GB &amp; IP limits, bandwidth &amp; services</div>
+          <div class="kicker">ISMAIL WEBPANEL · ${runningCount}/${state.services.length} DAEMONS ACTIVE</div>
+          <div class="bay-title">Core</div>
+          <div class="bay-sub">Real-time reactor load, multiplexed 80/443 health &amp; interactive service tiles</div>
         </div>
         <div class="head-actions">
-          <button class="btn-sync" type="button" id="refreshStatsBtn">↻ Refresh</button>
-          <button class="btn-launcher" type="button" onclick="switchTab('tunnels')">+ SSH Account</button>
+          <button class="btn-sync" id="syncBtn">${ico("refresh", "spin-slow")} Sync</button>
+          <button class="btn-launcher" id="launcherBtn">${ico("bolt", "bolt-live")} Turbo Boost</button>
         </div>
       `;
 
       v.innerHTML = `
         <section class="reactor-card">
           <div class="reactor-ring-wrap">
+            <canvas id="reactorCanvas" width="240" height="240" style="position:absolute;inset:0"></canvas>
             <div class="reactor-center">
               <div class="reactor-pct">${state.cpu}<span>%</span></div>
-              <div class="reactor-lbl">${state.settings.title}</div>
-              <div class="tiny muted" style="margin-top:4px">${state.settings.owner}</div>
+              <div class="reactor-lbl">${state.cpu > 35 ? "HEAVY" : "OPTIMAL"}</div>
             </div>
           </div>
 
           <div class="metrics-grid">
             <div>
-              <div class="m-head"><span><i class="m-dot red"></i>CPU LOAD</span><span>${state.cpu}%</span></div>
-              <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${state.cpu}%"></div></div>
-              <div class="m-sub">${state.loadText}</div>
+              <div class="m-head">
+                <span class="m-dot-wrap"><i class="m-dot red"></i><span>CPU CORE</span></span>
+                <span class="mono">${state.cpu}%</span>
+              </div>
+              <div class="m-sub">load ${state.loadText}</div>
             </div>
             <div>
-              <div class="m-head"><span><i class="m-dot orange"></i>MEMORY</span><span>${state.memPct}%</span></div>
-              <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${state.memPct}%"></div></div>
+              <div class="m-head">
+                <span class="m-dot-wrap"><i class="m-dot orange"></i><span>MEMORY</span></span>
+                <span class="mono">${state.memPct}%</span>
+              </div>
               <div class="m-sub">${state.memText}</div>
             </div>
-            <div style="cursor:pointer" onclick="switchTab('tunnels')">
-              <div class="m-head"><span><i class="m-dot yellow"></i>ACCOUNTS</span><span>${state.sshUsers.length + state.xrayUsers.length}</span></div>
-              <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${Math.min(100, (state.sshUsers.length + state.xrayUsers.length) * 15)}%"></div></div>
-              <div class="m-sub">SSH ${state.sshUsers.length} · Xray ${state.xrayUsers.length}</div>
+            <div>
+              <div class="m-head">
+                <span class="m-dot-wrap"><i class="m-dot yellow"></i><span>STORAGE</span></span>
+                <span class="mono">${state.storagePct}%</span>
+              </div>
+              <div class="m-sub">${state.storageText}</div>
             </div>
-            <div style="cursor:pointer" onclick="switchTab('engine')">
-              <div class="m-head"><span><i class="m-dot yellow"></i>SERVICES</span><span>${activeSvc}/${state.services.length}</span></div>
-              <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${Math.round((activeSvc / state.services.length) * 100)}%"></div></div>
-              <div class="m-sub">Total ${state.totalGb}</div>
+            <div>
+              <div class="m-head">
+                <span class="m-dot-wrap"><i class="m-dot red"></i><span>THROUGHPUT</span></span>
+                <span class="mono">↓ ${state.downBps} B/s</span>
+              </div>
+              <div class="m-sub">↑ ${state.upBps} B/s · ${state.totalGb}</div>
             </div>
           </div>
         </section>
 
         <section class="ip-core-grid">
-          <div class="ip-core-tile"><div class="ip-core-top">PANEL BRAND</div><div class="ip-core-big" style="font-size:20px">${state.settings.title}</div><div class="ip-core-sub">${state.settings.owner}</div></div>
-          <div class="ip-core-tile"><div class="ip-core-top">HOST DOMAIN</div><div class="ip-core-big" style="font-size:17px">${state.settings.host}</div><div class="ip-core-sub">WS Path ${state.settings.wsPath}</div></div>
-          <div class="ip-core-tile"><div class="ip-core-top">TRAFFIC</div><div class="ip-core-big" style="font-size:20px">${state.totalGb}</div><div class="ip-core-sub">↓ ${state.downBps} · ↑ ${state.upBps} B/s</div></div>
-          <div class="ip-core-tile"><div class="ip-core-top">QUOTA GUARD</div><div class="ip-core-big" style="font-size:20px">GB &amp; IP</div><div class="ip-core-sub">Active Enforcement</div></div>
+          <div class="ip-core-tile" onclick="switchTab('tunnels')">
+            <div class="ip-core-top">${ico("ssh", "wave")}<span>SSH ACCOUNTS</span></div>
+            <div class="ip-core-big" style="color:#00f5d4">${state.sshUsers.length} <span>accounts</span></div>
+            <div class="ip-core-sub"><span style="color:#ffbe0b">●</span> ${sshLiveCount} live</div>
+            <div class="ip-core-foot" style="color:#d8b4fe">path ${state.settings.wsPath || "/ismail"}</div>
+          </div>
+
+          <div class="ip-core-tile" onclick="switchTab('forge')">
+            <div class="ip-core-top">${ico("lock", "float-y")}<span>SSL &amp; DOMAIN</span></div>
+            <div class="ip-core-big" style="color:#ffbe0b">${state.sslDays} <span>days valid</span></div>
+            <div class="ip-core-sub"><span style="color:#00f5d4">●</span> TLS Active</div>
+            <div class="ip-core-foot" style="color:#67e8f9">${state.settings.host}</div>
+          </div>
+
+          <div class="ip-core-tile" onclick="switchTab('engine')">
+            <div class="ip-core-top">${ico("gear", "spin-slow")}<span>ACTIVE STACK</span></div>
+            <div class="ip-core-big" style="color:#ec4899">${runningCount} <span>/ ${state.services.length} active</span></div>
+            <div class="ip-core-sub">Daemons Online</div>
+            <div class="ip-core-foot" style="color:#ffbe0b">80 · 443 · 109 · 143</div>
+          </div>
+
+          <div class="ip-core-tile" onclick="switchTab('telemetry')">
+            <div class="ip-core-top">${ico("server", "pulse")}<span>VPS INFO</span></div>
+            <div class="ip-core-big" style="font-size:1.15rem;color:#38bdf8">${state.vpsIp}</div>
+            <div class="ip-core-sub">${state.vpsOs}</div>
+            <div class="ip-core-foot" style="color:#00f5d4">${state.vpsUptime}</div>
+          </div>
         </section>
 
-        <section class="panel-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-            <div>
-              <div class="kicker">LIVE FLOW</div>
-              <b style="font-size:14px">Bandwidth Graph</b>
-            </div>
-            <span class="mono tiny" style="color:var(--cyan)">↓ ${state.downBps} B/s · ↑ ${state.upBps} B/s</span>
+        <section class="ip-stream-card">
+          <div class="ip-stream-hdr">
+            <div class="ip-stream-title">${ico("wave", "wave")}<span>LIVE TRAFFIC STREAM</span></div>
+            <div class="ip-stream-rates">↓ ${state.downBps} B/s · ↑ ${state.upBps} B/s</div>
           </div>
-          <canvas id="flowCan" class="ip-graph"></canvas>
+          <canvas id="streamCanvas" class="ip-stream-canvas"></canvas>
         </section>
 
-        <section class="panel-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-            <div>
-              <div class="kicker">DAEMONS</div>
-              <b style="font-size:14px">Service Control</b>
-            </div>
-            <span class="tiny muted">Tap to manage</span>
+        <section class="matrix-card">
+          <div class="matrix-head">
+            <div class="matrix-title">SERVICE<br/>MATRIX</div>
+            <div class="matrix-hint">Tap any tile for Start / Restart / Stop / Logs</div>
           </div>
-          <div class="ip-svc-grid">
+          <div class="svc-tiles">
             ${state.services.map((s) => `
-              <div class="service-card" onclick="openServiceModal('${s.id}')">
+              <div class="svc-tile" onclick="openServiceSheet('${s.id}')">
                 <div>
-                  <div style="font-weight:700;font-size:13px">${s.name}</div>
-                  <div class="tiny muted" style="margin-top:3px">${s.desc}</div>
+                  <div class="svc-top">
+                    <span class="svc-name">${s.name}</span>
+                    <span style="width:17px;height:17px" class="live-ico ${s.anim || "spin-slow"}">${ICONS[s.icon] || ""}</span>
+                  </div>
+                  <div class="svc-desc">${s.desc}</div>
                 </div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-                  <span class="${s.state === "running" ? "ip-ok" : "ip-off"}">● ${s.state}</span>
-                  <span class="mono tiny muted">${s.mem}</span>
+                <div class="svc-foot">
+                  <span class="${s.state === "running" ? "st-run" : "st-stop"}">${s.state}</span>
+                  <span class="muted">${s.mem.replace(/^running\s*/, "")}</span>
                 </div>
               </div>
             `).join("")}
@@ -1017,203 +1302,246 @@
         </section>
       `;
 
-      drawGraph();
-      $("refreshStatsBtn").onclick = () => {
+      drawReactor();
+      drawStreamGraph();
+
+      $("syncBtn").onclick = () => {
         state.cpu = Math.floor(8 + Math.random() * 28);
-        state.downBps = Math.floor(240 + Math.random() * 580);
-        state.upBps = Math.floor(150 + Math.random() * 380);
-        addLog("Refreshed live stats");
+        state.downBps = Math.floor(180 + Math.random() * 480);
+        state.upBps = Math.floor(120 + Math.random() * 320);
+        addLog("Telemetry manually synced");
         renderView("core");
-        toast("Stats refreshed");
+        toast("Telemetry synced");
+      };
+      $("launcherBtn").onclick = () => {
+        addLog("Turbo boost triggered");
+        toast("Turbo boost active");
       };
     } else if (tab === "tunnels") {
       const q = state.sshSearch.toLowerCase();
-      const rows = state.sshUsers
+      const filtered = state.sshUsers
         .map((u, idx) => ({ u, idx }))
         .filter(({ u }) => u.user.toLowerCase().includes(q) || (u.owner || "").toLowerCase().includes(q));
+      const liveTotal = state.sshUsers.reduce((acc, u) => acc + (u.status === "ACTIVE" ? (u.liveUsers || 0) : 0), 0);
 
       bh.innerHTML = `
         <div>
-          <div class="kicker">${state.settings.title} · SSH · GB &amp; IP LIMIT</div>
-          <div class="bay-title">SSH Users</div>
-          <div class="bay-sub">Direct (22, 109, 143) · SSL (443) · WS (80 / 443)</div>
-        </div>
-        <div class="head-actions">
-          <button class="btn-launcher" type="button" onclick="openSshModal()">+ Create SSH</button>
+          <div class="kicker">SSH · WS · SSL · SUBSCRIPTION</div>
+          <div class="bay-title">SSH Accounts</div>
+          <div class="bay-sub">Direct (22, 109, 143) · SSL (443) · WebSocket (80/443 → ${state.settings.wsPath || "/ismail"})</div>
         </div>
       `;
 
       v.innerHTML = `
-        <input class="ip-search" id="sshQ" type="search" placeholder="Search SSH user..." value="${state.sshSearch}" />
-        ${rows.length === 0 ? `
-          <div class="panel-card"><span class="tiny muted">No SSH users yet. Click "+ Create SSH" above to set GB Limit &amp; IP Limit.</span></div>
-        ` : rows.map(({ u, idx }) => {
-          const st = getUsage(u.usedGb, u.limitGb);
-          const ipLabel = u.limit === 0 ? "Unlimited IP" : `${u.limit} IP Limit`;
+        <div class="ip-pill-row">
+          <button class="ip-stat-pill" type="button" onclick="toast('Connected IPs: ${liveTotal}')">${ico("signal", "pulse")} Connected IPs (${liveTotal})</button>
+          <button class="ip-stat-pill" type="button" onclick="toast('Live SSH Users: ${liveTotal}')">${ico("pulse", "pulse")} Live Users (${liveTotal})</button>
+        </div>
+
+        <button class="ip-full-fire" type="button" onclick="openSshModal()">${ico("bolt", "bolt-live")} + Create SSH Account</button>
+
+        <input class="ip-search" id="sshSearchBox" type="search" placeholder="Search SSH account or owner..." value="${state.sshSearch}" />
+
+        <div class="ip-live-badge">
+          <span class="ip-live-dot"></span>
+          <span>${filtered.length} accounts · live 2s</span>
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="ip-acct-card"><div class="muted tiny">No SSH accounts yet (0). Tap "+ Create SSH Account" to add one.</div></div>
+        ` : filtered.map(({ u, idx }) => {
+          const st = getUsageStats(u.usedGb, u.limitGb);
+          const badge = u.status !== "ACTIVE"
+            ? `<span class="ip-tag-off">disabled</span>`
+            : u.liveUsers > 0
+            ? `<span class="ip-tag-on">● ${u.liveUsers} online</span>`
+            : `<span class="ip-tag-off">● offline</span>`;
           return `
             <div class="ip-acct-card">
-              <div style="display:flex;align-items:center;gap:12px">
-                <div class="ip-hex">${u.user[0].toUpperCase()}</div>
+              <div class="ip-card-top">
+                <div class="ip-hex ${u.liveUsers > 0 ? "hot" : ""}">${u.user[0].toUpperCase()}</div>
                 <div style="flex:1;min-width:0">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                    <b>${u.user}</b>
-                    <span class="${u.status === "ACTIVE" ? "ip-ok" : "ip-off"}">${u.status}</span>
+                  <div class="ip-name-row">
+                    <span class="ip-uname">${u.user}</span>
+                    ${badge}
                   </div>
-                  <div class="tiny muted">Exp ${u.expiry} (${u.days}d) · GB Limit: ${st.totalText} · ${ipLabel}</div>
+                  <div class="ip-sub-meta">owner ${u.owner || "admin"} · exp ${u.expiry} (${u.days}d)</div>
                 </div>
               </div>
-              <div class="ip-limit-grid" style="margin:12px 0">
-                <div class="ip-limit-box">
-                  <small>GB QUOTA LIMIT</small>
-                  <b>${st.totalText}</b>
-                  <span>Used ${st.usedText} · Left ${st.remText}</span>
-                </div>
-                <div class="ip-limit-box">
-                  <small>IP LIMIT</small>
-                  <b>${ipLabel}</b>
-                  <span>Active: ${u.liveUsers || 1} IP connected</span>
-                </div>
-              </div>
-              <div style="display:flex;justify-content:space-between;font-size:11px" class="mono muted">
-                <span>USED ${st.usedText}</span>
-                <span>LEFT ${st.remText}</span>
+
+              <div class="ip-quota-hdr">
+                <span class="muted">USED: ${st.usedText} · LEFT: ${st.remText}</span>
+                <span>${st.usedText} / ${st.totalText}</span>
               </div>
               <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${st.pct}%"></div></div>
-              <div class="ip-acct-grid" style="margin:12px 0">
-                <div class="ip-mini-box"><small class="ip-mini-lbl">PASSWORD</small><b>${u.pass}</b></div>
-                <div class="ip-mini-box"><small class="ip-mini-lbl">GB LIMIT</small><b>${st.totalText}</b></div>
-                <div class="ip-mini-box"><small class="ip-mini-lbl">IP LIMIT</small><b>${u.limit === 0 ? "∞ IP" : u.limit + " IP"}</b></div>
+
+              <div class="ip-grid-2">
+                <div class="ip-mini-box">
+                  <div class="ip-mini-lbl">USER / IP LIMIT</div>
+                  <div class="ip-mini-val">${u.limit === 0 ? "∞ Users" : u.limit + " Users"}</div>
+                </div>
+                <div class="ip-mini-box">
+                  <div class="ip-mini-lbl">REMAINING GB</div>
+                  <div class="ip-mini-val">${st.remText}</div>
+                </div>
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <button class="btn btn-primary sm" style="flex:1" type="button" onclick="openSshInfo(${idx})">Info &amp; Payload</button>
-                <button class="btn sm" type="button" onclick="addSshGb(${idx},50)">+50GB</button>
-                <button class="btn sm" type="button" onclick="cycleSshIpLimit(${idx})">IP Limit</button>
-                <button class="btn sm" type="button" onclick="resetSshQuota(${idx})">Reset GB</button>
-                <button class="btn sm" type="button" onclick="renewSshDays(${idx},30)">+30d</button>
-                <button class="btn sm" type="button" onclick="openSubModal('ssh','${u.user}')">Sub</button>
-                <button class="ip-sq-btn" type="button" onclick="toggleSshUser(${idx})">${ICONS.power}</button>
-                <button class="ip-sq-btn" type="button" onclick="openSshModal(${idx})">${ICONS.edit}</button>
-                <button class="ip-sq-btn" style="color:#ff9ab4" type="button" onclick="deleteSshUser(${idx})">${ICONS.trash}</button>
+
+              <div style="display:flex;gap:8px;margin-bottom:10px">
+                <button class="btn sm" style="flex:1" type="button" onclick="openSubModal('ssh','${u.user}')">${ico("link", "pulse")} Sub Link</button>
+                <button class="btn sm" style="flex:1" type="button" onclick="resetSshQuota(${idx})">${ico("refresh", "spin-slow")} Reset GB</button>
+                <button class="btn sm" style="flex:1" type="button" onclick="renewSshDays(${idx},30)">+30d</button>
+              </div>
+
+              <div class="ip-btn-row">
+                <button class="ip-btn-info" type="button" onclick="openSshInfo(${idx})">Info</button>
+                <button class="ip-btn-dis" type="button" onclick="toggleSshUser(${idx})">${ico("power", "pulse")} ${u.status === "ACTIVE" ? "Disable" : "Enable"}</button>
+                <button class="ip-sq-btn" type="button" title="Edit" onclick="openSshModal(${idx})">${ico("edit", "float-y")}</button>
+                <button class="ip-sq-btn" type="button" title="Delete" onclick="deleteSshUser(${idx})">${ico("trash", "pulse")}</button>
               </div>
             </div>
           `;
         }).join("")}
       `;
 
-      $("sshQ").oninput = (e) => {
+      $("sshSearchBox").oninput = (e) => {
         state.sshSearch = e.target.value;
         renderView("tunnels");
-        const box = $("sshQ");
+        const box = $("sshSearchBox");
         if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
       };
     } else if (tab === "xray") {
       const q = state.xraySearch.toLowerCase();
-      const rows = state.xrayUsers
+      const filtered = state.xrayUsers
         .map((x, idx) => ({ x, idx }))
         .filter(({ x }) => x.proto === state.xrayProto && x.name.toLowerCase().includes(q));
+      const liveTotal = state.xrayUsers.reduce((acc, x) => acc + (x.status === "ACTIVE" ? (x.liveUsers || 0) : 0), 0);
 
       bh.innerHTML = `
         <div>
-          <div class="kicker">${state.settings.title} · XRAY CORE</div>
-          <div class="bay-title">Xray Clients</div>
-          <div class="bay-sub">VLESS · VMess · Trojan · GB &amp; IP Limit</div>
-        </div>
-        <div class="head-actions">
-          <button class="btn-launcher" type="button" onclick="openXrayModal()">+ New ${state.xrayProto}</button>
+          <div class="kicker">XRAY CORE · SUBSCRIPTION</div>
+          <div class="bay-title">Xray Accounts</div>
+          <div class="bay-sub">Zero-downtime VLESS · VMess · Trojan over WS, gRPC &amp; XHTTP on 80 / 443</div>
         </div>
       `;
 
       v.innerHTML = `
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        <div class="ip-pill-row">
+          <button class="ip-stat-pill" type="button" onclick="toast('Connected Xray IPs: ${liveTotal}')">${ico("signal", "pulse")} Connected IPs (${liveTotal})</button>
+          <button class="ip-stat-pill" type="button" onclick="toast('Live Xray Users: ${liveTotal}')">${ico("pulse", "pulse")} Live Users (${liveTotal})</button>
+        </div>
+
+        <button class="ip-full-fire" type="button" onclick="openXrayModal()">${ico("bolt", "bolt-live")} + Create ${state.xrayProto}</button>
+
+        <div class="ip-proto-tabs">
           ${["VLESS", "VMESS", "TROJAN"].map((p) => `
-            <button type="button" class="ip-proto-btn ${state.xrayProto === p ? "on" : ""}" data-p="${p}">${p}</button>
+            <button type="button" class="ip-proto-btn ${state.xrayProto === p ? "on" : ""}" data-xrproto="${p}">${p}</button>
           `).join("")}
         </div>
-        <input class="ip-search" id="xrQ" type="search" placeholder="Search ${state.xrayProto} client..." value="${state.xraySearch}" />
-        ${rows.length === 0 ? `
-          <div class="panel-card"><span class="tiny muted">No ${state.xrayProto} clients yet. Click "+ New ${state.xrayProto}" above.</span></div>
-        ` : rows.map(({ x, idx }) => {
-          const st = getUsage(x.usedGb, x.limitGb);
-          const ipLabel = x.userLimit === 0 ? "Unlimited IP" : `${x.userLimit} IP Limit`;
+
+        <input class="ip-search" id="xraySearchBox" type="search" placeholder="Search ${state.xrayProto} client..." value="${state.xraySearch}" />
+
+        <div class="ip-live-badge">
+          <span class="ip-live-dot"></span>
+          <span>${filtered.length} clients · live 2s</span>
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="ip-acct-card"><div class="muted tiny">No ${state.xrayProto} accounts yet (0). Tap "+ Create ${state.xrayProto}" to add one.</div></div>
+        ` : filtered.map(({ x, idx }) => {
+          const st = getUsageStats(x.usedGb, x.limitGb);
           return `
             <div class="ip-acct-card">
-              <div style="display:flex;align-items:center;gap:12px">
-                <div class="ip-hex">${x.name[0].toUpperCase()}</div>
+              <div class="ip-card-top">
+                <div class="ip-hex ${x.liveUsers > 0 ? "hot" : ""}">${x.name[0].toUpperCase()}</div>
                 <div style="flex:1;min-width:0">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                    <b>${x.name}</b>
-                    <span class="${x.status === "ACTIVE" ? "ip-ok" : "ip-off"}">${x.status}</span>
+                  <div class="ip-name-row">
+                    <span class="ip-uname">${x.name}</span>
+                    <span class="${x.liveUsers > 0 ? "ip-tag-on" : "ip-tag-off"}">● ${x.status !== "ACTIVE" ? "disabled" : (x.liveUsers > 0 ? x.liveUsers + " online" : "offline")}</span>
                   </div>
-                  <div class="mono tiny muted">${x.uuid.slice(0, 24)}… · ${ipLabel}</div>
+                  <div class="ip-sub-meta">${x.proto} · cap ${x.userLimit === 0 ? "∞" : x.userLimit} Users · exp ${x.expiry}</div>
+                  <div class="ip-uuid-row">
+                    <span>${x.uuid.slice(0, 22)}...</span>
+                    <button class="ip-sq-btn" style="width:30px;height:30px" type="button" title="Copy UUID" onclick="copyText('${x.uuid}','UUID')">${ico("copy", "pulse")}</button>
+                    <button class="ip-sq-btn" style="width:30px;height:30px" type="button" title="Rotate UUID" onclick="rotateXrayUuid(${idx})">${ico("refresh", "spin-slow")}</button>
+                  </div>
                 </div>
               </div>
-              <div class="ip-limit-grid" style="margin:12px 0">
-                <div class="ip-limit-box">
-                  <small>GB QUOTA LIMIT</small>
-                  <b>${st.totalText}</b>
-                  <span>Used ${st.usedText} · Left ${st.remText}</span>
-                </div>
-                <div class="ip-limit-box">
-                  <small>IP LIMIT</small>
-                  <b>${ipLabel}</b>
-                  <span>Active: ${x.liveUsers || 1} IP connected</span>
-                </div>
+
+              <div class="ip-quota-hdr">
+                <span class="muted">USED: ${st.usedText} · LEFT: ${st.remText}</span>
+                <span>${st.usedText} / ${st.totalText}</span>
               </div>
               <div class="ip-bar-bg"><div class="ip-bar-fg" style="width:${st.pct}%"></div></div>
-              <div class="ip-acct-grid" style="margin:12px 0">
-                <div class="ip-mini-box"><small class="ip-mini-lbl">GB LIMIT</small><b>${st.totalText}</b></div>
-                <div class="ip-mini-box"><small class="ip-mini-lbl">IP LIMIT</small><b>${x.userLimit === 0 ? "∞ IP" : x.userLimit + " IP"}</b></div>
-                <div class="ip-mini-box"><small class="ip-mini-lbl">EXPIRY</small><b>${x.days}d</b></div>
+
+              <div class="ip-grid-3">
+                <div class="ip-mini-box">
+                  <div class="ip-mini-lbl">REMAINING</div>
+                  <div class="ip-mini-val">${st.remText}</div>
+                </div>
+                <div class="ip-mini-box">
+                  <div class="ip-mini-lbl">WS PATH</div>
+                  <div class="ip-mini-val">${x.wsPath}</div>
+                </div>
+                <div class="ip-mini-box">
+                  <div class="ip-mini-lbl">EXPIRY</div>
+                  <div class="ip-mini-val">${x.days}d</div>
+                </div>
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <button class="btn btn-primary sm" style="flex:1" type="button" onclick="openXrayQr(${idx},0)">Links &amp; QR</button>
-                <button class="btn sm" type="button" onclick="addXrayGb(${idx},50)">+50GB</button>
-                <button class="btn sm" type="button" onclick="cycleXrayIpLimit(${idx})">IP Limit</button>
-                <button class="btn sm" type="button" onclick="openSubModal('xray','${x.name}')">Sub</button>
-                <button class="ip-sq-btn" type="button" onclick="toggleXrayUser(${idx})">${ICONS.power}</button>
-                <button class="ip-sq-btn" type="button" onclick="openXrayModal(${idx})">${ICONS.edit}</button>
-                <button class="ip-sq-btn" style="color:#ff9ab4" type="button" onclick="deleteXrayUser(${idx})">${ICONS.trash}</button>
+
+              <div style="display:flex;gap:8px;margin-bottom:10px">
+                <button class="btn sm" style="flex:1" type="button" onclick="openSubModal('xray','${x.name}')">${ico("link", "pulse")} Sub Link</button>
+                <button class="btn sm" style="flex:1" type="button" onclick="copyText('${getSubLink("xray", x.name)}','Subscription Link')">${ico("copy", "pulse")} Copy Sub</button>
+              </div>
+
+              <div class="ip-btn-row">
+                <button class="ip-btn-info" type="button" onclick="openXrayQr(${idx}, 0)">${ico("qrGrid", "pulse")} Links &amp; QR</button>
+                <button class="ip-btn-dis" type="button" onclick="toggleXrayUser(${idx})">${ico("power", "pulse")} ${x.status === "ACTIVE" ? "Disable" : "Enable"}</button>
+                <button class="ip-sq-btn" type="button" title="Edit" onclick="openXrayModal(${idx})">${ico("edit", "float-y")}</button>
+                <button class="ip-sq-btn" type="button" title="Delete" onclick="deleteXrayUser(${idx})">${ico("trash", "pulse")}</button>
               </div>
             </div>
           `;
         }).join("")}
       `;
 
-      v.querySelectorAll("[data-p]").forEach((b) => {
-        b.onclick = () => {
-          state.xrayProto = b.dataset.p;
+      v.querySelectorAll("[data-xrproto]").forEach((btn) => {
+        btn.onclick = () => {
+          state.xrayProto = btn.dataset.xrproto;
           renderView("xray");
         };
       });
 
-      $("xrQ").oninput = (e) => {
+      $("xraySearchBox").oninput = (e) => {
         state.xraySearch = e.target.value;
         renderView("xray");
-        const box = $("xrQ");
+        const box = $("xraySearchBox");
         if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
       };
     } else if (tab === "engine") {
       bh.innerHTML = `
         <div>
-          <div class="kicker">${state.settings.title} · DAEMON CONTROL</div>
-          <div class="bay-title">Services</div>
-          <div class="bay-sub">Start, restart or stop core services</div>
+          <div class="kicker">DAEMON CONTROL</div>
+          <div class="bay-title">Engine</div>
+          <div class="bay-sub">Start, restart, or stop core VPS services</div>
         </div>
         <div class="head-actions">
-          <button class="btn-launcher" type="button" onclick="restartAllSvc()">↻ Restart All</button>
+          <button class="btn-launcher" type="button" onclick="restartAllServices()">${ico("refresh", "spin-slow")} Restart All Services</button>
         </div>
       `;
       v.innerHTML = `
-        <div class="panel-card">
+        <div class="card">
           ${state.services.map((s) => `
-            <div class="ip-kv">
-              <div>
-                <b>${s.name}</b>
-                <div class="tiny ${s.state === "running" ? "ip-ok" : "ip-off"}">${s.state} · ${s.mem}</div>
+            <div class="row-between">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:20px;height:20px" class="live-ico ${s.anim || "spin-slow"}">${ICONS[s.icon] || ""}</span>
+                <div>
+                  <b>${s.name}</b>
+                  <div class="tiny mono ${s.state === "running" ? "st-run" : "st-stop"}">${s.state} · ${s.mem}</div>
+                </div>
               </div>
               <div style="display:flex;gap:6px">
-                <button class="btn sm" type="button" onclick="setSvc('${s.id}','running')">Restart</button>
-                <button class="btn sm danger" type="button" onclick="setSvc('${s.id}','stopped')">Stop</button>
+                <button class="btn sm btn-flame" onclick="setSvcState('${s.id}','running')">Restart</button>
+                <button class="btn sm danger" onclick="setSvcState('${s.id}','stopped')">Stop</button>
               </div>
             </div>
           `).join("")}
@@ -1222,75 +1550,78 @@
     } else if (tab === "telemetry") {
       bh.innerHTML = `
         <div>
-          <div class="kicker">${state.settings.title} · HOST NODE</div>
-          <div class="bay-title">Server Info</div>
-          <div class="bay-sub">VPS specifications &amp; banner</div>
+          <div class="kicker">HOST HARDWARE</div>
+          <div class="bay-title">VPS Info</div>
+          <div class="bay-sub">System specifications, SSH banner &amp; network ports</div>
         </div>
       `;
       v.innerHTML = `
-        <div class="panel-card">
-          <div class="ip-kv"><span class="ip-kv-k">PANEL</span><b>${state.settings.title}</b></div>
-          <div class="ip-kv"><span class="ip-kv-k">OWNER</span><b>${state.settings.owner}</b></div>
-          <div class="ip-kv"><span class="ip-kv-k">IP ADDRESS</span><span class="mono tiny">${state.vpsIp}</span></div>
-          <div class="ip-kv"><span class="ip-kv-k">OS</span><b>${state.vpsOs}</b></div>
-          <div class="ip-kv"><span class="ip-kv-k">UPTIME</span><span class="mono tiny">${state.vpsUptime}</span></div>
-          <div class="ip-kv"><span class="ip-kv-k">HOST</span><span class="mono tiny">${state.settings.host}</span></div>
-          <div class="ip-kv"><span class="ip-kv-k">STORAGE</span><span class="mono tiny">${state.storageText}</span></div>
-          <div class="ip-banner-box" style="margin-top:10px">${state.settings.banner}</div>
+        <div class="card">
+          <div class="row-between"><span class="muted">IP Address</span><span class="mono">${state.vpsIp}</span></div>
+          <div class="row-between"><span class="muted">OS</span><b>${state.vpsOs}</b></div>
+          <div class="row-between"><span class="muted">Uptime</span><span class="mono">${state.vpsUptime}</span></div>
+          <div class="row-between"><span class="muted">SSH Banner</span><span class="mono">SSH-2.0-ISMAIL-Server</span></div>
+          <div class="row-between"><span class="muted">Host / CDN</span><span class="mono">${state.settings.host}</span></div>
+          <div class="row-between"><span class="muted">Active Ports</span><span class="mono">22, 80, 109, 143, 443</span></div>
+          <div class="row-between"><span class="muted">Total Traffic</span><span class="mono">${state.totalGb}</span></div>
+          <div class="ip-banner-box">${state.settings.banner}</div>
         </div>
       `;
     } else if (tab === "forge") {
       bh.innerHTML = `
         <div>
-          <div class="kicker">${state.settings.title} · CONFIGURATION</div>
+          <div class="kicker">PANEL CONFIG</div>
           <div class="bay-title">Settings</div>
-          <div class="bay-sub">Panel title, owner, host, WS path &amp; banner</div>
+          <div class="bay-sub">Customize panel title, host domain, WebSocket path, and banner</div>
         </div>
       `;
       v.innerHTML = `
-        <div class="panel-card">
-          <label class="field"><span>PANEL TITLE</span><input id="cTitle" value="${state.settings.title}" /></label>
-          <label class="field"><span>OWNER NAME</span><input id="cOwner" value="${state.settings.owner}" /></label>
-          <label class="field"><span>HOST / DOMAIN</span><input id="cHost" value="${state.settings.host}" /></label>
-          <label class="field"><span>WS PATH</span><input id="cPath" value="${state.settings.wsPath}" /></label>
-          <label class="field"><span>BANNER</span><input id="cBanner" value="${state.settings.banner}" /></label>
-          <div style="display:flex;gap:8px;margin-top:12px">
-            <button class="btn" style="flex:1" type="button" onclick="copyText(JSON.stringify(state.settings,null,2),'Config')">Export JSON</button>
-            <button class="btn btn-primary" style="flex:1" type="button" id="saveSetBtn">Save</button>
+        <div class="card">
+          <label class="field"><span>PANEL TITLE</span><input id="cfgTitle" value="${state.settings.title}" /></label>
+          <label class="field"><span>DOMAIN / HOST</span><input id="cfgHost" value="${state.settings.host}" /></label>
+          <label class="field"><span>WEBSOCKET PATH</span><input id="cfgPath" value="${state.settings.wsPath}" /></label>
+          <label class="field"><span>SSH BANNER</span><input id="cfgBanner" value="${state.settings.banner}" /></label>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button class="btn" style="flex:1" type="button" id="copyCfgBtn">${ico("copy", "pulse")} Export Config</button>
+            <button class="btn btn-flame" style="flex:1" type="button" id="saveCfgBtn">Save Settings</button>
           </div>
         </div>
       `;
-      $("saveSetBtn").onclick = () => {
-        state.settings.title = $("cTitle").value.trim() || "iSMaiL Web Panel";
-        state.settings.owner = $("cOwner").value.trim() || "ISMAIL BUGTI";
-        state.settings.host = $("cHost").value.trim();
-        state.settings.wsPath = $("cPath").value.trim() || "/ismail";
-        state.settings.banner = $("cBanner").value.trim();
-        addLog("Saved panel settings");
+      $("saveCfgBtn").onclick = () => {
+        state.settings.title = $("cfgTitle").value.trim() || "ISMAIL WEBPANEL";
+        state.settings.host = $("cfgHost").value.trim();
+        state.settings.wsPath = $("cfgPath").value.trim() || "/ismail";
+        state.settings.banner = $("cfgBanner").value.trim();
+        addLog("Updated panel settings");
         toast("Settings saved");
+      };
+      $("copyCfgBtn").onclick = () => {
+        copyText(JSON.stringify(state.settings, null, 2), "Panel Config JSON");
       };
     } else if (tab === "admins") {
       bh.innerHTML = `
         <div>
-          <div class="kicker">${state.settings.title} · ACCESS CONTROL</div>
-          <div class="bay-title">Operators</div>
-          <div class="bay-sub">Manage panel operators</div>
+          <div class="kicker">ACCESS CONTROL</div>
+          <div class="bay-title">Admins</div>
+          <div class="bay-sub">Panel owner &amp; operator accounts</div>
         </div>
         <div class="head-actions">
-          <button class="btn-launcher" type="button" onclick="openAdminModal()">+ Add Operator</button>
+          <button class="btn-launcher" type="button" onclick="openAddAdminModal()">${ico("bolt", "bolt-live")} + Add Operator</button>
         </div>
       `;
       v.innerHTML = `
-        <div class="panel-card" style="overflow-x:auto">
-          <table style="width:100%;border-collapse:collapse;font-size:13px">
-            <thead><tr><th style="text-align:left;padding:8px">Operator</th><th style="text-align:left;padding:8px">Role</th><th style="text-align:left;padding:8px">Status</th><th style="text-align:left;padding:8px">Action</th></tr></thead>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Admin</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>
               ${state.admins.map((a, i) => `
                 <tr>
-                  <td style="padding:8px"><b>${a.name}</b></td>
-                  <td style="padding:8px" class="mono tiny">${a.role}</td>
-                  <td style="padding:8px"><span class="ip-ok">${a.status}</span></td>
-                  <td style="padding:8px"><button class="btn sm danger" type="button" onclick="removeAdmin(${i})">Remove</button></td>
+                  <td><b>${a.name}</b></td>
+                  <td class="mono">${a.role}</td>
+                  <td><span class="st-run">${a.status}</span></td>
+                  <td>
+                    <button class="btn sm danger" type="button" onclick="deleteAdmin(${i})">Remove</button>
+                  </td>
                 </tr>
               `).join("")}
             </tbody>
@@ -1300,100 +1631,104 @@
     } else if (tab === "signals") {
       bh.innerHTML = `
         <div>
-          <div class="kicker">${state.settings.title} · NOTIFICATIONS</div>
+          <div class="kicker">ALERTS &amp; BOT</div>
           <div class="bay-title">Telegram</div>
-          <div class="bay-sub">Bot token, chat ID &amp; alert toggles</div>
+          <div class="bay-sub">Configure Telegram bot token, chat ID &amp; alert triggers</div>
         </div>
       `;
       v.innerHTML = `
-        <div class="panel-card">
-          <label class="field"><span>BOT TOKEN</span><input id="tTok" value="${state.settings.tgToken}" placeholder="123456:ABC..." /></label>
-          <label class="field"><span>CHAT ID</span><input id="tChat" value="${state.settings.tgChatId}" placeholder="-100..." /></label>
-          <label class="ip-kv" style="cursor:pointer"><span class="tiny">Login Alerts</span><input type="checkbox" id="tLog" ${state.settings.tgNotifyLogin ? "checked" : ""} /></label>
-          <label class="ip-kv" style="cursor:pointer"><span class="tiny">Quota Alerts</span><input type="checkbox" id="tQta" ${state.settings.tgNotifyQuota ? "checked" : ""} /></label>
-          <div style="display:flex;gap:8px;margin-top:12px">
-            <button class="btn" style="flex:1" type="button" onclick="toast('Test alert sent')">Test</button>
-            <button class="btn btn-primary" style="flex:1" type="button" id="saveTgBtn">Save</button>
+        <div class="card">
+          <label class="field"><span>BOT TOKEN</span><input id="tgTok" placeholder="123456789:AA..." value="${state.settings.tgToken}" /></label>
+          <label class="field"><span>CHAT ID</span><input id="tgChat" placeholder="Enter chat ID" value="${state.settings.tgChatId}" /></label>
+          <label class="row-between" style="cursor:pointer">
+            <span class="tiny">Notify on Admin Login</span>
+            <input type="checkbox" id="tgLoginChk" ${state.settings.tgNotifyLogin ? "checked" : ""} />
+          </label>
+          <label class="row-between" style="cursor:pointer">
+            <span class="tiny">Notify on Quota / Expiry</span>
+            <input type="checkbox" id="tgQuotaChk" ${state.settings.tgNotifyQuota ? "checked" : ""} />
+          </label>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button class="btn" style="flex:1" type="button" id="testTgBtn">${ico("send", "float-y")} Send Test Alert</button>
+            <button class="btn btn-flame" style="flex:1" type="button" id="saveTgBtn">Save Config</button>
           </div>
         </div>
       `;
       $("saveTgBtn").onclick = () => {
-        state.settings.tgToken = $("tTok").value.trim();
-        state.settings.tgChatId = $("tChat").value.trim();
-        state.settings.tgNotifyLogin = $("tLog").checked;
-        state.settings.tgNotifyQuota = $("tQta").checked;
-        addLog("Saved Telegram config");
+        state.settings.tgToken = $("tgTok").value.trim();
+        state.settings.tgChatId = $("tgChat").value.trim();
+        state.settings.tgNotifyLogin = $("tgLoginChk").checked;
+        state.settings.tgNotifyQuota = $("tgQuotaChk").checked;
+        addLog("Updated Telegram bot settings");
         toast("Telegram config saved");
       };
+      $("testTgBtn").onclick = () => {
+        addLog("Sent test Telegram alert");
+        toast("Test alert queued");
+      };
     } else {
-      const shown = state.logs.filter((l) => state.logFilter === "ALL" || l.includes(`[${state.logFilter}]`));
+      const shownLogs = state.logs.filter((l) => state.logFilter === "ALL" || l.includes(`[${state.logFilter}]`));
       bh.innerHTML = `
         <div>
-          <div class="kicker">${state.settings.title} · ACTIVITY</div>
-          <div class="bay-title">Live Logs</div>
-          <div class="bay-sub">Live panel &amp; account events</div>
+          <div class="kicker">EVENT LOGS</div>
+          <div class="bay-title">List</div>
+          <div class="bay-sub">Live activity stream inside ISMAIL WEBPANEL</div>
         </div>
         <div class="head-actions">
           <button class="btn-sync" type="button" onclick="state.logFilter='ALL';renderView('audit')">All</button>
           <button class="btn-sync" type="button" onclick="state.logFilter='SSH';renderView('audit')">SSH</button>
           <button class="btn-sync" type="button" onclick="state.logFilter='XRAY';renderView('audit')">Xray</button>
-          <button class="btn-sync" style="color:#ff9ab4" type="button" onclick="state.logs=[];addLog('Logs cleared');renderView('audit');toast('Logs cleared')">Clear</button>
+          <button class="btn danger sm" type="button" onclick="state.logs=[];addLog('Logs cleared');renderView('audit');toast('Logs cleared')">Clear</button>
         </div>
       `;
       v.innerHTML = `
-        <div class="panel-card mono tiny">
-          ${shown.map((l) => `<div style="padding:7px 0;border-bottom:1px solid var(--line)">${l}</div>`).join("")}
+        <div class="card mono tiny">
+          ${shownLogs.map((l) => `<div style="padding:7px 0;border-bottom:1px solid rgba(168,85,247,.16)">${l}</div>`).join("")}
         </div>
       `;
     }
   }
 
-  const navList = [
-    { k: "core", label: "Dashboard" },
-    { k: "tunnels", label: "SSH Users" },
-    { k: "xray", label: "Xray Clients" },
-    { k: "engine", label: "Services" },
-    { k: "telemetry", label: "Server Info" },
+  const items = [
+    { k: "core", label: "Core Dashboard" },
+    { k: "tunnels", label: "SSH Accounts" },
+    { k: "xray", label: "Xray Accounts" },
+    { k: "engine", label: "Engine Control" },
+    { k: "telemetry", label: "VPS Info" },
     { k: "forge", label: "Settings" },
-    { k: "admins", label: "Operators" },
-    { k: "signals", label: "Telegram" },
-    { k: "audit", label: "Live Logs" }
+    { k: "admins", label: "Admins" },
+    { k: "signals", label: "Telegram Bot" },
+    { k: "audit", label: "Activity List" }
   ];
 
-  function renderCmd(q) {
-    const f = navList.filter((x) => x.label.toLowerCase().includes(q.toLowerCase()) || x.k.includes(q.toLowerCase()));
-    $("paletteList").innerHTML = f.map((x) => `
-      <div data-k="${x.k}" style="padding:11px 12px;border-radius:10px;display:flex;justify-content:space-between;cursor:pointer">
-        <span>${x.label}</span><span class="mono tiny muted">${x.k}</span>
-      </div>
-    `).join("");
-    $("paletteList").querySelectorAll("[data-k]").forEach((row) => {
-      row.onclick = () => {
+  function renderPalette(q) {
+    const f = items.filter((it) => it.label.toLowerCase().includes(q.toLowerCase()) || it.k.includes(q.toLowerCase()));
+    $("paletteList").innerHTML = f.map((it) => `<li data-k="${it.k}"><span>${it.label}</span><span class="mono tiny muted">${it.k}</span></li>`).join("");
+    $("paletteList").querySelectorAll("li").forEach((li) => {
+      li.onclick = () => {
+        const go = li.dataset.k;
         $("paletteWrap").hidden = true;
-        switchTab(row.dataset.k);
+        switchTab(go);
       };
     });
   }
 
-  function openCmd() {
+  function openPalette() {
     $("paletteWrap").hidden = false;
     $("paletteInput").value = "";
-    renderCmd("");
+    renderPalette("");
     $("paletteInput").focus();
   }
 
-  $("btnPalette").onclick = openCmd;
+  $("btnPalette").onclick = openPalette;
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      $("paletteWrap").hidden = !$("paletteWrap").hidden;
-      if (!$("paletteWrap").hidden) openCmd();
-    } else if (e.key === "Escape") {
-      $("paletteWrap").hidden = true;
-      closeModal();
+      if ($("paletteWrap").hidden) openPalette();
+      else $("paletteWrap").hidden = true;
     }
   });
-  $("paletteInput").oninput = (e) => renderCmd(e.target.value);
+  $("paletteInput").oninput = (e) => renderPalette(e.target.value);
   $("paletteWrap").onclick = (e) => {
     if (e.target === $("paletteWrap")) $("paletteWrap").hidden = true;
   };
@@ -1403,44 +1738,91 @@
     toast("Session locked");
   };
 
-  /* ═════════════ BACKGROUND EMBERS ═════════════ */
-  const emb = $("embers");
-  const ectx = emb.getContext("2d");
-  let dots = [];
+  /* ═════════════ COLOR PRISM CONSTELLATION & AURORA RAYS ═════════════ */
+  const eCan = $("embers"), eCtx = eCan.getContext("2d");
+  const fCan = $("sidebarFire"), fCtx = fCan.getContext("2d");
 
-  function initDots() {
-    emb.width = window.innerWidth;
-    emb.height = window.innerHeight;
-    dots = Array.from({ length: 30 }, () => ({
-      x: Math.random() * emb.width,
-      y: Math.random() * emb.height,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3
-    }));
+  function resize() {
+    eCan.width = window.innerWidth;
+    eCan.height = window.innerHeight;
+    fCan.width = 264;
+    fCan.height = window.innerHeight;
+    if (state.tab === "core" && !$("app").hidden) drawStreamGraph();
   }
-  window.addEventListener("resize", () => {
-    initDots();
-    if (state.tab === "core" && !$("app").hidden) drawGraph();
-  });
-  initDots();
+  window.addEventListener("resize", resize);
+  resize();
 
-  function tickDots() {
-    ectx.clearRect(0, 0, emb.width, emb.height);
-    for (let i = 0; i < dots.length; i++) {
-      const a = dots[i];
-      a.x += a.vx;
-      a.y += a.vy;
-      if (a.x < 0 || a.x > emb.width) a.vx *= -1;
-      if (a.y < 0 || a.y > emb.height) a.vy *= -1;
-      ectx.beginPath();
-      ectx.arc(a.x, a.y, 1.4, 0, Math.PI * 2);
-      ectx.fillStyle = "rgba(85, 242, 210, 0.45)";
-      ectx.fill();
+  const paletteRgb = ["0, 245, 212", "59, 130, 246", "236, 72, 153", "255, 190, 11"];
+  const nodes = Array.from({ length: 44 }, (_, i) => ({
+    x: Math.random() * eCan.width,
+    y: Math.random() * eCan.height,
+    vx: (Math.random() - 0.5) * 0.5,
+    vy: (Math.random() - 0.5) * 0.5,
+    r: Math.random() * 2 + 0.9,
+    c: paletteRgb[i % paletteRgb.length]
+  }));
+
+  const rays = Array.from({ length: 34 }, (_, i) => ({
+    x: Math.random() * 264,
+    y: fCan.height + Math.random() * 140,
+    r: Math.random() * 24 + 10,
+    vy: -(Math.random() * 1.8 + 0.8),
+    life: Math.random(),
+    c: paletteRgb[i % paletteRgb.length]
+  }));
+
+  function loop() {
+    eCtx.clearRect(0, 0, eCan.width, eCan.height);
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < 0 || n.x > eCan.width) n.vx *= -1;
+      if (n.y < 0 || n.y > eCan.height) n.vy *= -1;
+
+      eCtx.beginPath();
+      eCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      eCtx.fillStyle = `rgba(${n.c}, 0.82)`;
+      eCtx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const m = nodes[j];
+        const dx = n.x - m.x, dy = n.y - m.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 115) {
+          eCtx.beginPath();
+          eCtx.moveTo(n.x, n.y);
+          eCtx.lineTo(m.x, m.y);
+          eCtx.strokeStyle = `rgba(236, 72, 153, ${(1 - dist / 115) * 0.16})`;
+          eCtx.lineWidth = 0.85;
+          eCtx.stroke();
+        }
+      }
     }
-    requestAnimationFrame(tickDots);
-  }
-  tickDots();
 
-  syncLiveBadge();
+    fCtx.clearRect(0, 0, fCan.width, fCan.height);
+    fCtx.globalCompositeOperation = "lighter";
+    for (const r of rays) {
+      r.y += r.vy;
+      r.x += Math.sin(r.y * 0.03) * 0.75;
+      r.life -= 0.006;
+      if (r.life <= 0 || r.y < fCan.height * 0.18) {
+        r.x = Math.random() * fCan.width;
+        r.y = fCan.height + 14;
+        r.life = 1;
+      }
+      const g = fCtx.createRadialGradient(r.x, r.y, 1, r.x, r.y, r.r);
+      g.addColorStop(0, `rgba(${r.c}, ${r.life * 0.34})`);
+      g.addColorStop(1, `rgba(${r.c}, 0)`);
+      fCtx.fillStyle = g;
+      fCtx.beginPath();
+      fCtx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+      fCtx.fill();
+    }
+    fCtx.globalCompositeOperation = "source-over";
+    requestAnimationFrame(loop);
+  }
+  loop();
+
   renderSubscriptionPage();
 })();
