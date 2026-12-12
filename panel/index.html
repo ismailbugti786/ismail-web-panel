@@ -3,74 +3,74 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <title>ISMAIL WEBPANEL — Command Deck</title>
+  <title>ISMAIL WEBPANEL — Full Command Deck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="embers"></canvas>
-  <div class="ambient-aurora"></div>
+  <div class="aurora-layer"></div>
 
-  <!-- Subscription Portal View (#sub/ssh/user or #sub/xray/name) -->
+  <!-- Subscription Portal View -->
   <section id="subView" class="sub-shell" hidden></section>
 
   <!-- Login View -->
   <section id="login" class="login-shell">
     <div class="login-card">
-      <div class="login-badge">
+      <div class="login-pill">
         <span class="pulse-dot"></span>
-        <span>ISMAIL WEBPANEL · SECURE ACCESS</span>
+        <span>ISMAIL WEBPANEL · FULL SUITE</span>
       </div>
-      <div class="login-brand">
-        <div class="brand-emblem live-ico spin-slow" data-i="core"></div>
+      <div class="login-head">
+        <div class="emblem-box live-ico spin-slow" data-i="core"></div>
         <div>
           <h1 class="login-title">ISMAIL WEBPANEL</h1>
-          <p class="login-sub">Multiplexed 80/443 Tunnel &amp; Reactor Deck</p>
+          <p class="login-sub">SSH · WS · SSL · Xray VLESS/VMess/Trojan</p>
         </div>
       </div>
 
       <form id="loginForm" class="login-form">
         <label class="field">
-          <span>OPERATOR USERNAME</span>
-          <input name="username" type="text" placeholder="e.g. ISMAIL BUGTI" autocomplete="username" />
+          <span>ADMIN USERNAME</span>
+          <input name="username" type="text" placeholder="Enter admin username" autocomplete="username" />
         </label>
         <label class="field">
-          <span>ACCESS KEY / PASSWORD</span>
-          <input name="password" type="password" placeholder="Enter access key" autocomplete="current-password" />
+          <span>PASSWORD</span>
+          <input name="password" type="password" placeholder="Enter password" autocomplete="current-password" />
         </label>
         <div id="loginErr" class="login-err"></div>
         <button type="submit" class="btn-prism full">
-          <span class="live-ico pulse" data-i="bolt"></span>
-          <span>Enter Command Deck</span>
+          <span class="live-ico bolt-live" data-i="bolt"></span>
+          <span>Unlock Command Deck</span>
         </button>
       </form>
     </div>
   </section>
 
-  <!-- Main Panel Shell -->
+  <!-- Main Dashboard -->
   <div id="app" class="app-shell" hidden>
     <div id="sbBackdrop" class="sb-backdrop" hidden></div>
 
     <aside id="sidebar" class="sidebar">
       <canvas id="sidebarFire"></canvas>
-      <div class="sb-inner">
-        <div class="sb-top">
+      <div class="sb-content">
+        <div class="sb-header">
           <div class="sb-brand">
-            <span class="sb-logo live-ico spin-slow" data-i="core"></span>
+            <span class="sb-emblem live-ico spin-slow" data-i="core"></span>
             <div>
-              <div class="sb-name">ISMAIL PANEL</div>
-              <div class="sb-tag">PRO · LIVE CORE</div>
+              <div class="sb-title">ISMAIL PANEL</div>
+              <div class="sb-badge">ALL MODULES LIVE</div>
             </div>
           </div>
-          <button id="sbClose" class="icon-btn live-ico" type="button" title="Close Menu" data-i="x"></button>
+          <button id="sbClose" class="icon-btn live-ico pulse" type="button" title="Close" data-i="x"></button>
         </div>
 
         <nav class="sb-nav">
           <button class="sb-item on" data-go="core" type="button">
             <span class="nav-ico live-ico pulse" data-nav-i="core"></span>
-            <span>Core Reactor</span>
+            <span>Core</span>
           </button>
           <button class="sb-item" data-go="tunnels" type="button">
             <span class="nav-ico live-ico wave" data-nav-i="ssh"></span>
@@ -82,15 +82,15 @@
           </button>
           <button class="sb-item" data-go="engine" type="button">
             <span class="nav-ico live-ico spin-slow" data-nav-i="engine"></span>
-            <span>Engine Daemons</span>
+            <span>Engine</span>
           </button>
           <button class="sb-item" data-go="telemetry" type="button">
             <span class="nav-ico live-ico pulse" data-nav-i="vps"></span>
-            <span>VPS Hardware</span>
+            <span>VPS Info</span>
           </button>
           <button class="sb-item" data-go="forge" type="button">
             <span class="nav-ico live-ico wave" data-nav-i="settings"></span>
-            <span>Panel Settings</span>
+            <span>Settings</span>
           </button>
           <button class="sb-item" data-go="admins" type="button">
             <span class="nav-ico live-ico float-y" data-nav-i="admins"></span>
@@ -98,54 +98,52 @@
           </button>
           <button class="sb-item" data-go="signals" type="button">
             <span class="nav-ico live-ico wave" data-nav-i="telegram"></span>
-            <span>Telegram Alerts</span>
+            <span>Telegram</span>
           </button>
           <button class="sb-item" data-go="audit" type="button">
             <span class="nav-ico live-ico pulse" data-nav-i="list"></span>
-            <span>Live Logs</span>
+            <span>List</span>
           </button>
         </nav>
 
-        <div class="sb-footer">
-          <div class="live-chip">
-            <span class="pulse-dot"></span>
-            <span>Telemetry Streaming · 2s</span>
-          </div>
+        <div class="sb-foot">
+          <span class="pulse-dot"></span>
+          <span>Live Sync Every 2s</span>
         </div>
       </div>
     </aside>
 
-    <div class="main-col">
+    <div class="main-wrap">
       <header class="topbar">
-        <div class="topbar-left">
-          <button id="btnMobMenu" class="icon-btn live-ico" type="button" title="Menu" data-i="menu"></button>
-          <div class="clock-pill">
+        <div class="tb-left">
+          <button id="btnMobMenu" class="icon-btn live-ico pulse" type="button" title="Menu" data-i="menu"></button>
+          <div class="clock-box">
             <span class="pulse-dot"></span>
             <span id="hudClock" class="mono">00:00:00</span>
           </div>
         </div>
 
-        <div class="topbar-right">
-          <button id="btnPalette" class="search-pill" type="button" title="Quick Jump (Ctrl+K)">
+        <div class="tb-right">
+          <button id="btnPalette" class="jump-btn" type="button" title="Command Palette (Ctrl+K)">
             <span class="live-ico pulse" data-i="search"></span>
             <span>Jump</span>
             <kbd>⌘K</kbd>
           </button>
-          <button id="btnMe" class="me-pill" type="button" title="Lock Session">
+          <button id="btnMe" class="me-btn" type="button" title="Lock Session">
             <span id="meAv" class="me-av">I</span>
             <span id="meName" class="me-name">ISMAIL</span>
           </button>
         </div>
       </header>
 
-      <main class="content">
+      <main class="page-container">
         <div id="bayHead" class="bay-head"></div>
         <div id="view" class="view-body"></div>
       </main>
     </div>
   </div>
 
-  <!-- Modal Sheet -->
+  <!-- Modal -->
   <div id="sheetWrap" class="sheet-wrap" hidden>
     <div id="sheet" class="sheet-card"></div>
   </div>
@@ -153,15 +151,15 @@
   <!-- Command Palette -->
   <div id="paletteWrap" class="palette-wrap" hidden>
     <div class="palette-card">
-      <div class="palette-top">
+      <div class="palette-search">
         <span class="live-ico pulse" data-i="search"></span>
-        <input id="paletteInput" type="text" placeholder="Type section name (core, ssh, xray, engine, settings)..." />
+        <input id="paletteInput" type="text" placeholder="Jump to tab (core, ssh, xray, engine, vps, settings, admins, telegram, list)..." />
       </div>
       <ul id="paletteList" class="palette-list"></ul>
     </div>
   </div>
 
-  <!-- Toast Container -->
+  <!-- Toasts -->
   <div id="toasts" class="toasts"></div>
 
   <script src="app.js"></script>
