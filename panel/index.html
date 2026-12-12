@@ -3,52 +3,36 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#05030e" />
-  <title>ISMAIL WEBPANEL · Live Command Deck</title>
-  <link rel="stylesheet" href="app.css?v=10.0" />
+  <meta name="theme-color" content="#070412" />
+  <title>ISMAIL WEBPANEL · Command Deck</title>
+  <link rel="stylesheet" href="app.css?v=11.0" />
 </head>
 <body>
   <canvas id="embers" aria-hidden="true"></canvas>
-  <div class="cyber-grid" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true"></div>
 
   <!-- ═════════════ SUBSCRIPTION VIEW (FOR USERS) ═════════════ -->
   <section id="subView" class="sub-page" hidden></section>
 
-  <!-- ═════════════ LIVE LOGIN DECK ═════════════ -->
+  <!-- ═════════════ LIVE STREAMING LOGIN ═════════════ -->
   <section id="login" class="login">
-    <form class="login-card live-login-card" id="loginForm" autocomplete="off">
-      <div class="live-login-top">
-        <span class="live-chip"><i class="pulse-dot"></i> LIVE NODE TELEMETRY</span>
-        <span class="mono live-clock-pill" id="loginClock">--:--:--</span>
+    <form class="login-card live-stream-login" id="loginForm" autocomplete="off">
+      <canvas id="loginStreamBg" class="login-stream-bg" aria-hidden="true"></canvas>
+
+      <div class="login-live-bar">
+        <span class="login-live-pill"><i class="live-dot"></i> LIVE STREAM ACTIVE</span>
+        <span class="mono tiny login-live-rate" id="loginStreamRate">↓ 1.52 KB/s · ↑ 4.56 KB/s</span>
       </div>
 
       <div class="login-logo">
-        <svg viewBox="0 0 64 64" class="flame-svg big"><use href="#prismLogo" /></svg>
+        <svg viewBox="0 0 64 64" class="flame-svg big"><use href="#flameLogo" /></svg>
         <span class="login-ring"></span>
-        <span class="login-ring-inner"></span>
+        <span class="login-pulse-ring"></span>
       </div>
 
-      <div class="owner-pill">OWNER · ISMAIL_BUGTI</div>
+      <div class="owner-pill">OWNER · iSMaiL_BuGTi</div>
       <h1 class="brand-xl"><span>ISMAIL</span> WEBPANEL</h1>
-      <p class="muted center tiny">Live VPS Tunnel Command &amp; Telemetry Deck</p>
-
-      <div class="live-login-strip" id="loginTelemetryStrip">
-        <div class="ll-box">
-          <span>CPU</span>
-          <strong id="llCpu">12%</strong>
-        </div>
-        <div class="ll-box">
-          <span>RAM</span>
-          <strong id="llMem">18%</strong>
-        </div>
-        <div class="ll-box">
-          <span>LINK</span>
-          <strong id="llNet">↑↓ LIVE</strong>
-        </div>
-      </div>
-
-      <canvas id="loginPulseCanvas" class="login-pulse-canvas" aria-hidden="true"></canvas>
+      <p class="muted center tiny">Command Deck · Live Telemetry</p>
 
       <label class="field">
         <span>USERNAME</span>
@@ -58,9 +42,9 @@
         <span>PASSWORD</span>
         <input name="password" type="password" autocomplete="new-password" required placeholder="Enter password" value="" />
       </label>
-      <button class="btn btn-flame wide" type="submit"><span>Launch Live Command Deck</span></button>
+      <button class="btn btn-flame wide" type="submit"><span>Enter Command Deck</span></button>
       <p class="login-err" id="loginErr"></p>
-      <p class="tiny dim center" id="loginFoot">live vps stream · encrypted session · v10.0</p>
+      <p class="tiny dim center" id="loginFoot">live stream · v11.0</p>
     </form>
   </section>
 
@@ -68,47 +52,20 @@
   <div id="app" class="app-shell" hidden>
     <div class="sb-backdrop" id="sbBackdrop" hidden></div>
 
-    <aside class="sidebar live-sidebar" id="sidebar" aria-label="Main Navigation">
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
       <canvas id="sidebarFire" class="sidebar-fire" aria-hidden="true"></canvas>
       <div class="sb-inner">
         <div class="sb-brand">
-          <svg viewBox="0 0 64 64" class="flame-svg"><use href="#prismLogo" /></svg>
-          <div class="brand-txt"><b>ISMAIL</b><small>LIVE DECK</small></div>
+          <svg viewBox="0 0 64 64" class="flame-svg"><use href="#flameLogo" /></svg>
+          <div class="brand-txt"><b>ISMAIL</b><small>WEBPANEL</small></div>
           <button class="icon-btn sm sb-close" id="sbClose" type="button" title="Close menu" data-i="x"></button>
         </div>
 
-        <div class="sb-live-box" id="sbLiveBox">
-          <div class="sb-live-row">
-            <span class="sb-live-tag"><i class="pulse-dot"></i> VPS LIVE</span>
-            <span class="mono tiny" id="sbClock">--:--:--</span>
-          </div>
-          <div class="sb-live-metrics">
-            <div class="sb-m-cell">
-              <small>CPU</small>
-              <b id="sbCpuVal">12%</b>
-            </div>
-            <div class="sb-m-cell">
-              <small>RAM</small>
-              <b id="sbMemVal">18%</b>
-            </div>
-            <div class="sb-m-cell">
-              <small>TRAFFIC</small>
-              <b id="sbRateVal">428 B/s</b>
-            </div>
-          </div>
-          <canvas id="sbMiniCanvas" class="sb-mini-canvas" aria-hidden="true"></canvas>
-          <div class="sb-live-foot">
-            <span id="sbSvcSummary">7/8 daemons</span>
-            <span class="mono" id="sbUsersSummary">0 users</span>
-          </div>
-        </div>
-
         <nav class="sb-nav" id="sbNav">
-          <button data-go="core" class="sb-item on"><i data-nav-i="core"></i><span>Core</span><em class="sb-badge" id="badgeCore">LIVE</em></button>
-          <button data-go="tunnels" class="sb-item"><i data-nav-i="ssh"></i><span>SSH Accounts</span><em class="sb-badge" id="badgeSsh">0</em></button>
-          <button data-go="xray" class="sb-item"><i data-nav-i="xray"></i><span>Xray Accounts</span><em class="sb-badge" id="badgeXray">0</em></button>
-          <button data-go="console" class="sb-item sb-pro-item"><i data-nav-i="terminal"></i><span>Live Console</span><em class="sb-badge pro">PRO</em></button>
-          <button data-go="engine" class="sb-item"><i data-nav-i="engine"></i><span>Engine</span><em class="sb-badge" id="badgeEngine">7/8</em></button>
+          <button data-go="core" class="sb-item on"><i data-nav-i="core"></i><span>Core</span></button>
+          <button data-go="tunnels" class="sb-item"><i data-nav-i="ssh"></i><span>SSH Accounts</span></button>
+          <button data-go="xray" class="sb-item"><i data-nav-i="xray"></i><span>Xray Accounts</span></button>
+          <button data-go="engine" class="sb-item"><i data-nav-i="engine"></i><span>Engine</span></button>
           <button data-go="telemetry" class="sb-item"><i data-nav-i="vps"></i><span>VPS Info</span></button>
           <button data-go="forge" class="sb-item"><i data-nav-i="settings"></i><span>Settings</span></button>
           <button data-go="admins" class="sb-item"><i data-nav-i="admins"></i><span>Admins</span></button>
@@ -118,7 +75,7 @@
 
         <div class="sb-foot">
           <span class="dot lit"></span>
-          <span class="mono tiny muted">iSMaiL_BuGTi · v10.0</span>
+          <span class="mono tiny muted">FLAME ENGINE v1.0</span>
         </div>
       </div>
     </aside>
@@ -128,15 +85,15 @@
         <div class="hud-left">
           <button class="icon-btn mob-menu" id="btnMobMenu" type="button" title="Menu" data-i="menu"></button>
           <div class="mob-brand">
-            <svg viewBox="0 0 64 64" class="flame-svg"><use href="#prismLogo" /></svg>
-            <div class="brand-txt"><b>ISMAIL</b><small>LIVE DECK</small></div>
+            <svg viewBox="0 0 64 64" class="flame-svg"><use href="#flameLogo" /></svg>
+            <div class="brand-txt"><b>ISMAIL</b><small>WEBPANEL</small></div>
           </div>
         </div>
 
         <div class="hud-spacer"></div>
 
         <div class="hud-right">
-          <span class="hud-live-pill"><i class="pulse-dot"></i><span class="hud-clock mono" id="hudClock">--:--:--</span></span>
+          <span class="hud-clock mono" id="hudClock">--:--:--</span>
           <button class="icon-btn" id="btnPalette" title="Command palette (Ctrl+K)" data-i="search"></button>
           <button class="me" id="btnMe" title="Lock Session">
             <span class="me-av" id="meAv">A</span>
@@ -160,7 +117,7 @@
     <div class="palette">
       <div class="palette-in">
         <i data-i="search"></i>
-        <input id="paletteInput" placeholder="Type a command… (ssh, xray, console, settings, logs…)" autocomplete="off" />
+        <input id="paletteInput" placeholder="Type a command…" autocomplete="off" />
       </div>
       <ul id="paletteList"></ul>
     </div>
@@ -168,22 +125,20 @@
 
   <div class="toasts" id="toasts"></div>
 
-  <!-- SVG Vibrant Prismatic Logo -->
+  <!-- SVG Flame Logo -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
-      <linearGradient id="gPrism" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#00f5d4" />
-        <stop offset="33%" stop-color="#3b82f6" />
-        <stop offset="66%" stop-color="#d946ef" />
+      <linearGradient id="gFlame" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ff2a85" />
+        <stop offset="50%" stop-color="#ff6b00" />
         <stop offset="100%" stop-color="#ffbe0b" />
       </linearGradient>
-      <symbol id="prismLogo" viewBox="0 0 64 64">
-        <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="rgba(217,70,239,0.18)" stroke="url(#gPrism)" stroke-width="3.2" stroke-linejoin="round" />
-        <path d="M35 16L21 34h8l-3 14 15-18h-8l4-14z" fill="url(#gPrism)" />
+      <symbol id="flameLogo" viewBox="0 0 64 64">
+        <path d="M34 6c2 10-5 15-5 22 0 4 3 6 6 6 5 0 9-5 8-12 6 4 11 11 11 20 0 11-9 19-21 19S11 53 11 41c0-13 9-22 23-35z" fill="url(#gFlame)" />
       </symbol>
     </defs>
   </svg>
 
-  <script src="app.js?v=10.0"></script>
+  <script src="app.js?v=11.0"></script>
 </body>
 </html>
