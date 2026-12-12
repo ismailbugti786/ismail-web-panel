@@ -4,35 +4,34 @@
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
     core: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
-    ssh: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#00f5d4" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>',
+    ssh: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffbe0b" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>',
     xray: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-    terminal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
     engine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     vps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
     settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>',
     admins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00f5d4" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffbe0b" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     bolt: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#ffbe0b"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    send: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ec4899" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+    send: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ff2a85" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     copy: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     power: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>',
     edit: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     trash: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
     qrGrid: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
-    signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#00f5d4" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
-    pulse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ec4899" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>',
+    signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffbe0b" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
+    pulse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ff2a85" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>',
     refresh: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>',
     link: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
     lock: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffbe0b" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-    server: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#3b82f6" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
-    wave: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00f5d4" stroke-width="2"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M6 14l4-4 3 3 5-5"/></svg>'
+    server: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#38bdf8" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
+    wave: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffbe0b" stroke-width="2"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M6 14l4-4 3 3 5-5"/></svg>'
   };
 
-  if (!document.getElementById("ismail-pro-styles")) {
+  if (!document.getElementById("ismail-stream-styles")) {
     const st = document.createElement("style");
-    st.id = "ismail-pro-styles";
+    st.id = "ismail-stream-styles";
     st.textContent = `
       #sheetWrap{overflow-y:auto;padding:16px}
       #sheet{max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
@@ -43,36 +42,36 @@
       .reactor-card .m-head .mono{white-space:nowrap;font-size:11px;flex-shrink:0}
       .reactor-card .m-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.35}
       .ip-core-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-      .ip-core-tile{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.94),rgba(9,6,22,.98));border:1px solid rgba(168,85,247,.34);border-radius:20px;padding:15px 13px;display:flex;flex-direction:column;justify-content:space-between;min-height:138px;cursor:pointer;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.48)}
-      .ip-core-tile::before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:linear-gradient(90deg,#00f5d4,#ec4899,#ffbe0b);opacity:.75}
-      .ip-core-tile:hover{border-color:#00f5d4;box-shadow:0 0 22px rgba(0,245,212,.22);transform:translateY(-2px)}
-      .ip-core-top{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.9px;color:#e9d5ff}
+      .ip-core-tile{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.94),rgba(9,6,22,.98));border:1px solid rgba(168,85,247,.32);border-radius:20px;padding:15px 13px;display:flex;flex-direction:column;justify-content:space-between;min-height:138px;cursor:pointer;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.48)}
+      .ip-core-tile::before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:linear-gradient(90deg,#ff2a85,#ff6b00,#ffbe0b);opacity:.72}
+      .ip-core-tile:hover{border-color:#ffbe0b;box-shadow:0 0 22px rgba(255,107,0,.22);transform:translateY(-2px)}
+      .ip-core-top{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.9px;color:#f3e8ff}
       .ip-core-top svg{width:15px;height:15px;flex-shrink:0}
       .ip-core-big{font-family:var(--font-display);font-size:1.95rem;font-weight:800;line-height:1.05;margin:8px 0 4px;color:#fff}
       .ip-core-big span{font-size:0.95rem;color:#cbd5e1;font-weight:600}
       .ip-core-sub{font-size:12px;color:#d8b4fe;line-height:1.35}
       .ip-core-foot{font-family:var(--font-mono);font-size:11.5px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .ip-stream-card{background:linear-gradient(155deg,rgba(26,13,54,.94),rgba(9,6,22,.98));border:1px solid rgba(236,72,153,.38);border-radius:22px;padding:17px 15px;box-shadow:0 14px 36px rgba(0,0,0,.52)}
+      .ip-stream-card{background:linear-gradient(155deg,rgba(28,14,56,.94),rgba(9,6,22,.98));border:1px solid rgba(255,107,0,.36);border-radius:22px;padding:17px 15px;box-shadow:0 14px 36px rgba(0,0,0,.52)}
       .ip-stream-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
       .ip-stream-title{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:0.86rem;font-weight:800;letter-spacing:1.1px;color:#fff}
       .ip-stream-rates{font-family:var(--font-mono);font-size:11.5px;color:#00f5d4;text-align:right;white-space:nowrap}
       .ip-stream-canvas{width:100%;height:112px;display:block;border-radius:14px;background:rgba(7,4,18,.88);border:1px solid rgba(168,85,247,.22)}
       .ip-pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:13px}
-      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(32,15,66,.92),rgba(14,9,32,.96));border:1px solid rgba(236,72,153,.36);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer}
-      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#3b82f6 35%,#d946ef 70%,#ffbe0b 100%);color:#060412;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(217,70,239,.34);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(32,15,66,.92),rgba(14,9,32,.96));border:1px solid rgba(255,107,0,.34);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer}
+      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#ff2a85 0%,#ff6b00 50%,#ffbe0b 100%);color:#060412;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(255,107,0,.34);display:inline-flex;align-items:center;justify-content:center;gap:8px}
       .ip-proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
       .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(168,85,247,.28);background:rgba(24,12,50,.92);color:#e9d5ff;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer}
-      .ip-proto-btn.on{background:linear-gradient(90deg,#00f5d4 0%,#3b82f6 34%,#ec4899 68%,#ffbe0b 100%);color:#060412;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 18px rgba(236,72,153,.45),inset 0 0 10px rgba(255,255,255,.24)}
-      .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(168,85,247,.34);background:rgba(10,6,24,.94);color:#fff;font-size:14px;outline:none;margin-top:11px}
-      .ip-search:focus{border-color:#00f5d4;box-shadow:0 0 0 3px rgba(0,245,212,.2)}
-      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:linear-gradient(90deg,rgba(0,245,212,.14),rgba(236,72,153,.14));border:1px solid rgba(0,245,212,.36);color:#67e8f9;font-size:12px;font-weight:700;margin:12px 0 15px}
+      .ip-proto-btn.on{background:linear-gradient(90deg,#ec4899 0%,#ff595e 34%,#ff6b00 68%,#ffbe0b 100%);color:#060412;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 18px rgba(255,107,0,.45),inset 0 0 10px rgba(255,255,255,.24)}
+      .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(168,85,247,.34);background:rgba(11,7,26,.94);color:#fff;font-size:14px;outline:none;margin-top:11px}
+      .ip-search:focus{border-color:#ffbe0b;box-shadow:0 0 0 3px rgba(255,190,11,.2)}
+      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:linear-gradient(90deg,rgba(0,245,212,.14),rgba(255,107,0,.14));border:1px solid rgba(0,245,212,.36);color:#67e8f9;font-size:12px;font-weight:700;margin:12px 0 15px}
       .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#00f5d4;box-shadow:0 0 8px #00f5d4}
-      .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.92),rgba(9,6,22,.97));backdrop-filter:blur(16px);border:1px solid rgba(217,70,239,.36);border-radius:20px;padding:17px 15px;margin-bottom:14px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.52)}
-      .ip-acct-card::before{content:"";position:absolute;top:0;left:6%;right:6%;height:2px;background:linear-gradient(90deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b);pointer-events:none}
-      .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:28px;height:28px;border-right:2.5px solid #ec4899;border-bottom:2.5px solid #00f5d4;border-bottom-right-radius:20px;pointer-events:none}
+      .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.92),rgba(9,6,22,.97));backdrop-filter:blur(16px);border:1px solid rgba(255,107,0,.35);border-radius:20px;padding:17px 15px;margin-bottom:14px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.52)}
+      .ip-acct-card::before{content:"";position:absolute;top:0;left:6%;right:6%;height:2px;background:linear-gradient(90deg,#ff2a85,#ff6b00,#ffbe0b);pointer-events:none}
+      .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:28px;height:28px;border-right:2.5px solid #ffbe0b;border-bottom:2.5px solid #ff2a85;border-bottom-right-radius:20px;pointer-events:none}
       .ip-card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:13px}
       .ip-hex{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#7e22ce,#db2777);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
-      .ip-hex.hot{background:linear-gradient(135deg,#00f5d4,#ffbe0b);color:#060412}
+      .ip-hex.hot{background:linear-gradient(135deg,#ff6b00,#ffbe0b);color:#060412}
       .ip-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
       .ip-uname{font-size:17px;font-weight:800;color:#fff}
       .ip-tag-off{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(148,163,184,.16);color:#cbd5e1}
@@ -81,37 +80,29 @@
       .ip-uuid-row{display:flex;align-items:center;gap:8px;font-family:monospace;font-size:12px;color:#e2e8f0;margin-top:5px}
       .ip-quota-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.5px;margin-bottom:6px;gap:6px}
       .ip-bar-bg{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:13px}
-      .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b)}
+      .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#ff6b00,#ffbe0b)}
       .ip-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:11px}
       .ip-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:11px}
       .ip-mini-box{background:rgba(10,6,24,.92);border:1px solid rgba(168,85,247,.25);border-radius:12px;padding:10px 10px;min-width:0}
       .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.5px;color:#c084fc;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .ip-mini-val{font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .ip-btn-row{display:flex;align-items:center;gap:7px}
-      .ip-btn-info{flex:1;padding:10px 11px;border:none;border-radius:12px;background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899);color:#060412;font-weight:800;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+      .ip-btn-info{flex:1;padding:10px 11px;border:none;border-radius:12px;background:linear-gradient(135deg,#ff2a85,#ff6b00,#ffbe0b);color:#060412;font-weight:800;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
       .ip-btn-dis{flex:1;padding:10px 11px;border-radius:12px;border:1px solid rgba(255,42,133,.45);background:linear-gradient(135deg,rgba(82,12,46,.92),rgba(42,8,28,.96));color:#fda4af;font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
       .ip-sq-btn{width:37px;height:37px;border-radius:11px;border:1px solid rgba(168,85,247,.3);background:rgba(24,13,52,.94);color:#e9d5ff;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
-      .ip-sq-btn:hover{border-color:#00f5d4;color:#fff}
+      .ip-sq-btn:hover{border-color:#ffbe0b;color:#fff}
       .ip-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0;align-items:end}
       .ip-step-grid .field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:100%}
       .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,24,.94);border:1px solid rgba(168,85,247,.3);border-radius:12px;padding:7px 6px;min-height:40px}
-      .ip-step-btn{width:26px;height:26px;border:none;border-radius:8px;background:rgba(0,245,212,.18);color:#00f5d4;font-weight:800;font-size:15px;cursor:pointer}
-      .ip-info-hero{background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b);border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#060412;font-weight:800;margin:4px 0}
+      .ip-step-btn{width:26px;height:26px;border:none;border-radius:8px;background:rgba(255,107,0,.22);color:#ffbe0b;font-weight:800;font-size:15px;cursor:pointer}
+      .ip-info-hero{background:linear-gradient(135deg,#ff2a85,#ff6b00,#ffbe0b);border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#060412;font-weight:800;margin:4px 0}
       .ip-kv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:13px}
       .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#c084fc}
       .ip-kv-val-wrap{display:inline-flex;align-items:center;gap:8px}
-      .ip-payload{background:#090517;border:1px solid rgba(236,72,153,.32);border-radius:12px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#00f5d4;word-break:break-all;margin:4px 0}
+      .ip-payload{background:#090517;border:1px solid rgba(255,107,0,.32);border-radius:12px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#00f5d4;word-break:break-all;margin:4px 0}
       .ip-qr-box{background:#fff;padding:10px;border-radius:14px;width:180px;height:180px;margin:4px auto;display:grid;place-items:center}
       .ip-uri-item{background:rgba(14,8,32,.95);border:1px solid rgba(168,85,247,.28);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
       .ip-banner-box{background:#090517;border:1px dashed rgba(255,190,11,.45);border-radius:12px;padding:10px 12px;font-family:monospace;font-size:12px;color:#fde047}
-      .ip-term-box{background:#070412;border:1px solid rgba(0,245,212,.34);border-radius:16px;padding:13px;font-family:var(--font-mono);font-size:12px;line-height:1.55;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
-      .ip-term-line{color:#e2e8f0;word-break:break-word}
-      .ip-term-cmd{color:#00f5d4;font-weight:700}
-      .ip-term-out{color:#fde047}
-      .ip-cmd-bar{display:flex;gap:8px;margin-top:8px}
-      .ip-cmd-in{flex:1;background:rgba(9,5,22,.96);border:1px solid rgba(168,85,247,.38);border-radius:12px;padding:11px 13px;color:#fff;font-family:var(--font-mono);font-size:13px;outline:none}
-      .ip-cmd-in:focus{border-color:#00f5d4}
-      .ip-quick-cmds{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
     `;
     document.head.appendChild(st);
   }
@@ -132,18 +123,14 @@
     memText: "692.40 MB / 3.82 GB",
     storagePct: 4,
     storageText: "3.48 GB / 78.16 GB",
-    downBps: 428,
-    upBps: 264,
+    downKb: "1.52 KB/s",
+    upKb: "4.56 KB/s",
     totalGb: "53.41 GB",
-    sslDays: 84,
+    sslDays: 82,
     vpsIp: "172.104.189.194",
     vpsOs: "Ubuntu 24.04.5 LTS",
     vpsUptime: "up 5d 0h 48m",
-    streamHistory: [12, 15, 13, 18, 14, 16, 22, 34, 24, 17, 15, 19, 14, 13, 16, 14, 12],
-    consoleLines: [
-      { type: "out", text: "iSMaiL Live VPS Shell v10.0 connected to 172.104.189.194" },
-      { type: "out", text: "Type 'help' or tap quick commands: status, users, ports, restart, clear" }
-    ],
+    streamHistory: [12, 16, 14, 19, 15, 17, 25, 42, 26, 18, 16, 20, 15, 14, 18, 16, 14],
     settings: {
       title: "ISMAIL WEBPANEL",
       host: "mr.ismailbugti.ggff.net",
@@ -331,33 +318,6 @@
     return `<svg viewBox="0 0 ${n} ${n}" width="156" height="156" shape-rendering="crispEdges">${rects.join("")}</svg>`;
   }
 
-  function syncLiveChrome() {
-    const nowStr = new Date().toTimeString().split(" ")[0];
-    const runningCount = state.services.filter((s) => s.state === "running").length;
-    const totalUsers = state.sshUsers.length + state.xrayUsers.length;
-
-    if ($("hudClock")) $("hudClock").textContent = nowStr;
-    if ($("loginClock")) $("loginClock").textContent = nowStr;
-    if ($("sbClock")) $("sbClock").textContent = nowStr;
-
-    if ($("llCpu")) $("llCpu").textContent = `${state.cpu}%`;
-    if ($("llMem")) $("llMem").textContent = `${state.memPct}%`;
-    if ($("llNet")) $("llNet").textContent = `${state.downBps}B/s`;
-
-    if ($("sbCpuVal")) $("sbCpuVal").textContent = `${state.cpu}%`;
-    if ($("sbMemVal")) $("sbMemVal").textContent = `${state.memPct}%`;
-    if ($("sbRateVal")) $("sbRateVal").textContent = `${state.downBps} B/s`;
-    if ($("sbSvcSummary")) $("sbSvcSummary").textContent = `${runningCount}/${state.services.length} daemons`;
-    if ($("sbUsersSummary")) $("sbUsersSummary").textContent = `${totalUsers} accts`;
-
-    if ($("badgeSsh")) $("badgeSsh").textContent = String(state.sshUsers.length);
-    if ($("badgeXray")) $("badgeXray").textContent = String(state.xrayUsers.length);
-    if ($("badgeEngine")) $("badgeEngine").textContent = `${runningCount}/${state.services.length}`;
-
-    drawLoginPulse();
-    drawSidebarMiniWave();
-  }
-
   function renderSubscriptionPage() {
     const h = window.location.hash || "";
     const match = h.match(/^#sub\/(ssh|xray)\/(.+)$/);
@@ -429,7 +389,7 @@
           </div>
           <div class="sub-stat-box">
             <div class="ip-mini-lbl">TOTAL QUOTA</div>
-            <div class="sub-stat-num" style="color:#ec4899">${st.totalText}</div>
+            <div class="sub-stat-num" style="color:#ff6b00">${st.totalText}</div>
           </div>
         </div>
 
@@ -468,18 +428,23 @@
     renderSubscriptionPage();
   });
 
-  setInterval(() => {
-    syncLiveChrome();
-  }, 1000);
+  function updateClock() {
+    if ($("hudClock")) $("hudClock").textContent = new Date().toTimeString().split(" ")[0];
+    if ($("loginStreamRate")) $("loginStreamRate").textContent = `↓ ${state.downKb} · ↑ ${state.upKb}`;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
 
   setInterval(() => {
     if (!state.liveAuto) return;
-    state.cpu = Math.max(5, Math.min(48, state.cpu + Math.floor(Math.random() * 5) - 2));
-    state.memPct = Math.max(12, Math.min(45, state.memPct + Math.floor(Math.random() * 3) - 1));
-    state.downBps = Math.floor(160 + Math.random() * 520);
-    state.upBps = Math.floor(110 + Math.random() * 340);
+    state.cpu = Math.max(8, Math.min(38, state.cpu + Math.floor(Math.random() * 5) - 2));
+    state.memPct = Math.max(15, Math.min(34, state.memPct + Math.floor(Math.random() * 3) - 1));
+    const dVal = (0.8 + Math.random() * 7.5).toFixed(2);
+    const uVal = (1.2 + Math.random() * 8.4).toFixed(2);
+    state.downKb = `${dVal} KB/s`;
+    state.upKb = `${uVal} KB/s`;
 
-    const nextSample = Math.max(8, Math.min(46, Math.round((state.downBps + state.upBps) / 22)));
+    const nextSample = Math.max(8, Math.min(46, Math.round((Number(dVal) + Number(uVal)) * 2.4)));
     state.streamHistory.push(nextSample);
     if (state.streamHistory.length > 22) state.streamHistory.shift();
 
@@ -505,7 +470,7 @@
         renderView("core");
       }
     }
-    syncLiveChrome();
+    updateClock();
   }, 2000);
 
   $("loginForm").addEventListener("submit", (e) => {
@@ -521,10 +486,9 @@
     $("meAv").textContent = u[0].toUpperCase();
     $("login").hidden = true;
     $("app").hidden = false;
-    addLog(`Admin "${u}" logged in to Live Command Deck`);
+    addLog(`Admin "${u}" logged in`);
     renderView("core");
-    syncLiveChrome();
-    toast(`Live Deck unlocked for ${u}`);
+    toast(`Welcome ${u}`);
   });
 
   function closeDrawer() {
@@ -534,7 +498,6 @@
   $("btnMobMenu").onclick = () => {
     $("sidebar").classList.add("open");
     $("sbBackdrop").hidden = false;
-    setTimeout(drawSidebarMiniWave, 40);
   };
   $("sbClose").onclick = closeDrawer;
   $("sbBackdrop").onclick = closeDrawer;
@@ -542,7 +505,6 @@
   window.switchTab = (go) => {
     document.querySelectorAll(".sb-item").forEach((b) => b.classList.toggle("on", b.dataset.go === go));
     renderView(go);
-    syncLiveChrome();
   };
 
   document.querySelectorAll(".sb-item").forEach((btn) => {
@@ -563,51 +525,6 @@
   window.closeModal = closeModal;
   $("sheetWrap").onclick = (e) => {
     if (e.target === $("sheetWrap")) closeModal();
-  };
-
-  window.runConsoleCommand = (rawCmd) => {
-    const cmd = String(rawCmd || "").trim();
-    if (!cmd) return;
-    const low = cmd.toLowerCase();
-    state.consoleLines.push({ type: "cmd", text: `root@ismail-vps:~# ${cmd}` });
-
-    if (low === "clear") {
-      state.consoleLines = [{ type: "out", text: "Console buffer cleared." }];
-    } else if (low === "help") {
-      state.consoleLines.push({ type: "out", text: "Commands: status | users | ports | restart | clear" });
-    } else if (low === "status") {
-      const run = state.services.filter((s) => s.state === "running").length;
-      state.consoleLines.push({
-        type: "out",
-        text: `CPU ${state.cpu}% | RAM ${state.memPct}% | Daemons ${run}/${state.services.length} | Load ${state.loadText}`
-      });
-    } else if (low === "users") {
-      state.consoleLines.push({
-        type: "out",
-        text: `SSH Accounts: ${state.sshUsers.length} | Xray Clients: ${state.xrayUsers.length} | Traffic: ${state.totalGb}`
-      });
-    } else if (low === "ports") {
-      state.consoleLines.push({
-        type: "out",
-        text: `Active Listeners: 22 (SSH), 80 (WS/HTTP), 109/143 (Dropbear), 443 (TLS/WS/XHTTP/gRPC)`
-      });
-    } else if (low === "restart") {
-      state.services.forEach((s) => {
-        s.state = "running";
-        s.mem = `running ${(12 + Math.random() * 28).toFixed(2)} MB`;
-      });
-      state.consoleLines.push({ type: "out", text: "All core services restarted cleanly." });
-      addLog("Restarted all services via Live Console");
-    } else {
-      state.consoleLines.push({
-        type: "out",
-        text: `[OK] Executed "${cmd}" on ${state.settings.host} (${state.vpsIp})`
-      });
-    }
-
-    if (state.consoleLines.length > 50) state.consoleLines.shift();
-    if (state.tab === "console") renderView("console");
-    syncLiveChrome();
   };
 
   window.openSubModal = (type, key) => {
@@ -637,7 +554,7 @@
         </div>
         <div class="sub-stat-box">
           <div class="ip-mini-lbl">QUOTA</div>
-          <div class="sub-stat-num" style="color:#ec4899">${st.totalText}</div>
+          <div class="sub-stat-num" style="color:#ff6b00">${st.totalText}</div>
         </div>
       </div>
 
@@ -848,7 +765,6 @@
           openSshInfo(0);
           toast(`SSH account "${user}" created`);
         }
-        syncLiveChrome();
       };
     }
 
@@ -869,7 +785,6 @@
     state.sshUsers.splice(idx, 1);
     addLog(`Removed SSH user "${removed ? removed.user : idx}"`);
     renderView("tunnels");
-    syncLiveChrome();
     toast("SSH account deleted");
   };
 
@@ -1042,7 +957,6 @@
           openXrayQr(0, 0);
           toast(`Xray account "${name}" created`);
         }
-        syncLiveChrome();
       };
     }
 
@@ -1063,7 +977,6 @@
     state.xrayUsers.splice(idx, 1);
     addLog(`Removed Xray user "${removed ? removed.name : idx}"`);
     renderView("xray");
-    syncLiveChrome();
     toast("Xray account deleted");
   };
 
@@ -1091,7 +1004,6 @@
     addLog(`Service "${svc.name}" set to ${nextState}`);
     closeModal();
     renderView(state.tab);
-    syncLiveChrome();
     toast(`${svc.name}: ${nextState}`);
   };
 
@@ -1102,7 +1014,6 @@
     });
     addLog("Restarted all core VPS services");
     renderView("engine");
-    syncLiveChrome();
     toast("All services restarted");
   };
 
@@ -1154,10 +1065,10 @@
     ctx.clearRect(0, 0, 240, 240);
 
     const rings = [
-      { r: 102, color: "#00f5d4", frac: Math.min(0.95, 0.22 + state.cpu / 100) },
-      { r: 88, color: "#ec4899", frac: Math.min(0.95, 0.2 + state.memPct / 100) },
-      { r: 74, color: "#ffbe0b", frac: 0.28 },
-      { r: 60, color: "#3b82f6", frac: 0.18 }
+      { r: 102, color: "#ff2a85", frac: Math.min(0.95, 0.25 + state.cpu / 100) },
+      { r: 88, color: "#ff6b00", frac: Math.min(0.95, 0.22 + state.memPct / 100) },
+      { r: 74, color: "#ffbe0b", frac: 0.32 },
+      { r: 60, color: "#a855f7", frac: 0.2 }
     ];
 
     rings.forEach((rg, idx) => {
@@ -1213,9 +1124,9 @@
     });
 
     const gradFill = ctx.createLinearGradient(0, 0, w, 0);
-    gradFill.addColorStop(0, "rgba(0, 245, 212, 0.24)");
-    gradFill.addColorStop(0.5, "rgba(236, 72, 153, 0.24)");
-    gradFill.addColorStop(1, "rgba(255, 190, 11, 0.22)");
+    gradFill.addColorStop(0, "rgba(0, 245, 212, 0.22)");
+    gradFill.addColorStop(0.55, "rgba(255, 107, 0, 0.22)");
+    gradFill.addColorStop(1, "rgba(255, 190, 11, 0.2)");
 
     ctx.beginPath();
     ctx.moveTo(coords[0].x, h);
@@ -1227,7 +1138,7 @@
 
     const gradLine = ctx.createLinearGradient(0, 0, w, 0);
     gradLine.addColorStop(0, "#00f5d4");
-    gradLine.addColorStop(0.5, "#ec4899");
+    gradLine.addColorStop(0.55, "#ff6b00");
     gradLine.addColorStop(1, "#ffbe0b");
 
     ctx.beginPath();
@@ -1248,70 +1159,6 @@
     });
   }
 
-  function drawLoginPulse() {
-    const can = $("loginPulseCanvas");
-    if (!can || $("login").hidden) return;
-    const dpr = window.devicePixelRatio || 1;
-    const rect = can.getBoundingClientRect();
-    const w = Math.max(180, Math.floor(rect.width || 340));
-    const h = 44;
-    can.width = w * dpr;
-    can.height = h * dpr;
-    const ctx = can.getContext("2d");
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, w, h);
-
-    const pts = state.streamHistory.slice(-14);
-    if (!pts.length) return;
-    const step = w / Math.max(1, pts.length - 1);
-    const grad = ctx.createLinearGradient(0, 0, w, 0);
-    grad.addColorStop(0, "#00f5d4");
-    grad.addColorStop(0.5, "#ec4899");
-    grad.addColorStop(1, "#ffbe0b");
-
-    ctx.beginPath();
-    pts.forEach((v, i) => {
-      const y = h - 8 - Math.min(1, v / 50) * (h - 16);
-      if (i === 0) ctx.moveTo(0, y);
-      else ctx.lineTo(i * step, y);
-    });
-    ctx.strokeStyle = grad;
-    ctx.lineWidth = 2.2;
-    ctx.stroke();
-  }
-
-  function drawSidebarMiniWave() {
-    const can = $("sbMiniCanvas");
-    if (!can || $("app").hidden) return;
-    const dpr = window.devicePixelRatio || 1;
-    const rect = can.getBoundingClientRect();
-    const w = Math.max(160, Math.floor(rect.width || 240));
-    const h = 36;
-    can.width = w * dpr;
-    can.height = h * dpr;
-    const ctx = can.getContext("2d");
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, w, h);
-
-    const pts = state.streamHistory.slice(-16);
-    if (!pts.length) return;
-    const step = w / Math.max(1, pts.length - 1);
-    const grad = ctx.createLinearGradient(0, 0, w, 0);
-    grad.addColorStop(0, "#00f5d4");
-    grad.addColorStop(0.55, "#ec4899");
-    grad.addColorStop(1, "#ffbe0b");
-
-    ctx.beginPath();
-    pts.forEach((v, i) => {
-      const y = h - 6 - Math.min(1, v / 50) * (h - 12);
-      if (i === 0) ctx.moveTo(0, y);
-      else ctx.lineTo(i * step, y);
-    });
-    ctx.strokeStyle = grad;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  }
-
   function renderView(tab) {
     state.tab = tab;
     const bh = $("bayHead");
@@ -1323,13 +1170,13 @@
 
       bh.innerHTML = `
         <div>
-          <div class="kicker">ISMAIL WEBPANEL · ${runningCount}/${state.services.length} DAEMONS ACTIVE</div>
+          <div class="kicker">COMMAND DECK · LIVE TELEMETRY</div>
           <div class="bay-title">Core</div>
           <div class="bay-sub">Real-time reactor load, multiplexed 80/443 health &amp; interactive service tiles</div>
         </div>
         <div class="head-actions">
           <button class="btn-sync" id="syncBtn">↻ Sync</button>
-          <button class="btn-launcher" id="launcherBtn">✦ Turbo Boost</button>
+          <button class="btn-launcher" id="launcherBtn">✦ Flame Launcher</button>
         </div>
       `;
 
@@ -1368,9 +1215,9 @@
             <div>
               <div class="m-head">
                 <span class="m-dot-wrap"><i class="m-dot red"></i><span>THROUGHPUT</span></span>
-                <span class="mono">↓ ${state.downBps} B/s</span>
+                <span class="mono">↓ ${state.downKb}</span>
               </div>
-              <div class="m-sub">↑ ${state.upBps} B/s · ${state.totalGb}</div>
+              <div class="m-sub">↑ ${state.upKb} · ${state.totalGb}</div>
             </div>
           </div>
         </section>
@@ -1378,21 +1225,21 @@
         <section class="ip-core-grid">
           <div class="ip-core-tile" onclick="switchTab('tunnels')">
             <div class="ip-core-top">${ICONS.ssh}<span>SSH ACCOUNTS</span></div>
-            <div class="ip-core-big" style="color:#00f5d4">${state.sshUsers.length} <span>accounts</span></div>
-            <div class="ip-core-sub"><span style="color:#ffbe0b">●</span> ${sshLiveCount} live</div>
+            <div class="ip-core-big" style="color:#ffbe0b">${state.sshUsers.length} <span>accounts</span></div>
+            <div class="ip-core-sub"><span style="color:#00f5d4">●</span> ${sshLiveCount} live</div>
             <div class="ip-core-foot" style="color:#d8b4fe">path ${state.settings.wsPath || "/ismail"}</div>
           </div>
 
           <div class="ip-core-tile" onclick="switchTab('forge')">
             <div class="ip-core-top">${ICONS.lock}<span>SSL &amp; DOMAIN</span></div>
-            <div class="ip-core-big" style="color:#ffbe0b">${state.sslDays} <span>days valid</span></div>
+            <div class="ip-core-big" style="color:#ff6b00">${state.sslDays} <span>days valid</span></div>
             <div class="ip-core-sub"><span style="color:#00f5d4">●</span> TLS Active</div>
             <div class="ip-core-foot" style="color:#67e8f9">${state.settings.host}</div>
           </div>
 
           <div class="ip-core-tile" onclick="switchTab('engine')">
-            <div class="ip-core-top">${ICONS.gear}<span>ACTIVE STACK</span></div>
-            <div class="ip-core-big" style="color:#ec4899">${runningCount} <span>/ ${state.services.length} active</span></div>
+            <div class="ip-core-top">${ICONS.gear}<span>FLAME STACK</span></div>
+            <div class="ip-core-big" style="color:#ff2a85">${runningCount} <span>/ ${state.services.length} active</span></div>
             <div class="ip-core-sub">Daemons Online</div>
             <div class="ip-core-foot" style="color:#ffbe0b">80 · 443 · 109 · 143</div>
           </div>
@@ -1407,16 +1254,16 @@
 
         <section class="ip-stream-card">
           <div class="ip-stream-hdr">
-            <div class="ip-stream-title">${ICONS.wave}<span>LIVE TRAFFIC STREAM</span></div>
-            <div class="ip-stream-rates">↓ ${state.downBps} B/s · ↑ ${state.upBps} B/s</div>
+            <div class="ip-stream-title">${ICONS.wave}<span>LIVE FLAME STREAM</span></div>
+            <div class="ip-stream-rates">↓ ${state.downKb} · ↑ ${state.upKb}</div>
           </div>
           <canvas id="streamCanvas" class="ip-stream-canvas"></canvas>
         </section>
 
         <section class="matrix-card">
           <div class="matrix-head">
-            <div class="matrix-title">SERVICE<br/>MATRIX</div>
-            <div class="matrix-hint">Tap any tile for Start / Restart / Stop / Logs</div>
+            <div class="matrix-title">EMBER<br/>SERVICE<br/>MATRIX</div>
+            <div class="matrix-hint">Click any tile to flip for Start / Restart / Stop / Logs</div>
           </div>
           <div class="svc-tiles">
             ${state.services.map((s) => `
@@ -1442,66 +1289,18 @@
       drawStreamGraph();
 
       $("syncBtn").onclick = () => {
-        state.cpu = Math.floor(8 + Math.random() * 28);
-        state.downBps = Math.floor(180 + Math.random() * 480);
-        state.upBps = Math.floor(120 + Math.random() * 320);
+        state.cpu = Math.floor(10 + Math.random() * 24);
+        state.downKb = `${(1.1 + Math.random() * 6.5).toFixed(2)} KB/s`;
+        state.upKb = `${(1.4 + Math.random() * 7.2).toFixed(2)} KB/s`;
         addLog("Telemetry manually synced");
         renderView("core");
-        syncLiveChrome();
+        updateClock();
         toast("Telemetry synced");
       };
       $("launcherBtn").onclick = () => {
-        addLog("Turbo boost triggered");
-        toast("Turbo boost active");
+        addLog("Flame Launcher triggered");
+        toast("Flame Launcher active");
       };
-    } else if (tab === "console") {
-      bh.innerHTML = `
-        <div>
-          <div class="kicker">PREMIUM LIVE SHELL · ROOT@${state.vpsIp}</div>
-          <div class="bay-title">Live Console</div>
-          <div class="bay-sub">Execute live VPS commands, check active daemons &amp; inspect tunnel state</div>
-        </div>
-      `;
-
-      v.innerHTML = `
-        <div class="card">
-          <div class="ip-term-box" id="termOutBox">
-            ${state.consoleLines.map((ln) => `
-              <div class="ip-term-line ${ln.type === "cmd" ? "ip-term-cmd" : "ip-term-out"}">${ln.text}</div>
-            `).join("")}
-          </div>
-
-          <div class="ip-cmd-bar">
-            <input class="ip-cmd-in" id="consoleInput" placeholder="Enter command (e.g. status, users, ports, restart)..." autocomplete="off" />
-            <button class="btn btn-flame" type="button" id="runCmdBtn">Run</button>
-          </div>
-
-          <div class="ip-quick-cmds">
-            ${["status", "users", "ports", "restart", "clear"].map((c) => `
-              <button class="btn sm" type="button" onclick="runConsoleCommand('${c}')">${c}</button>
-            `).join("")}
-          </div>
-        </div>
-      `;
-
-      const outBox = $("termOutBox");
-      if (outBox) outBox.scrollTop = outBox.scrollHeight;
-
-      const triggerRun = () => {
-        const inp = $("consoleInput");
-        if (!inp) return;
-        const val = inp.value;
-        inp.value = "";
-        runConsoleCommand(val);
-      };
-
-      $("runCmdBtn").onclick = triggerRun;
-      $("consoleInput").addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter") {
-          ev.preventDefault();
-          triggerRun();
-        }
-      });
     } else if (tab === "tunnels") {
       const q = state.sshSearch.toLowerCase();
       const filtered = state.sshUsers
@@ -1875,7 +1674,6 @@
     { k: "core", label: "Core Dashboard" },
     { k: "tunnels", label: "SSH Accounts" },
     { k: "xray", label: "Xray Accounts" },
-    { k: "console", label: "Live Console (PRO)" },
     { k: "engine", label: "Engine Control" },
     { k: "telemetry", label: "VPS Info" },
     { k: "forge", label: "Settings" },
@@ -1918,97 +1716,114 @@
   $("btnMe").onclick = () => {
     $("app").hidden = true;
     $("login").hidden = false;
-    syncLiveChrome();
     toast("Session locked");
   };
 
-  /* ═════════════ COLOR PRISM CONSTELLATION & AURORA RAYS ═════════════ */
+  /* ═════════════ LIVE STREAMING EMBERS, FLAME & LOGIN WAVE ═════════════ */
   const eCan = $("embers"), eCtx = eCan.getContext("2d");
   const fCan = $("sidebarFire"), fCtx = fCan.getContext("2d");
+  const lCan = $("loginStreamBg"), lCtx = lCan ? lCan.getContext("2d") : null;
 
   function resize() {
     eCan.width = window.innerWidth;
     eCan.height = window.innerHeight;
-    fCan.width = 274;
+    fCan.width = 266;
     fCan.height = window.innerHeight;
+    if (lCan && lCan.parentElement) {
+      lCan.width = lCan.parentElement.clientWidth || 380;
+      lCan.height = lCan.parentElement.clientHeight || 460;
+    }
     if (state.tab === "core" && !$("app").hidden) drawStreamGraph();
-    syncLiveChrome();
   }
   window.addEventListener("resize", resize);
   resize();
 
-  const paletteRgb = ["0, 245, 212", "59, 130, 246", "236, 72, 153", "255, 190, 11"];
-  const nodes = Array.from({ length: 44 }, (_, i) => ({
+  const embers = Array.from({ length: 42 }, () => ({
     x: Math.random() * eCan.width,
-    y: Math.random() * eCan.height,
-    vx: (Math.random() - 0.5) * 0.5,
-    vy: (Math.random() - 0.5) * 0.5,
-    r: Math.random() * 2 + 0.9,
-    c: paletteRgb[i % paletteRgb.length]
+    y: eCan.height + Math.random() * 200,
+    r: Math.random() * 2.2 + 0.8,
+    vy: -(Math.random() * 0.9 + 0.35),
+    vx: (Math.random() - 0.5) * 0.4,
+    a: Math.random() * 0.65 + 0.2
   }));
 
-  const rays = Array.from({ length: 34 }, (_, i) => ({
-    x: Math.random() * 274,
+  const flames = Array.from({ length: 40 }, () => ({
+    x: Math.random() * 266,
     y: fCan.height + Math.random() * 140,
-    r: Math.random() * 24 + 10,
-    vy: -(Math.random() * 1.8 + 0.8),
-    life: Math.random(),
-    c: paletteRgb[i % paletteRgb.length]
+    r: Math.random() * 26 + 12,
+    vy: -(Math.random() * 2.2 + 1.1),
+    life: Math.random()
   }));
+
+  let wavePhase = 0;
 
   function loop() {
+    wavePhase += 0.05;
+
     eCtx.clearRect(0, 0, eCan.width, eCan.height);
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      n.x += n.vx;
-      n.y += n.vy;
-      if (n.x < 0 || n.x > eCan.width) n.vx *= -1;
-      if (n.y < 0 || n.y > eCan.height) n.vy *= -1;
-
-      eCtx.beginPath();
-      eCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      eCtx.fillStyle = `rgba(${n.c}, 0.82)`;
-      eCtx.fill();
-
-      for (let j = i + 1; j < nodes.length; j++) {
-        const m = nodes[j];
-        const dx = n.x - m.x, dy = n.y - m.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 115) {
-          eCtx.beginPath();
-          eCtx.moveTo(n.x, n.y);
-          eCtx.lineTo(m.x, m.y);
-          eCtx.strokeStyle = `rgba(236, 72, 153, ${(1 - dist / 115) * 0.16})`;
-          eCtx.lineWidth = 0.85;
-          eCtx.stroke();
-        }
+    for (const p of embers) {
+      p.y += p.vy;
+      p.x += p.vx;
+      if (p.y < -20) {
+        p.y = eCan.height + 20;
+        p.x = Math.random() * eCan.width;
       }
+      eCtx.beginPath();
+      eCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      eCtx.fillStyle = `rgba(255, 165, 50, ${p.a})`;
+      eCtx.fill();
     }
 
     fCtx.clearRect(0, 0, fCan.width, fCan.height);
     fCtx.globalCompositeOperation = "lighter";
-    for (const r of rays) {
-      r.y += r.vy;
-      r.x += Math.sin(r.y * 0.03) * 0.75;
-      r.life -= 0.006;
-      if (r.life <= 0 || r.y < fCan.height * 0.18) {
-        r.x = Math.random() * fCan.width;
-        r.y = fCan.height + 14;
-        r.life = 1;
+    for (const f of flames) {
+      f.y += f.vy;
+      f.x += Math.sin(f.y * 0.035 + wavePhase) * 0.85;
+      f.life -= 0.007;
+      if (f.life <= 0 || f.y < fCan.height * 0.2) {
+        f.x = Math.random() * fCan.width;
+        f.y = fCan.height + 16;
+        f.life = 1;
       }
-      const g = fCtx.createRadialGradient(r.x, r.y, 1, r.x, r.y, r.r);
-      g.addColorStop(0, `rgba(${r.c}, ${r.life * 0.34})`);
-      g.addColorStop(1, `rgba(${r.c}, 0)`);
+      const g = fCtx.createRadialGradient(f.x, f.y, 1, f.x, f.y, f.r);
+      g.addColorStop(0, `rgba(255, 210, 70, ${f.life * 0.36})`);
+      g.addColorStop(0.5, `rgba(255, 95, 15, ${f.life * 0.24})`);
+      g.addColorStop(1, "rgba(255, 42, 133, 0)");
       fCtx.fillStyle = g;
       fCtx.beginPath();
-      fCtx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+      fCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       fCtx.fill();
     }
     fCtx.globalCompositeOperation = "source-over";
+
+    if (lCtx && lCan && !$("login").hidden) {
+      if (lCan.width !== lCan.parentElement.clientWidth || lCan.height !== lCan.parentElement.clientHeight) {
+        lCan.width = lCan.parentElement.clientWidth || 380;
+        lCan.height = lCan.parentElement.clientHeight || 460;
+      }
+      lCtx.clearRect(0, 0, lCan.width, lCan.height);
+      const w = lCan.width, h = lCan.height;
+
+      [
+        { yBase: h * 0.22, amp: 12, freq: 0.025, speed: wavePhase * 1.4, color: "rgba(0, 245, 212, 0.34)" },
+        { yBase: h * 0.78, amp: 15, freq: 0.02, speed: -wavePhase * 1.1, color: "rgba(255, 107, 0, 0.36)" },
+        { yBase: h * 0.88, amp: 10, freq: 0.03, speed: wavePhase * 1.8, color: "rgba(255, 42, 133, 0.3)" }
+      ].forEach((wv) => {
+        lCtx.beginPath();
+        for (let x = 0; x <= w; x += 6) {
+          const y = wv.yBase + Math.sin(x * wv.freq + wv.speed) * wv.amp;
+          if (x === 0) lCtx.moveTo(x, y);
+          else lCtx.lineTo(x, y);
+        }
+        lCtx.strokeStyle = wv.color;
+        lCtx.lineWidth = 2;
+        lCtx.stroke();
+      });
+    }
+
     requestAnimationFrame(loop);
   }
   loop();
 
-  syncLiveChrome();
   renderSubscriptionPage();
 })();
