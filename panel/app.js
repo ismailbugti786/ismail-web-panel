@@ -41,45 +41,45 @@
     link: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
   };
 
-  if (!document.getElementById("prism-ui-styles")) {
+  if (!document.getElementById("lux-ui-styles")) {
     const s = document.createElement("style");
-    s.id = "prism-ui-styles";
+    s.id = "lux-ui-styles";
     s.textContent = `
-      .prism-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-      @media(min-width:820px){.prism-grid{grid-template-columns:repeat(4,1fr)}}
-      .prism-card{background:linear-gradient(155deg,rgba(16,22,45,.92),rgba(7,10,22,.96));border:1px solid rgba(139,92,246,.32);border-radius:20px;padding:16px;cursor:pointer;position:relative;overflow:hidden;transition:transform .16s ease,border-color .2s ease}
-      .prism-card:hover{transform:translateY(-2px);border-color:#00f5d4}
-      .prism-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(0,245,212,.06),transparent 55%,rgba(255,42,133,.06))}
-      .p-lbl{font-family:var(--font-mono);font-size:10.5px;color:#94a3b8;letter-spacing:.9px}
-      .p-val{font-size:1.72rem;font-weight:900;margin:6px 0 3px}
-      .p-sub{font-size:12px;color:#cbd5e1}
-      .bar-track{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
-      .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#8b5cf6,#ff2a85)}
-      .graph-box{background:linear-gradient(155deg,rgba(16,22,45,.92),rgba(7,10,22,.96));border:1px solid rgba(139,92,246,.32);border-radius:22px;padding:16px}
+      .stat-grid-4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+      @media(min-width:820px){.stat-grid-4{grid-template-columns:repeat(4,1fr)}}
+      .stat-lux{position:relative;background:linear-gradient(155deg,rgba(18,24,52,.94),rgba(7,10,23,.98));border:1px solid rgba(168,85,247,.36);border-radius:20px;padding:16px;cursor:pointer;overflow:hidden;transition:transform .16s ease,border-color .2s ease,box-shadow .2s ease}
+      .stat-lux:hover{transform:translateY(-2px);border-color:#00f5d4;box-shadow:0 12px 30px rgba(0,245,212,.14)}
+      .stat-lux::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(0,245,212,.08),transparent 52%,rgba(255,42,133,.08))}
+      .s-lbl{font-family:var(--font-mono);font-size:10.5px;color:#94a3b8;letter-spacing:.9px}
+      .s-val{font-size:1.78rem;font-weight:900;margin:6px 0 3px}
+      .s-sub{font-size:12px;color:#cbd5e1}
+      .prog-rail{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+      .prog-bar{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#38bdf8,#a855f7,#ff2a85)}
+      .graph-lux{position:relative;background:linear-gradient(155deg,rgba(18,24,52,.94),rgba(7,10,23,.98));border:1px solid rgba(168,85,247,.36);border-radius:22px;padding:16px}
       .graph-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-      .graph-canvas{width:100%;height:124px;display:block;border-radius:14px;background:rgba(4,6,15,.88);border:1px solid rgba(139,92,246,.22)}
-      .svc-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-      @media(min-width:760px){.svc-tiles{grid-template-columns:repeat(4,1fr)}}
-      .svc-tile{background:rgba(19,25,52,.92);border:1px solid rgba(139,92,246,.26);border-radius:16px;padding:13px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:108px;transition:border-color .18s ease,transform .15s ease}
-      .svc-tile:hover{border-color:#00f5d4;transform:translateY(-2px)}
-      .ok-tag{font-family:var(--font-mono);font-size:11px;color:#00f5d4}
-      .off-tag{font-family:var(--font-mono);font-size:11px;color:#ff2a85}
-      .proto-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-      .proto-btn{padding:10px;border-radius:12px;border:1px solid rgba(139,92,246,.3);background:rgba(13,17,34,.92);color:#cbd5e1;font-weight:800;font-size:12px;cursor:pointer}
-      .proto-btn.on{background:linear-gradient(135deg,#00f5d4,#8b5cf6,#ff2a85);color:#fff;border-color:transparent}
-      .acc-box{background:linear-gradient(155deg,rgba(16,22,45,.94),rgba(7,10,22,.98));border:1px solid rgba(139,92,246,.32);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+      .graph-can{width:100%;height:126px;display:block;border-radius:14px;background:rgba(4,6,15,.9);border:1px solid rgba(168,85,247,.25)}
+      .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+      @media(min-width:760px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
+      .svc-lux{background:linear-gradient(160deg,rgba(21,28,60,.94),rgba(10,14,31,.98));border:1px solid rgba(168,85,247,.3);border-radius:16px;padding:13px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:110px;transition:border-color .18s ease,transform .15s ease}
+      .svc-lux:hover{border-color:#00f5d4;transform:translateY(-2px)}
+      .tag-ok{font-family:var(--font-mono);font-size:11px;color:#00f5d4}
+      .tag-off{font-family:var(--font-mono);font-size:11px;color:#ff2a85}
+      .proto-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+      .proto-chip{padding:10px;border-radius:12px;border:1px solid rgba(168,85,247,.34);background:rgba(14,18,38,.94);color:#cbd5e1;font-weight:800;font-size:12px;cursor:pointer}
+      .proto-chip.on{background:linear-gradient(135deg,#00f5d4,#38bdf8,#a855f7,#ff2a85);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(168,85,247,.35)}
+      .acc-lux{position:relative;background:linear-gradient(155deg,rgba(18,24,52,.94),rgba(7,10,23,.98));border:1px solid rgba(168,85,247,.36);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
       .acc-top{display:flex;align-items:center;gap:12px}
-      .acc-badge{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#00f5d4,#8b5cf6,#ff2a85);color:#fff;font-weight:900;display:grid;place-items:center;flex-shrink:0}
-      .acc-cells{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-      .acc-cell{background:rgba(4,6,15,.86);border:1px solid rgba(139,92,246,.2);border-radius:12px;padding:9px 10px}
-      .acc-cell small{display:block;font-size:10px;color:#94a3b8;font-family:var(--font-mono)}
-      .acc-cell b{font-size:13px}
-      .acc-btns{display:flex;flex-wrap:wrap;gap:8px}
+      .acc-orb{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#00f5d4,#a855f7,#ff2a85);color:#fff;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px rgba(168,85,247,.35)}
+      .acc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+      .acc-box{background:rgba(4,6,15,.88);border:1px solid rgba(168,85,247,.24);border-radius:12px;padding:9px 10px}
+      .acc-box small{display:block;font-size:10px;color:#94a3b8;font-family:var(--font-mono)}
+      .acc-box b{font-size:13px}
+      .acc-actions{display:flex;flex-wrap:wrap;gap:8px}
       .step-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-      .stepper{display:flex;align-items:center;justify-content:space-between;background:rgba(4,6,15,.92);border:1px solid rgba(139,92,246,.32);border-radius:11px;padding:6px}
-      .stepper button{width:26px;height:26px;border:none;border-radius:7px;background:rgba(139,92,246,.25);color:#00f5d4;font-weight:800;cursor:pointer}
-      .code-panel{background:#04060f;border:1px solid rgba(0,245,212,.3);border-radius:12px;padding:10px 12px;font-family:var(--font-mono);font-size:12px;color:#67e8f9;word-break:break-all}
-      .qr-holder{background:#fff;padding:10px;border-radius:14px;width:170px;height:170px;margin:4px auto;display:grid;place-items:center}
+      .stepper{display:flex;align-items:center;justify-content:space-between;background:rgba(4,6,15,.94);border:1px solid rgba(168,85,247,.36);border-radius:11px;padding:6px}
+      .stepper button{width:26px;height:26px;border:none;border-radius:7px;background:rgba(168,85,247,.28);color:#00f5d4;font-weight:800;cursor:pointer}
+      .code-lux{background:#04060f;border:1px solid rgba(0,245,212,.34);border-radius:12px;padding:10px 12px;font-family:var(--font-mono);font-size:12px;color:#67e8f9;word-break:break-all}
+      .qr-lux{background:#fff;padding:10px;border-radius:14px;width:170px;height:170px;margin:4px auto;display:grid;place-items:center;box-shadow:0 0 24px rgba(0,245,212,.22)}
     `;
     document.head.appendChild(s);
   }
@@ -94,26 +94,26 @@
     sshSearch: "",
     xraySearch: "",
     logFilter: "ALL",
-    cpu: 16,
-    loadText: "0.34 · 0.22 · 0.10",
-    memPct: 23,
-    memText: "878.40 MB / 3.82 GB",
+    cpu: 17,
+    loadText: "0.36 · 0.24 · 0.11",
+    memPct: 24,
+    memText: "916.20 MB / 3.82 GB",
     storagePct: 5,
-    storageText: "4.24 GB / 78.16 GB",
-    downBps: 590,
-    upBps: 360,
-    totalGb: "78.40 GB",
+    storageText: "4.28 GB / 78.16 GB",
+    downBps: 620,
+    upBps: 385,
+    totalGb: "84.60 GB",
     sslDays: 89,
     vpsIp: "172.104.189.194",
     vpsOs: "Ubuntu 24.04.5 LTS",
-    vpsUptime: "up 7d 6h 40m",
-    series: [16, 24, 19, 30, 26, 21, 34, 40, 27, 22, 29, 32, 23, 18, 25, 20],
+    vpsUptime: "up 7d 11h 25m",
+    wavePts: [17, 25, 20, 32, 27, 22, 36, 42, 28, 23, 30, 34, 24, 19, 26, 21],
     settings: {
       title: "iSMaiL Web Panel",
       owner: "ISMAIL BUGTI",
       host: "mr.ismailbugti.ggff.net",
       wsPath: "/ismail",
-      banner: "ISMAIL BUGTI · PRISM TUNNEL NETWORK",
+      banner: "ISMAIL BUGTI · PRISM PREMIUM NETWORK",
       tgToken: "",
       tgChatId: "",
       tgNotifyLogin: true,
@@ -121,21 +121,21 @@
     },
     admins: [{ name: "ISMAIL BUGTI", role: "OWNER", status: "active" }],
     services: [
-      { id: "haproxy", name: "HAProxy Edge", desc: "80 / 443 Router", mem: "43.4 MB", state: "running" },
-      { id: "nginx", name: "Nginx TLS", desc: "HTTPS & Proxy", mem: "39.0 MB", state: "running" },
+      { id: "haproxy", name: "HAProxy Edge", desc: "80 / 443 Router", mem: "43.6 MB", state: "running" },
+      { id: "nginx", name: "Nginx TLS", desc: "HTTPS & Proxy", mem: "39.2 MB", state: "running" },
       { id: "dropbear", name: "Dropbear SSH", desc: "Ports 109 / 143", mem: "1.2 MB", state: "running" },
-      { id: "wsproxy", name: "WS-Proxy", desc: "WebSocket 101 Bridge", mem: "15.1 MB", state: "running" },
-      { id: "xray", name: "Xray Core", desc: "VLESS · VMess · Trojan", mem: "41.5 MB", state: "running" },
-      { id: "guard", name: "Quota Guard", desc: "GB & Expiry Enforcer", mem: "16.5 MB", state: "running" },
+      { id: "wsproxy", name: "WS-Proxy", desc: "WebSocket 101 Bridge", mem: "15.3 MB", state: "running" },
+      { id: "xray", name: "Xray Core", desc: "VLESS · VMess · Trojan", mem: "41.8 MB", state: "running" },
+      { id: "guard", name: "Quota Guard", desc: "GB & Expiry Enforcer", mem: "16.7 MB", state: "running" },
       { id: "tgbot", name: "Telegram Bot", desc: "Alerts & Control", mem: "-", state: "stopped" },
-      { id: "webpanel", name: "iSMaiL Panel", desc: "ISMAIL BUGTI UI", mem: "35.2 MB", state: "running" }
+      { id: "webpanel", name: "iSMaiL Panel", desc: "ISMAIL BUGTI UI", mem: "35.5 MB", state: "running" }
     ],
     sshUsers: [],
     xrayUsers: [],
     logs: [
-      "[CORE] iSMaiL Web Panel (ISMAIL BUGTI) ready",
-      "[SSH] SSH manager active",
-      "[XRAY] Xray manager active"
+      "[CORE] iSMaiL Web Panel (ISMAIL BUGTI) premium deck ready",
+      "[SSH] SSH manager online",
+      "[XRAY] Xray manager online"
     ]
   };
 
@@ -253,7 +253,7 @@
         } else {
           on = (((h >>> ((r * n + c) % 24)) ^ (r * 13 + c * 19)) & 1) === 1;
         }
-        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#04050c"/>`);
+        if (on) rects.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#03040a"/>`);
       }
     }
     return `<svg viewBox="0 0 ${n} ${n}" width="150" height="150" shape-rendering="crispEdges">${rects.join("")}</svg>`;
@@ -282,7 +282,7 @@
           <div class="kicker">${state.settings.owner}</div>
           <h3>Account Not Found</h3>
           <p class="xs soft">No account matching "${key}" in current session.</p>
-          <button class="btn-action" type="button" onclick="window.location.hash='';location.reload()">Back to Panel</button>
+          <button class="btn-act" type="button" onclick="window.location.hash='';location.reload()">Back to Panel</button>
         </div>
       `;
       return true;
@@ -299,18 +299,18 @@
             <div class="kicker">${state.settings.title} · SUBSCRIPTION</div>
             <h2 style="font-size:1.35rem">${name}</h2>
           </div>
-          <span class="${acc.status === "ACTIVE" ? "ok-tag" : "off-tag"}">${acc.status}</span>
+          <span class="${acc.status === "ACTIVE" ? "tag-ok" : "tag-off"}">${acc.status}</span>
         </div>
-        <div class="acc-cells">
-          <div class="acc-cell"><small>USED</small><b>${st.usedText}</b></div>
-          <div class="acc-cell"><small>LEFT</small><b>${st.remText}</b></div>
-          <div class="acc-cell"><small>QUOTA</small><b>${st.totalText}</b></div>
+        <div class="acc-grid">
+          <div class="acc-box"><small>USED</small><b>${st.usedText}</b></div>
+          <div class="acc-box"><small>LEFT</small><b>${st.remText}</b></div>
+          <div class="acc-box"><small>QUOTA</small><b>${st.totalText}</b></div>
         </div>
-        <div class="bar-track"><div class="bar-fill" style="width:${st.pct}%"></div></div>
-        <div class="code-panel">${subUrl}</div>
+        <div class="prog-rail"><div class="prog-bar" style="width:${st.pct}%"></div></div>
+        <div class="code-lux">${subUrl}</div>
         <div style="display:flex;gap:8px">
-          <button class="btn-outline" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">Copy Link</button>
-          <button class="btn-action" style="flex:1" type="button" onclick="window.location.hash='';location.reload()">Open Panel</button>
+          <button class="btn-sec" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">Copy Link</button>
+          <button class="btn-act" style="flex:1" type="button" onclick="window.location.hash='';location.reload()">Open Panel</button>
         </div>
       </div>
     `;
@@ -351,8 +351,8 @@
       state.downBps = Math.floor(240 + Math.random() * 620);
       state.upBps = Math.floor(150 + Math.random() * 390);
     }
-    state.series.push(Math.max(8, Math.min(48, Math.round((state.downBps + state.upBps) / 24))));
-    if (state.series.length > 20) state.series.shift();
+    state.wavePts.push(Math.max(8, Math.min(48, Math.round((state.downBps + state.upBps) / 24))));
+    if (state.wavePts.length > 20) state.wavePts.shift();
 
     let inc = 0;
     state.sshUsers.forEach((u) => {
@@ -408,11 +408,11 @@
   $("sbBackdrop").onclick = closeDrawer;
 
   window.switchTab = (go) => {
-    document.querySelectorAll(".side-item").forEach((b) => b.classList.toggle("active", b.dataset.go === go));
+    document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.go === go));
     renderView(go);
   };
 
-  document.querySelectorAll(".side-item").forEach((btn) => {
+  document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.onclick = () => {
       closeDrawer();
       switchTab(btn.dataset.go);
@@ -447,15 +447,15 @@
         </div>
         <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
-      <div class="acc-cells">
-        <div class="acc-cell"><small>USED</small><b>${st.usedText}</b></div>
-        <div class="acc-cell"><small>LEFT</small><b>${st.remText}</b></div>
-        <div class="acc-cell"><small>QUOTA</small><b>${st.totalText}</b></div>
+      <div class="acc-grid">
+        <div class="acc-box"><small>USED</small><b>${st.usedText}</b></div>
+        <div class="acc-box"><small>LEFT</small><b>${st.remText}</b></div>
+        <div class="acc-box"><small>QUOTA</small><b>${st.totalText}</b></div>
       </div>
-      <div class="code-panel">${subUrl}</div>
+      <div class="code-lux">${subUrl}</div>
       <div style="display:flex;gap:8px">
-        <button class="btn-outline" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.copy} Copy</button>
-        <button class="btn-action" style="flex:1" type="button" onclick="closeModal();window.location.hash='#sub/${type}/${encodeURIComponent(key)}';renderSubscriptionPage()">Open Page</button>
+        <button class="btn-sec" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.copy} Copy</button>
+        <button class="btn-act" style="flex:1" type="button" onclick="closeModal();window.location.hash='#sub/${type}/${encodeURIComponent(key)}';renderSubscriptionPage()">Open Page</button>
       </div>
     `);
   };
@@ -503,16 +503,16 @@
         </div>
         <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
-      <div class="row-line"><span class="soft xs">USERNAME</span><b>${u.user}</b></div>
-      <div class="row-line"><span class="soft xs">PASSWORD</span><b>${u.pass}</b></div>
-      <div class="row-line"><span class="soft xs">HOST</span><span class="mono xs">${host}</span></div>
-      <div class="row-line"><span class="soft xs">EXPIRY</span><span>${u.expiry} (${u.days}d)</span></div>
-      <div class="row-line"><span class="soft xs">DATA</span><span>${st.usedText} / ${st.remText} left</span></div>
+      <div class="list-line"><span class="soft xs">USERNAME</span><b>${u.user}</b></div>
+      <div class="list-line"><span class="soft xs">PASSWORD</span><b>${u.pass}</b></div>
+      <div class="list-line"><span class="soft xs">HOST</span><span class="mono xs">${host}</span></div>
+      <div class="list-line"><span class="soft xs">EXPIRY</span><span>${u.expiry} (${u.days}d)</span></div>
+      <div class="list-line"><span class="soft xs">DATA</span><span>${st.usedText} / ${st.remText} left</span></div>
       <div class="kicker" style="margin-top:4px">CUSTOM PAYLOAD</div>
-      <div class="code-panel">${payload}</div>
+      <div class="code-lux">${payload}</div>
       <div style="display:flex;gap:8px;margin-top:4px">
-        <button class="btn-outline" style="flex:1" type="button" onclick="copyText(${JSON.stringify(payload)},'Payload')">Copy Payload</button>
-        <button class="btn-action" style="flex:1" type="button" onclick="copyText(${JSON.stringify(fullText)},'Account Details')">Copy All</button>
+        <button class="btn-sec" style="flex:1" type="button" onclick="copyText(${JSON.stringify(payload)},'Payload')">Copy Payload</button>
+        <button class="btn-act" style="flex:1" type="button" onclick="copyText(${JSON.stringify(fullText)},'Account Details')">Copy All</button>
       </div>
     `);
   };
@@ -534,16 +534,16 @@
           </div>
           <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
         </div>
-        <label class="field-box"><span>USERNAME</span><input id="sshU" value="${userVal}" placeholder="e.g. ismail01" /></label>
-        <label class="field-box"><span>PASSWORD</span><input id="sshP" value="${passVal}" placeholder="e.g. pass123" /></label>
+        <label class="input-wrap"><span>USERNAME</span><input id="sshU" value="${userVal}" placeholder="e.g. ismail01" /></label>
+        <label class="input-wrap"><span>PASSWORD</span><input id="sshP" value="${passVal}" placeholder="e.g. pass123" /></label>
         <div class="step-3">
-          <div class="field-box"><span>DAYS</span><div class="stepper"><button type="button" data-s="days:-1">−</button><b>${days}</b><button type="button" data-s="days:1">+</button></div></div>
-          <div class="field-box"><span>GB (0=∞)</span><div class="stepper"><button type="button" data-s="gb:-10">−</button><b>${gb}</b><button type="button" data-s="gb:10">+</button></div></div>
-          <div class="field-box"><span>IP (0=∞)</span><div class="stepper"><button type="button" data-s="ip:-1">−</button><b>${limit}</b><button type="button" data-s="ip:1">+</button></div></div>
+          <div class="input-wrap"><span>DAYS</span><div class="stepper"><button type="button" data-s="days:-1">−</button><b>${days}</b><button type="button" data-s="days:1">+</button></div></div>
+          <div class="input-wrap"><span>GB (0=∞)</span><div class="stepper"><button type="button" data-s="gb:-10">−</button><b>${gb}</b><button type="button" data-s="gb:10">+</button></div></div>
+          <div class="input-wrap"><span>IP (0=∞)</span><div class="stepper"><button type="button" data-s="ip:-1">−</button><b>${limit}</b><button type="button" data-s="ip:1">+</button></div></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:6px">
-          <button class="btn-outline" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
-          <button class="btn-action" style="flex:1" type="button" id="saveSshBtn">${existing ? "Save" : "Create"}</button>
+          <button class="btn-sec" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
+          <button class="btn-act" style="flex:1" type="button" id="saveSshBtn">${existing ? "Save" : "Create"}</button>
         </div>
       `);
 
@@ -613,7 +613,7 @@
   window.rotateXrayUuid = (idx) => {
     const x = state.xrayUsers[idx];
     if (!x) return;
-    x.uuid = crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(16)}-5d12-4a8e-9b44-991827364555`;
+    x.uuid = crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(16)}-7a19-4f82-8e33-445566778899`;
     addLog(`Rotated UUID for "${x.name}"`);
     renderView("xray");
     openXrayQr(idx, 0);
@@ -635,14 +635,14 @@
         </div>
         <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
-      <div class="qr-holder">${makeQrSvg(active.uri)}</div>
+      <div class="qr-lux">${makeQrSvg(active.uri)}</div>
       <div class="xs mono" style="text-align:center;color:#00f5d4">${active.label}</div>
       <div style="display:flex;gap:8px">
-        <button class="btn-outline sm" style="flex:1" type="button" onclick="copyText('${subUrl}','Sub Link')">${ICONS.link} Sub Link</button>
-        <button class="btn-outline sm" style="flex:1" type="button" onclick="rotateXrayUuid(${idx})">${ICONS.refresh} New UUID</button>
+        <button class="btn-sec sm" style="flex:1" type="button" onclick="copyText('${subUrl}','Sub Link')">${ICONS.link} Sub Link</button>
+        <button class="btn-sec sm" style="flex:1" type="button" onclick="rotateXrayUuid(${idx})">${ICONS.refresh} New UUID</button>
       </div>
       ${cfgs.map((c, i) => `
-        <div class="row-line">
+        <div class="list-line">
           <div style="min-width:0;flex:1">
             <div style="font-size:12px;font-weight:700">${c.label}</div>
             <div class="mono xs dim" style="overflow:hidden;text-overflow:ellipsis">${c.uri}</div>
@@ -653,7 +653,7 @@
           </div>
         </div>
       `).join("")}
-      <button class="btn-action" type="button" onclick="copyText(${JSON.stringify(cfgs.map((c) => c.uri).join("\n"))},'All 5 URIs')">Copy All 5 Links</button>
+      <button class="btn-act" type="button" onclick="copyText(${JSON.stringify(cfgs.map((c) => c.uri).join("\n"))},'All 5 URIs')">Copy All 5 Links</button>
     `);
   };
 
@@ -664,7 +664,7 @@
     let days = existing ? existing.days : 30;
     let gb = existing ? existing.limitGb : 100;
     let userLimit = existing ? existing.userLimit : 2;
-    const uuid = existing ? existing.uuid : (crypto.randomUUID ? crypto.randomUUID() : "7a42e91c-8f3d-42b9-9c10-554433221100");
+    const uuid = existing ? existing.uuid : (crypto.randomUUID ? crypto.randomUUID() : "8b51f39d-2c4a-48e1-9a77-112233445566");
 
     function draw() {
       openModal(`
@@ -676,8 +676,8 @@
           <button class="icon-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <label class="field-box"><span>NAME</span><input id="xrN" value="${nameVal}" placeholder="e.g. vip01" /></label>
-          <label class="field-box">
+          <label class="input-wrap"><span>NAME</span><input id="xrN" value="${nameVal}" placeholder="e.g. node01" /></label>
+          <label class="input-wrap">
             <span>PROTOCOL</span>
             <select id="xrP">
               <option value="VLESS" ${proto === "VLESS" ? "selected" : ""}>VLESS</option>
@@ -687,13 +687,13 @@
           </label>
         </div>
         <div class="step-3">
-          <div class="field-box"><span>DAYS</span><div class="stepper"><button type="button" data-x="days:-1">−</button><b>${days}</b><button type="button" data-x="days:1">+</button></div></div>
-          <div class="field-box"><span>GB (0=∞)</span><div class="stepper"><button type="button" data-x="gb:-10">−</button><b>${gb}</b><button type="button" data-x="gb:10">+</button></div></div>
-          <div class="field-box"><span>IP (0=∞)</span><div class="stepper"><button type="button" data-x="ip:-1">−</button><b>${userLimit}</b><button type="button" data-x="ip:1">+</button></div></div>
+          <div class="input-wrap"><span>DAYS</span><div class="stepper"><button type="button" data-x="days:-1">−</button><b>${days}</b><button type="button" data-x="days:1">+</button></div></div>
+          <div class="input-wrap"><span>GB (0=∞)</span><div class="stepper"><button type="button" data-x="gb:-10">−</button><b>${gb}</b><button type="button" data-x="gb:10">+</button></div></div>
+          <div class="input-wrap"><span>IP (0=∞)</span><div class="stepper"><button type="button" data-x="ip:-1">−</button><b>${userLimit}</b><button type="button" data-x="ip:1">+</button></div></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:6px">
-          <button class="btn-outline" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
-          <button class="btn-action" style="flex:1" type="button" id="saveXrBtn">${existing ? "Save" : "Create"}</button>
+          <button class="btn-sec" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
+          <button class="btn-act" style="flex:1" type="button" id="saveXrBtn">${existing ? "Save" : "Create"}</button>
         </div>
       `);
 
@@ -771,12 +771,12 @@
     openModal(`
       <h3>${s.name}</h3>
       <p class="xs soft">${s.desc}</p>
-      <div class="code-panel">STATE: ${s.state.toUpperCase()} · MEM: ${s.mem}</div>
+      <div class="code-lux">STATE: ${s.state.toUpperCase()} · MEM: ${s.mem}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
-        <button class="btn-action" type="button" onclick="setSvc('${s.id}','running')">Start</button>
-        <button class="btn-outline" type="button" onclick="setSvc('${s.id}','running')">Restart</button>
-        <button class="btn-outline danger" type="button" onclick="setSvc('${s.id}','stopped')">Stop</button>
-        <button class="btn-outline" type="button" onclick="toast('${s.name}: ${s.state}');closeModal()">Status</button>
+        <button class="btn-act" type="button" onclick="setSvc('${s.id}','running')">Start</button>
+        <button class="btn-sec" type="button" onclick="setSvc('${s.id}','running')">Restart</button>
+        <button class="btn-sec danger" type="button" onclick="setSvc('${s.id}','stopped')">Stop</button>
+        <button class="btn-sec" type="button" onclick="toast('${s.name}: ${s.state}');closeModal()">Status</button>
       </div>
     `);
   };
@@ -808,14 +808,14 @@
     openModal(`
       <div class="kicker">ACCESS CONTROL</div>
       <h3>Add Operator</h3>
-      <label class="field-box"><span>USERNAME</span><input id="admN" placeholder="Operator name" /></label>
-      <label class="field-box">
+      <label class="input-wrap"><span>USERNAME</span><input id="admN" placeholder="Operator name" /></label>
+      <label class="input-wrap">
         <span>ROLE</span>
         <select id="admR"><option>OWNER</option><option>SUPER</option><option>RESELLER</option></select>
       </label>
       <div style="display:flex;gap:8px;margin-top:6px">
-        <button class="btn-outline" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
-        <button class="btn-action" style="flex:1" type="button" id="addAdmBtn">Add</button>
+        <button class="btn-sec" style="flex:1" type="button" onclick="closeModal()">Cancel</button>
+        <button class="btn-act" style="flex:1" type="button" id="addAdmBtn">Add</button>
       </div>
     `);
     $("addAdmBtn").onclick = () => {
@@ -840,18 +840,18 @@
   };
 
   function drawGraph() {
-    const can = $("graphCanvas");
+    const can = $("graphCan");
     if (!can) return;
     const dpr = window.devicePixelRatio || 1;
     const w = Math.max(240, Math.floor(can.getBoundingClientRect().width || 340));
-    const h = 124;
+    const h = 126;
     can.width = w * dpr;
     can.height = h * dpr;
     const ctx = can.getContext("2d");
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
 
-    ctx.strokeStyle = "rgba(139,92,246,0.14)";
+    ctx.strokeStyle = "rgba(168,85,247,0.15)";
     for (let y = 26; y < h; y += 30) {
       ctx.beginPath();
       ctx.moveTo(0, y);
@@ -859,7 +859,7 @@
       ctx.stroke();
     }
 
-    const pts = state.series;
+    const pts = state.wavePts;
     if (!pts.length) return;
     const step = w / Math.max(1, pts.length - 1);
     const coords = pts.map((v, i) => ({
@@ -868,8 +868,9 @@
     }));
 
     const fill = ctx.createLinearGradient(0, 0, 0, h);
-    fill.addColorStop(0, "rgba(0,245,212,0.26)");
-    fill.addColorStop(1, "rgba(139,92,246,0.02)");
+    fill.addColorStop(0, "rgba(0,245,212,0.28)");
+    fill.addColorStop(0.5, "rgba(168,85,247,0.12)");
+    fill.addColorStop(1, "rgba(255,42,133,0.02)");
     ctx.beginPath();
     ctx.moveTo(coords[0].x, h);
     coords.forEach((p) => ctx.lineTo(p.x, p.y));
@@ -880,12 +881,12 @@
 
     const line = ctx.createLinearGradient(0, 0, w, 0);
     line.addColorStop(0, "#00f5d4");
-    line.addColorStop(0.55, "#8b5cf6");
+    line.addColorStop(0.5, "#a855f7");
     line.addColorStop(1, "#ff2a85");
     ctx.beginPath();
     coords.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
     ctx.strokeStyle = line;
-    ctx.lineWidth = 2.6;
+    ctx.lineWidth = 2.8;
     ctx.stroke();
   }
 
@@ -899,44 +900,44 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">${state.settings.title} · ${state.settings.owner}</div>
-          <div class="page-title">Dashboard</div>
-          <div class="page-sub">Live telemetry, live bandwidth curve &amp; service control</div>
+          <div class="bay-title">Dashboard</div>
+          <div class="bay-sub">Live telemetry, live bandwidth curve &amp; service control</div>
         </div>
-        <div class="head-actions">
-          <button class="btn-outline" type="button" id="refreshStatsBtn">↻ Refresh</button>
-          <button class="btn-action" type="button" onclick="switchTab('tunnels')">+ SSH Account</button>
+        <div class="head-btns">
+          <button class="btn-sec" type="button" id="refreshStatsBtn">↻ Refresh</button>
+          <button class="btn-act" type="button" onclick="switchTab('tunnels')">+ SSH Account</button>
         </div>
       `;
 
       v.innerHTML = `
-        <section class="prism-grid">
-          <div class="prism-card">
-            <div class="p-lbl">CPU LOAD</div>
-            <div class="p-val" style="color:#00f5d4">${state.cpu}%</div>
-            <div class="p-sub">${state.loadText}</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${state.cpu}%"></div></div>
+        <section class="stat-grid-4">
+          <div class="stat-lux">
+            <div class="s-lbl">CPU LOAD</div>
+            <div class="s-val" style="color:#00f5d4">${state.cpu}%</div>
+            <div class="s-sub">${state.loadText}</div>
+            <div class="prog-rail"><div class="prog-bar" style="width:${state.cpu}%"></div></div>
           </div>
-          <div class="prism-card">
-            <div class="p-lbl">MEMORY</div>
-            <div class="p-val" style="color:#c084fc">${state.memPct}%</div>
-            <div class="p-sub">${state.memText}</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${state.memPct}%"></div></div>
+          <div class="stat-lux">
+            <div class="s-lbl">MEMORY</div>
+            <div class="s-val" style="color:#c084fc">${state.memPct}%</div>
+            <div class="s-sub">${state.memText}</div>
+            <div class="prog-rail"><div class="prog-bar" style="width:${state.memPct}%"></div></div>
           </div>
-          <div class="prism-card" onclick="switchTab('tunnels')">
-            <div class="p-lbl">SSH USERS</div>
-            <div class="p-val" style="color:#34d399">${state.sshUsers.length}</div>
-            <div class="p-sub">Path ${state.settings.wsPath}</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, state.sshUsers.length * 20)}%"></div></div>
+          <div class="stat-lux" onclick="switchTab('tunnels')">
+            <div class="s-lbl">SSH USERS</div>
+            <div class="s-val" style="color:#34d399">${state.sshUsers.length}</div>
+            <div class="s-sub">Path ${state.settings.wsPath}</div>
+            <div class="prog-rail"><div class="prog-bar" style="width:${Math.min(100, state.sshUsers.length * 20)}%"></div></div>
           </div>
-          <div class="prism-card" onclick="switchTab('engine')">
-            <div class="p-lbl">SERVICES</div>
-            <div class="p-val" style="color:#ff2a85">${activeSvc}/${state.services.length}</div>
-            <div class="p-sub">Total ${state.totalGb}</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((activeSvc / state.services.length) * 100)}%"></div></div>
+          <div class="stat-lux" onclick="switchTab('engine')">
+            <div class="s-lbl">SERVICES</div>
+            <div class="s-val" style="color:#ff2a85">${activeSvc}/${state.services.length}</div>
+            <div class="s-sub">Total ${state.totalGb}</div>
+            <div class="prog-rail"><div class="prog-bar" style="width:${Math.round((activeSvc / state.services.length) * 100)}%"></div></div>
           </div>
         </section>
 
-        <section class="graph-box">
+        <section class="graph-lux">
           <div class="graph-top">
             <div>
               <div class="kicker">LIVE FLOW</div>
@@ -944,10 +945,10 @@
             </div>
             <span class="mono xs" style="color:#00f5d4">↓ ${state.downBps} B/s · ↑ ${state.upBps} B/s</span>
           </div>
-          <canvas id="graphCanvas" class="graph-canvas"></canvas>
+          <canvas id="graphCan" class="graph-can"></canvas>
         </section>
 
-        <section class="glow-card">
+        <section class="lux-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <div>
               <div class="kicker">DAEMONS</div>
@@ -955,15 +956,15 @@
             </div>
             <span class="xs soft">Tap to manage</span>
           </div>
-          <div class="svc-tiles">
+          <div class="svc-grid">
             ${state.services.map((s) => `
-              <div class="svc-tile" onclick="openServiceModal('${s.id}')">
+              <div class="svc-lux" onclick="openServiceModal('${s.id}')">
                 <div>
                   <div style="font-weight:700;font-size:.9rem">${s.name}</div>
                   <div class="xs soft" style="margin-top:3px">${s.desc}</div>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-                  <span class="${s.state === "running" ? "ok-tag" : "off-tag"}">● ${s.state}</span>
+                  <span class="${s.state === "running" ? "tag-ok" : "tag-off"}">● ${s.state}</span>
                   <span class="mono xs dim">${s.mem}</span>
                 </div>
               </div>
@@ -990,28 +991,28 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">SSH · WS · SSL</div>
-          <div class="page-title">SSH Users</div>
-          <div class="page-sub">Direct (22, 109, 143) · SSL (443) · WS (80 / 443)</div>
+          <div class="bay-title">SSH Users</div>
+          <div class="bay-sub">Direct (22, 109, 143) · SSL (443) · WS (80 / 443)</div>
         </div>
-        <div class="head-actions">
-          <button class="btn-action" type="button" onclick="openSshModal()">+ Create SSH</button>
+        <div class="head-btns">
+          <button class="btn-act" type="button" onclick="openSshModal()">+ Create SSH</button>
         </div>
       `;
 
       v.innerHTML = `
-        <input style="width:100%;padding:11px 14px;border-radius:13px;background:rgba(13,17,34,.92);border:1px solid rgba(139,92,246,.32);color:#fff" id="sshQ" type="search" placeholder="Search SSH user..." value="${state.sshSearch}" />
+        <input style="width:100%;padding:11px 14px;border-radius:13px;background:rgba(14,18,38,.94);border:1px solid rgba(168,85,247,.36);color:#fff" id="sshQ" type="search" placeholder="Search SSH user..." value="${state.sshSearch}" />
         ${rows.length === 0 ? `
-          <div class="glow-card"><span class="xs soft">No SSH users yet. Click "+ Create SSH" above.</span></div>
+          <div class="lux-card"><span class="xs soft">No SSH users yet. Click "+ Create SSH" above.</span></div>
         ` : rows.map(({ u, idx }) => {
           const st = getUsage(u.usedGb, u.limitGb);
           return `
-            <div class="acc-box">
+            <div class="acc-lux">
               <div class="acc-top">
-                <div class="acc-badge">${u.user[0].toUpperCase()}</div>
+                <div class="acc-orb">${u.user[0].toUpperCase()}</div>
                 <div style="flex:1;min-width:0">
                   <div style="display:flex;align-items:center;gap:8px">
                     <b>${u.user}</b>
-                    <span class="${u.status === "ACTIVE" ? "ok-tag" : "off-tag"}">${u.status}</span>
+                    <span class="${u.status === "ACTIVE" ? "tag-ok" : "tag-off"}">${u.status}</span>
                   </div>
                   <div class="xs soft">Exp ${u.expiry} (${u.days}d) · IP Cap: ${u.limit === 0 ? "∞" : u.limit}</div>
                 </div>
@@ -1021,20 +1022,20 @@
                   <span>USED ${st.usedText}</span>
                   <span>LEFT ${st.remText}</span>
                 </div>
-                <div class="bar-track"><div class="bar-fill" style="width:${st.pct}%"></div></div>
+                <div class="prog-rail"><div class="prog-bar" style="width:${st.pct}%"></div></div>
               </div>
-              <div class="acc-cells">
-                <div class="acc-cell"><small>PASSWORD</small><b>${u.pass}</b></div>
-                <div class="acc-cell"><small>QUOTA</small><b>${st.totalText}</b></div>
-                <div class="acc-cell"><small>SUB</small><b><a href="javascript:void(0)" style="color:#00f5d4;text-decoration:none" onclick="openSubModal('ssh','${u.user}')">Link</a></b></div>
+              <div class="acc-grid">
+                <div class="acc-box"><small>PASSWORD</small><b>${u.pass}</b></div>
+                <div class="acc-box"><small>QUOTA</small><b>${st.totalText}</b></div>
+                <div class="acc-box"><small>SUB</small><b><a href="javascript:void(0)" style="color:#00f5d4;text-decoration:none" onclick="openSubModal('ssh','${u.user}')">Link</a></b></div>
               </div>
-              <div class="acc-btns">
-                <button class="btn-action" style="flex:1" type="button" onclick="openSshInfo(${idx})">Info &amp; Payload</button>
-                <button class="btn-outline sm" type="button" onclick="resetSshQuota(${idx})">Reset GB</button>
-                <button class="btn-outline sm" type="button" onclick="renewSshDays(${idx},30)">+30d</button>
-                <button class="btn-outline sm" type="button" onclick="toggleSshUser(${idx})">${ICONS.power}</button>
-                <button class="btn-outline sm" type="button" onclick="openSshModal(${idx})">${ICONS.edit}</button>
-                <button class="btn-outline sm danger" type="button" onclick="deleteSshUser(${idx})">${ICONS.trash}</button>
+              <div class="acc-actions">
+                <button class="btn-act" style="flex:1" type="button" onclick="openSshInfo(${idx})">Info &amp; Payload</button>
+                <button class="btn-sec sm" type="button" onclick="resetSshQuota(${idx})">Reset GB</button>
+                <button class="btn-sec sm" type="button" onclick="renewSshDays(${idx},30)">+30d</button>
+                <button class="btn-sec sm" type="button" onclick="toggleSshUser(${idx})">${ICONS.power}</button>
+                <button class="btn-sec sm" type="button" onclick="openSshModal(${idx})">${ICONS.edit}</button>
+                <button class="btn-sec sm danger" type="button" onclick="deleteSshUser(${idx})">${ICONS.trash}</button>
               </div>
             </div>
           `;
@@ -1056,49 +1057,49 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">XRAY CORE</div>
-          <div class="page-title">Xray Clients</div>
-          <div class="page-sub">VLESS · VMess · Trojan over WS, XHTTP &amp; gRPC</div>
+          <div class="bay-title">Xray Clients</div>
+          <div class="bay-sub">VLESS · VMess · Trojan over WS, XHTTP &amp; gRPC</div>
         </div>
-        <div class="head-actions">
-          <button class="btn-action" type="button" onclick="openXrayModal()">+ New ${state.xrayProto}</button>
+        <div class="head-btns">
+          <button class="btn-act" type="button" onclick="openXrayModal()">+ New ${state.xrayProto}</button>
         </div>
       `;
 
       v.innerHTML = `
-        <div class="proto-row">
+        <div class="proto-bar">
           ${["VLESS", "VMESS", "TROJAN"].map((p) => `
-            <button type="button" class="proto-btn ${state.xrayProto === p ? "on" : ""}" data-p="${p}">${p}</button>
+            <button type="button" class="proto-chip ${state.xrayProto === p ? "on" : ""}" data-p="${p}">${p}</button>
           `).join("")}
         </div>
-        <input style="width:100%;padding:11px 14px;border-radius:13px;background:rgba(13,17,34,.92);border:1px solid rgba(139,92,246,.32);color:#fff" id="xrQ" type="search" placeholder="Search ${state.xrayProto} client..." value="${state.xraySearch}" />
+        <input style="width:100%;padding:11px 14px;border-radius:13px;background:rgba(14,18,38,.94);border:1px solid rgba(168,85,247,.36);color:#fff" id="xrQ" type="search" placeholder="Search ${state.xrayProto} client..." value="${state.xraySearch}" />
         ${rows.length === 0 ? `
-          <div class="glow-card"><span class="xs soft">No ${state.xrayProto} clients yet.</span></div>
+          <div class="lux-card"><span class="xs soft">No ${state.xrayProto} clients yet.</span></div>
         ` : rows.map(({ x, idx }) => {
           const st = getUsage(x.usedGb, x.limitGb);
           return `
-            <div class="acc-box">
+            <div class="acc-lux">
               <div class="acc-top">
-                <div class="acc-badge">${x.name[0].toUpperCase()}</div>
+                <div class="acc-orb">${x.name[0].toUpperCase()}</div>
                 <div style="flex:1;min-width:0">
                   <div style="display:flex;align-items:center;gap:8px">
                     <b>${x.name}</b>
-                    <span class="${x.status === "ACTIVE" ? "ok-tag" : "off-tag"}">${x.status}</span>
+                    <span class="${x.status === "ACTIVE" ? "tag-ok" : "tag-off"}">${x.status}</span>
                   </div>
                   <div class="mono xs soft">${x.uuid.slice(0, 24)}…</div>
                 </div>
               </div>
-              <div class="bar-track"><div class="bar-fill" style="width:${st.pct}%"></div></div>
-              <div class="acc-cells">
-                <div class="acc-cell"><small>USED</small><b>${st.usedText}</b></div>
-                <div class="acc-cell"><small>LEFT</small><b>${st.remText}</b></div>
-                <div class="acc-cell"><small>EXPIRY</small><b>${x.days}d</b></div>
+              <div class="prog-rail"><div class="prog-bar" style="width:${st.pct}%"></div></div>
+              <div class="acc-grid">
+                <div class="acc-box"><small>USED</small><b>${st.usedText}</b></div>
+                <div class="acc-box"><small>LEFT</small><b>${st.remText}</b></div>
+                <div class="acc-box"><small>EXPIRY</small><b>${x.days}d</b></div>
               </div>
-              <div class="acc-btns">
-                <button class="btn-action" style="flex:1" type="button" onclick="openXrayQr(${idx},0)">Links &amp; QR</button>
-                <button class="btn-outline sm" type="button" onclick="openSubModal('xray','${x.name}')">Sub</button>
-                <button class="btn-outline sm" type="button" onclick="toggleXrayUser(${idx})">${ICONS.power}</button>
-                <button class="btn-outline sm" type="button" onclick="openXrayModal(${idx})">${ICONS.edit}</button>
-                <button class="btn-outline sm danger" type="button" onclick="deleteXrayUser(${idx})">${ICONS.trash}</button>
+              <div class="acc-actions">
+                <button class="btn-act" style="flex:1" type="button" onclick="openXrayQr(${idx},0)">Links &amp; QR</button>
+                <button class="btn-sec sm" type="button" onclick="openSubModal('xray','${x.name}')">Sub</button>
+                <button class="btn-sec sm" type="button" onclick="toggleXrayUser(${idx})">${ICONS.power}</button>
+                <button class="btn-sec sm" type="button" onclick="openXrayModal(${idx})">${ICONS.edit}</button>
+                <button class="btn-sec sm danger" type="button" onclick="deleteXrayUser(${idx})">${ICONS.trash}</button>
               </div>
             </div>
           `;
@@ -1122,24 +1123,24 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">DAEMON CONTROL</div>
-          <div class="page-title">Services</div>
-          <div class="page-sub">Start, restart or stop core services</div>
+          <div class="bay-title">Services</div>
+          <div class="bay-sub">Start, restart or stop core services</div>
         </div>
-        <div class="head-actions">
-          <button class="btn-action" type="button" onclick="restartAllSvc()">↻ Restart All</button>
+        <div class="head-btns">
+          <button class="btn-act" type="button" onclick="restartAllSvc()">↻ Restart All</button>
         </div>
       `;
       v.innerHTML = `
-        <div class="glow-card">
+        <div class="lux-card">
           ${state.services.map((s) => `
-            <div class="row-line">
+            <div class="list-line">
               <div>
                 <b>${s.name}</b>
-                <div class="xs ${s.state === "running" ? "ok-tag" : "off-tag"}">${s.state} · ${s.mem}</div>
+                <div class="xs ${s.state === "running" ? "tag-ok" : "tag-off"}">${s.state} · ${s.mem}</div>
               </div>
               <div style="display:flex;gap:6px">
-                <button class="btn-outline sm" type="button" onclick="setSvc('${s.id}','running')">Restart</button>
-                <button class="btn-outline sm danger" type="button" onclick="setSvc('${s.id}','stopped')">Stop</button>
+                <button class="btn-sec sm" type="button" onclick="setSvc('${s.id}','running')">Restart</button>
+                <button class="btn-sec sm danger" type="button" onclick="setSvc('${s.id}','stopped')">Stop</button>
               </div>
             </div>
           `).join("")}
@@ -1149,39 +1150,39 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">HOST NODE</div>
-          <div class="page-title">Server Info</div>
-          <div class="page-sub">VPS specifications &amp; banner</div>
+          <div class="bay-title">Server Info</div>
+          <div class="bay-sub">VPS specifications &amp; banner</div>
         </div>
       `;
       v.innerHTML = `
-        <div class="glow-card">
-          <div class="row-line"><span class="soft xs">OWNER</span><b>${state.settings.owner}</b></div>
-          <div class="row-line"><span class="soft xs">IP ADDRESS</span><span class="mono xs">${state.vpsIp}</span></div>
-          <div class="row-line"><span class="soft xs">OS</span><b>${state.vpsOs}</b></div>
-          <div class="row-line"><span class="soft xs">UPTIME</span><span class="mono xs">${state.vpsUptime}</span></div>
-          <div class="row-line"><span class="soft xs">HOST</span><span class="mono xs">${state.settings.host}</span></div>
-          <div class="row-line"><span class="soft xs">STORAGE</span><span class="mono xs">${state.storageText}</span></div>
-          <div class="code-panel" style="margin-top:8px">${state.settings.banner}</div>
+        <div class="lux-card">
+          <div class="list-line"><span class="soft xs">OWNER</span><b>${state.settings.owner}</b></div>
+          <div class="list-line"><span class="soft xs">IP ADDRESS</span><span class="mono xs">${state.vpsIp}</span></div>
+          <div class="list-line"><span class="soft xs">OS</span><b>${state.vpsOs}</b></div>
+          <div class="list-line"><span class="soft xs">UPTIME</span><span class="mono xs">${state.vpsUptime}</span></div>
+          <div class="list-line"><span class="soft xs">HOST</span><span class="mono xs">${state.settings.host}</span></div>
+          <div class="list-line"><span class="soft xs">STORAGE</span><span class="mono xs">${state.storageText}</span></div>
+          <div class="code-lux" style="margin-top:8px">${state.settings.banner}</div>
         </div>
       `;
     } else if (tab === "forge") {
       bh.innerHTML = `
         <div>
           <div class="kicker">CONFIGURATION</div>
-          <div class="page-title">Settings</div>
-          <div class="page-sub">Panel title, owner, host, WS path &amp; banner</div>
+          <div class="bay-title">Settings</div>
+          <div class="bay-sub">Panel title, owner, host, WS path &amp; banner</div>
         </div>
       `;
       v.innerHTML = `
-        <div class="glow-card" style="display:flex;flex-direction:column;gap:12px">
-          <label class="field-box"><span>PANEL TITLE</span><input id="cTitle" value="${state.settings.title}" /></label>
-          <label class="field-box"><span>OWNER NAME</span><input id="cOwner" value="${state.settings.owner}" /></label>
-          <label class="field-box"><span>HOST / DOMAIN</span><input id="cHost" value="${state.settings.host}" /></label>
-          <label class="field-box"><span>WS PATH</span><input id="cPath" value="${state.settings.wsPath}" /></label>
-          <label class="field-box"><span>BANNER</span><input id="cBanner" value="${state.settings.banner}" /></label>
+        <div class="lux-card" style="display:flex;flex-direction:column;gap:12px">
+          <label class="input-wrap"><span>PANEL TITLE</span><input id="cTitle" value="${state.settings.title}" /></label>
+          <label class="input-wrap"><span>OWNER NAME</span><input id="cOwner" value="${state.settings.owner}" /></label>
+          <label class="input-wrap"><span>HOST / DOMAIN</span><input id="cHost" value="${state.settings.host}" /></label>
+          <label class="input-wrap"><span>WS PATH</span><input id="cPath" value="${state.settings.wsPath}" /></label>
+          <label class="input-wrap"><span>BANNER</span><input id="cBanner" value="${state.settings.banner}" /></label>
           <div style="display:flex;gap:8px;margin-top:4px">
-            <button class="btn-outline" style="flex:1" type="button" onclick="copyText(JSON.stringify(state.settings,null,2),'Config')">Export JSON</button>
-            <button class="btn-action" style="flex:1" type="button" id="saveSetBtn">Save</button>
+            <button class="btn-sec" style="flex:1" type="button" onclick="copyText(JSON.stringify(state.settings,null,2),'Config')">Export JSON</button>
+            <button class="btn-act" style="flex:1" type="button" id="saveSetBtn">Save</button>
           </div>
         </div>
       `;
@@ -1198,15 +1199,15 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">ACCESS CONTROL</div>
-          <div class="page-title">Operators</div>
-          <div class="page-sub">Manage panel operators</div>
+          <div class="bay-title">Operators</div>
+          <div class="bay-sub">Manage panel operators</div>
         </div>
-        <div class="head-actions">
-          <button class="btn-action" type="button" onclick="openAdminModal()">+ Add Operator</button>
+        <div class="head-btns">
+          <button class="btn-act" type="button" onclick="openAdminModal()">+ Add Operator</button>
         </div>
       `;
       v.innerHTML = `
-        <div class="glow-card tbl-box">
+        <div class="lux-card tbl-wrap">
           <table>
             <thead><tr><th>Operator</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>
@@ -1214,8 +1215,8 @@
                 <tr>
                   <td><b>${a.name}</b></td>
                   <td class="mono xs">${a.role}</td>
-                  <td><span class="ok-tag">${a.status}</span></td>
-                  <td><button class="btn-outline sm danger" type="button" onclick="removeAdmin(${i})">Remove</button></td>
+                  <td><span class="tag-ok">${a.status}</span></td>
+                  <td><button class="btn-sec sm danger" type="button" onclick="removeAdmin(${i})">Remove</button></td>
                 </tr>
               `).join("")}
             </tbody>
@@ -1226,19 +1227,19 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">NOTIFICATIONS</div>
-          <div class="page-title">Telegram</div>
-          <div class="page-sub">Bot token, chat ID &amp; alert toggles</div>
+          <div class="bay-title">Telegram</div>
+          <div class="bay-sub">Bot token, chat ID &amp; alert toggles</div>
         </div>
       `;
       v.innerHTML = `
-        <div class="glow-card" style="display:flex;flex-direction:column;gap:12px">
-          <label class="field-box"><span>BOT TOKEN</span><input id="tTok" value="${state.settings.tgToken}" placeholder="123456:ABC..." /></label>
-          <label class="field-box"><span>CHAT ID</span><input id="tChat" value="${state.settings.tgChatId}" placeholder="-100..." /></label>
-          <label class="row-line" style="cursor:pointer"><span class="xs">Login Alerts</span><input type="checkbox" id="tLog" ${state.settings.tgNotifyLogin ? "checked" : ""} /></label>
-          <label class="row-line" style="cursor:pointer"><span class="xs">Quota Alerts</span><input type="checkbox" id="tQta" ${state.settings.tgNotifyQuota ? "checked" : ""} /></label>
+        <div class="lux-card" style="display:flex;flex-direction:column;gap:12px">
+          <label class="input-wrap"><span>BOT TOKEN</span><input id="tTok" value="${state.settings.tgToken}" placeholder="123456:ABC..." /></label>
+          <label class="input-wrap"><span>CHAT ID</span><input id="tChat" value="${state.settings.tgChatId}" placeholder="-100..." /></label>
+          <label class="list-line" style="cursor:pointer"><span class="xs">Login Alerts</span><input type="checkbox" id="tLog" ${state.settings.tgNotifyLogin ? "checked" : ""} /></label>
+          <label class="list-line" style="cursor:pointer"><span class="xs">Quota Alerts</span><input type="checkbox" id="tQta" ${state.settings.tgNotifyQuota ? "checked" : ""} /></label>
           <div style="display:flex;gap:8px">
-            <button class="btn-outline" style="flex:1" type="button" onclick="toast('Test alert sent')">Test</button>
-            <button class="btn-action" style="flex:1" type="button" id="saveTgBtn">Save</button>
+            <button class="btn-sec" style="flex:1" type="button" onclick="toast('Test alert sent')">Test</button>
+            <button class="btn-act" style="flex:1" type="button" id="saveTgBtn">Save</button>
           </div>
         </div>
       `;
@@ -1255,18 +1256,18 @@
       bh.innerHTML = `
         <div>
           <div class="kicker">ACTIVITY</div>
-          <div class="page-title">Live Logs</div>
-          <div class="page-sub">Live panel &amp; account events</div>
+          <div class="bay-title">Live Logs</div>
+          <div class="bay-sub">Live panel &amp; account events</div>
         </div>
-        <div class="head-actions">
-          <button class="btn-outline sm" type="button" onclick="state.logFilter='ALL';renderView('audit')">All</button>
-          <button class="btn-outline sm" type="button" onclick="state.logFilter='SSH';renderView('audit')">SSH</button>
-          <button class="btn-outline sm" type="button" onclick="state.logFilter='XRAY';renderView('audit')">Xray</button>
-          <button class="btn-outline sm danger" type="button" onclick="state.logs=[];addLog('Logs cleared');renderView('audit');toast('Logs cleared')">Clear</button>
+        <div class="head-btns">
+          <button class="btn-sec sm" type="button" onclick="state.logFilter='ALL';renderView('audit')">All</button>
+          <button class="btn-sec sm" type="button" onclick="state.logFilter='SSH';renderView('audit')">SSH</button>
+          <button class="btn-sec sm" type="button" onclick="state.logFilter='XRAY';renderView('audit')">Xray</button>
+          <button class="btn-sec sm danger" type="button" onclick="state.logs=[];addLog('Logs cleared');renderView('audit');toast('Logs cleared')">Clear</button>
         </div>
       `;
       v.innerHTML = `
-        <div class="glow-card mono xs">
+        <div class="lux-card mono xs">
           ${shown.map((l) => `<div style="padding:7px 0;border-bottom:1px solid rgba(148,163,184,.12)">${l}</div>`).join("")}
         </div>
       `;
@@ -1324,12 +1325,12 @@
   /* ═════════════ SUBTLE BACKGROUND PARTICLES ═════════════ */
   const fxCan = $("fxCanvas");
   const fxCtx = fxCan.getContext("2d");
-  let nodes = [];
+  let sparks = [];
 
-  function initNodes() {
+  function initSparks() {
     fxCan.width = window.innerWidth;
     fxCan.height = window.innerHeight;
-    nodes = Array.from({ length: 32 }, () => ({
+    sparks = Array.from({ length: 34 }, () => ({
       x: Math.random() * fxCan.width,
       y: Math.random() * fxCan.height,
       vx: (Math.random() - 0.5) * 0.35,
@@ -1337,15 +1338,15 @@
     }));
   }
   window.addEventListener("resize", () => {
-    initNodes();
+    initSparks();
     if (state.tab === "core" && !$("app").hidden) drawGraph();
   });
-  initNodes();
+  initSparks();
 
-  function tickNodes() {
+  function tickSparks() {
     fxCtx.clearRect(0, 0, fxCan.width, fxCan.height);
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
+    for (let i = 0; i < sparks.length; i++) {
+      const a = sparks[i];
       a.x += a.vx;
       a.y += a.vy;
       if (a.x < 0 || a.x > fxCan.width) a.vx *= -1;
@@ -1353,25 +1354,25 @@
 
       fxCtx.beginPath();
       fxCtx.arc(a.x, a.y, 1.5, 0, Math.PI * 2);
-      fxCtx.fillStyle = "rgba(0, 245, 212, 0.45)";
+      fxCtx.fillStyle = "rgba(0, 245, 212, 0.48)";
       fxCtx.fill();
 
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j];
+      for (let j = i + 1; j < sparks.length; j++) {
+        const b = sparks[j];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 105) {
+        if (d < 108) {
           fxCtx.beginPath();
           fxCtx.moveTo(a.x, a.y);
           fxCtx.lineTo(b.x, b.y);
-          fxCtx.strokeStyle = `rgba(139, 92, 246, ${(1 - d / 105) * 0.15})`;
+          fxCtx.strokeStyle = `rgba(168, 85, 247, ${(1 - d / 108) * 0.16})`;
           fxCtx.lineWidth = 0.8;
           fxCtx.stroke();
         }
       }
     }
-    requestAnimationFrame(tickNodes);
+    requestAnimationFrame(tickSparks);
   }
-  tickNodes();
+  tickSparks();
 
   syncLiveBadge();
   renderSubscriptionPage();
