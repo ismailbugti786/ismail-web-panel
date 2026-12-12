@@ -4,7 +4,7 @@
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
     core: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
-    ssh: '<svg viewBox="0 0 24 24" fill="none" stroke="#00f5d4" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>',
+    ssh: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#00f5d4" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>',
     xray: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
     engine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     vps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
@@ -12,21 +12,21 @@
     admins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="#00f5d4" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-    bolt: '<svg viewBox="0 0 24 24" fill="#ffbe0b"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    send: '<svg viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
-    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-    power: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>',
-    edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
-    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
-    qrGrid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
-    signal: '<svg viewBox="0 0 24 24" fill="none" stroke="#00f5d4" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
-    pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>',
-    refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>',
-    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
-    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffbe0b" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-    server: '<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
-    wave: '<svg viewBox="0 0 24 24" fill="none" stroke="#00f5d4" stroke-width="2"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M6 14l4-4 3 3 5-5"/></svg>'
+    gear: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00f5d4" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#ffbe0b"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    send: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ec4899" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    power: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
+    qrGrid: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+    signal: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#00f5d4" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg>',
+    pulse: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ec4899" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>',
+    refresh: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>',
+    link: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffbe0b" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    server: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#3b82f6" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
+    wave: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00f5d4" stroke-width="2"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M6 14l4-4 3 3 5-5"/></svg>'
   };
 
   if (!document.getElementById("ismail-pro-styles")) {
@@ -35,43 +35,41 @@
     st.textContent = `
       #sheetWrap{overflow-y:auto;padding:16px}
       #sheet{max-height:86vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-      .reactor-card .metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;align-items:start}
+      .reactor-card .metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 14px;align-items:start}
       .reactor-card .metrics-grid > div{display:flex;flex-direction:column;gap:4px;min-width:0}
       .reactor-card .m-head{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
       .reactor-card .m-dot-wrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.5px}
       .reactor-card .m-head .mono{white-space:nowrap;font-size:11px;flex-shrink:0}
       .reactor-card .m-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.35}
-      .ip-core-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-      .ip-core-tile{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.92),rgba(9,6,22,.97));border:1px solid rgba(168,85,247,.32);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;min-height:142px;cursor:pointer;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-      .ip-core-tile:hover{border-color:#00f5d4;box-shadow:0 0 20px rgba(0,245,212,.2)}
-      .ip-core-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1px;color:#e9d5ff}
-      .ip-core-top .live-ico{width:16px;height:16px}
-      .ip-core-big{font-family:var(--font-display);font-size:2rem;font-weight:800;line-height:1.05;margin:8px 0 4px;color:#fff}
-      .ip-core-big span{font-size:1rem;color:#cbd5e1;font-weight:600}
+      .ip-core-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+      .ip-core-tile{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.94),rgba(9,6,22,.98));border:1px solid rgba(168,85,247,.34);border-radius:20px;padding:15px 13px;display:flex;flex-direction:column;justify-content:space-between;min-height:138px;cursor:pointer;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.48)}
+      .ip-core-tile::before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:linear-gradient(90deg,#00f5d4,#ec4899,#ffbe0b);opacity:.75}
+      .ip-core-tile:hover{border-color:#00f5d4;box-shadow:0 0 22px rgba(0,245,212,.22);transform:translateY(-2px)}
+      .ip-core-top{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.9px;color:#e9d5ff}
+      .ip-core-top svg{width:15px;height:15px;flex-shrink:0}
+      .ip-core-big{font-family:var(--font-display);font-size:1.95rem;font-weight:800;line-height:1.05;margin:8px 0 4px;color:#fff}
+      .ip-core-big span{font-size:0.95rem;color:#cbd5e1;font-weight:600}
       .ip-core-sub{font-size:12px;color:#d8b4fe;line-height:1.35}
-      .ip-core-foot{font-family:var(--font-mono);font-size:12px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .ip-stream-card{background:linear-gradient(155deg,rgba(26,13,54,.92),rgba(9,6,22,.97));border:1px solid rgba(236,72,153,.36);border-radius:22px;padding:18px 16px;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+      .ip-core-foot{font-family:var(--font-mono);font-size:11.5px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ip-stream-card{background:linear-gradient(155deg,rgba(26,13,54,.94),rgba(9,6,22,.98));border:1px solid rgba(236,72,153,.38);border-radius:22px;padding:17px 15px;box-shadow:0 14px 36px rgba(0,0,0,.52)}
       .ip-stream-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
       .ip-stream-title{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:0.86rem;font-weight:800;letter-spacing:1.1px;color:#fff}
-      .ip-stream-title .live-ico{width:17px;height:17px}
-      .ip-stream-rates{font-family:var(--font-mono);font-size:12px;color:#00f5d4;text-align:right;white-space:nowrap}
-      .ip-stream-canvas{width:100%;height:112px;display:block;border-radius:14px;background:rgba(7,4,18,.85);border:1px solid rgba(168,85,247,.2)}
-      .ip-pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:12px;background:linear-gradient(135deg,rgba(32,15,66,.9),rgba(14,9,32,.95));border:1px solid rgba(236,72,153,.35);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
-      .ip-stat-pill .live-ico{width:16px;height:16px}
-      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#3b82f6 35%,#d946ef 70%,#ffbe0b 100%);color:#060412;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(217,70,239,.32);display:inline-flex;align-items:center;justify-content:center;gap:8px}
-      .ip-full-fire .live-ico{width:16px;height:16px}
-      .ip-proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-      .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(168,85,247,.26);background:rgba(24,12,50,.9);color:#e9d5ff;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer}
-      .ip-proto-btn.on{background:linear-gradient(90deg,#00f5d4 0%,#3b82f6 34%,#ec4899 68%,#ffbe0b 100%);color:#060412;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 18px rgba(236,72,153,.42),inset 0 0 10px rgba(255,255,255,.22)}
-      .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(168,85,247,.32);background:rgba(10,6,24,.92);color:#fff;font-size:14px;outline:none;margin-top:12px}
-      .ip-search:focus{border-color:#00f5d4;box-shadow:0 0 0 3px rgba(0,245,212,.18)}
-      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:linear-gradient(90deg,rgba(0,245,212,.14),rgba(236,72,153,.14));border:1px solid rgba(0,245,212,.35);color:#67e8f9;font-size:12px;font-weight:700;margin:12px 0 16px}
-      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#00f5d4;box-shadow:0 0 8px #00f5d4;animation:dotRadar 1.6s ease-out infinite}
-      .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.9),rgba(9,6,22,.96));backdrop-filter:blur(16px);border:1px solid rgba(217,70,239,.34);border-radius:20px;padding:18px 16px;margin-bottom:15px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+      .ip-stream-rates{font-family:var(--font-mono);font-size:11.5px;color:#00f5d4;text-align:right;white-space:nowrap}
+      .ip-stream-canvas{width:100%;height:112px;display:block;border-radius:14px;background:rgba(7,4,18,.88);border:1px solid rgba(168,85,247,.22)}
+      .ip-pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:13px}
+      .ip-stat-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(32,15,66,.92),rgba(14,9,32,.96));border:1px solid rgba(236,72,153,.36);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer}
+      .ip-full-fire{width:100%;padding:13px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,#00f5d4 0%,#3b82f6 35%,#d946ef 70%,#ffbe0b 100%);color:#060412;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 26px rgba(217,70,239,.34);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+      .ip-proto-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+      .ip-proto-btn{padding:11px 8px;border-radius:12px;border:1px solid rgba(168,85,247,.28);background:rgba(24,12,50,.92);color:#e9d5ff;font-weight:800;font-size:12px;letter-spacing:.8px;cursor:pointer}
+      .ip-proto-btn.on{background:linear-gradient(90deg,#00f5d4 0%,#3b82f6 34%,#ec4899 68%,#ffbe0b 100%);color:#060412;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 18px rgba(236,72,153,.45),inset 0 0 10px rgba(255,255,255,.24)}
+      .ip-search{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(168,85,247,.34);background:rgba(10,6,24,.94);color:#fff;font-size:14px;outline:none;margin-top:11px}
+      .ip-search:focus{border-color:#00f5d4;box-shadow:0 0 0 3px rgba(0,245,212,.2)}
+      .ip-live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:linear-gradient(90deg,rgba(0,245,212,.14),rgba(236,72,153,.14));border:1px solid rgba(0,245,212,.36);color:#67e8f9;font-size:12px;font-weight:700;margin:12px 0 15px}
+      .ip-live-dot{width:8px;height:8px;border-radius:50%;background:#00f5d4;box-shadow:0 0 8px #00f5d4}
+      .ip-acct-card{position:relative;background:linear-gradient(155deg,rgba(28,14,56,.92),rgba(9,6,22,.97));backdrop-filter:blur(16px);border:1px solid rgba(217,70,239,.36);border-radius:20px;padding:17px 15px;margin-bottom:14px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.52)}
       .ip-acct-card::before{content:"";position:absolute;top:0;left:6%;right:6%;height:2px;background:linear-gradient(90deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b);pointer-events:none}
       .ip-acct-card::after{content:"";position:absolute;right:0;bottom:0;width:28px;height:28px;border-right:2.5px solid #ec4899;border-bottom:2.5px solid #00f5d4;border-bottom-right-radius:20px;pointer-events:none}
-      .ip-card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+      .ip-card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:13px}
       .ip-hex{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#7e22ce,#db2777);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
       .ip-hex.hot{background:linear-gradient(135deg,#00f5d4,#ffbe0b);color:#060412}
       .ip-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -80,55 +78,37 @@
       .ip-tag-on{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(0,245,212,.18);color:#00f5d4;font-weight:700}
       .ip-sub-meta{font-size:12px;color:#d8b4fe;margin-top:3px}
       .ip-uuid-row{display:flex;align-items:center;gap:8px;font-family:monospace;font-size:12px;color:#e2e8f0;margin-top:5px}
-      .ip-quota-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.6px;margin-bottom:6px}
-      .ip-bar-bg{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:14px}
+      .ip-quota-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.5px;margin-bottom:6px;gap:6px}
+      .ip-bar-bg{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:13px}
       .ip-bar-fg{height:100%;border-radius:999px;background:linear-gradient(90deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b)}
-      .ip-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
-      .ip-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-      .ip-mini-box{background:rgba(10,6,24,.9);border:1px solid rgba(168,85,247,.24);border-radius:12px;padding:10px 11px}
-      .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#c084fc;margin-bottom:3px}
-      .ip-mini-val{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .ip-btn-row{display:flex;align-items:center;gap:8px}
-      .ip-btn-info{flex:1;padding:10px 12px;border:none;border-radius:12px;background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899);color:#060412;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-      .ip-btn-info .live-ico{width:15px;height:15px}
-      .ip-btn-dis{flex:1;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,42,133,.42);background:linear-gradient(135deg,rgba(82,12,46,.9),rgba(42,8,28,.95));color:#fda4af;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-      .ip-btn-dis .live-ico{width:15px;height:15px}
-      .ip-sq-btn{width:38px;height:38px;border-radius:11px;border:1px solid rgba(168,85,247,.28);background:rgba(24,13,52,.92);color:#e9d5ff;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
+      .ip-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:11px}
+      .ip-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:11px}
+      .ip-mini-box{background:rgba(10,6,24,.92);border:1px solid rgba(168,85,247,.25);border-radius:12px;padding:10px 10px;min-width:0}
+      .ip-mini-lbl{font-size:10px;font-weight:800;letter-spacing:.5px;color:#c084fc;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ip-mini-val{font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ip-btn-row{display:flex;align-items:center;gap:7px}
+      .ip-btn-info{flex:1;padding:10px 11px;border:none;border-radius:12px;background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899);color:#060412;font-weight:800;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+      .ip-btn-dis{flex:1;padding:10px 11px;border-radius:12px;border:1px solid rgba(255,42,133,.45);background:linear-gradient(135deg,rgba(82,12,46,.92),rgba(42,8,28,.96));color:#fda4af;font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+      .ip-sq-btn{width:37px;height:37px;border-radius:11px;border:1px solid rgba(168,85,247,.3);background:rgba(24,13,52,.94);color:#e9d5ff;cursor:pointer;display:inline-grid;place-items:center;flex-shrink:0}
       .ip-sq-btn:hover{border-color:#00f5d4;color:#fff}
-      .ip-sq-btn .live-ico{width:15px;height:15px}
       .ip-step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0;align-items:end}
       .ip-step-grid .field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;height:100%}
-      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,24,.92);border:1px solid rgba(168,85,247,.28);border-radius:12px;padding:7px 6px;min-height:40px}
+      .ip-step-box{display:flex;align-items:center;justify-content:space-between;background:rgba(10,6,24,.94);border:1px solid rgba(168,85,247,.3);border-radius:12px;padding:7px 6px;min-height:40px}
       .ip-step-btn{width:26px;height:26px;border:none;border-radius:8px;background:rgba(0,245,212,.18);color:#00f5d4;font-weight:800;font-size:15px;cursor:pointer}
       .ip-info-hero{background:linear-gradient(135deg,#00f5d4,#3b82f6,#ec4899,#ffbe0b);border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;color:#060412;font-weight:800;margin:4px 0}
       .ip-kv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:13px}
       .ip-kv-k{font-size:11px;font-weight:800;letter-spacing:.7px;color:#c084fc}
       .ip-kv-val-wrap{display:inline-flex;align-items:center;gap:8px}
-      .ip-payload{background:#090517;border:1px solid rgba(236,72,153,.3);border-radius:12px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#00f5d4;word-break:break-all;margin:4px 0}
+      .ip-payload{background:#090517;border:1px solid rgba(236,72,153,.32);border-radius:12px;padding:11px;font-family:monospace;font-size:12px;line-height:1.45;color:#00f5d4;word-break:break-all;margin:4px 0}
       .ip-qr-box{background:#fff;padding:10px;border-radius:14px;width:180px;height:180px;margin:4px auto;display:grid;place-items:center}
-      .ip-uri-item{background:rgba(14,8,32,.94);border:1px solid rgba(168,85,247,.26);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-      .ip-banner-box{background:#090517;border:1px dashed rgba(255,190,11,.42);border-radius:12px;padding:10px 12px;font-family:monospace;font-size:12px;color:#fde047}
+      .ip-uri-item{background:rgba(14,8,32,.95);border:1px solid rgba(168,85,247,.28);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+      .ip-banner-box{background:#090517;border:1px dashed rgba(255,190,11,.45);border-radius:12px;padding:10px 12px;font-family:monospace;font-size:12px;color:#fde047}
     `;
     document.head.appendChild(st);
   }
 
-  function ico(name, animClass = "") {
-    return `<span class="live-ico ${animClass}">${ICONS[name] || ""}</span>`;
-  }
-
-  document.querySelectorAll("[data-i]").forEach((el) => {
-    const anim = el.classList.contains("spin-slow") ? "spin-slow"
-      : el.classList.contains("pulse") ? "pulse"
-      : el.classList.contains("float-y") ? "float-y"
-      : el.classList.contains("wave") ? "wave"
-      : el.classList.contains("bolt-live") ? "bolt-live" : "";
-    el.innerHTML = ICONS[el.dataset.i] || "";
-    if (anim && !el.classList.contains("live-ico")) el.classList.add("live-ico", anim);
-  });
-
-  document.querySelectorAll("[data-nav-i]").forEach((el) => {
-    el.innerHTML = ICONS[el.dataset.navI] || "";
-  });
+  document.querySelectorAll("[data-i]").forEach((el) => (el.innerHTML = ICONS[el.dataset.i] || ""));
+  document.querySelectorAll("[data-nav-i]").forEach((el) => (el.innerHTML = ICONS[el.dataset.navI] || ""));
 
   const state = {
     tab: "core",
@@ -155,29 +135,29 @@
       title: "ISMAIL WEBPANEL",
       host: "mr.ismailbugti.ggff.net",
       wsPath: "/ismail",
-      banner: "ISMAIL BUGTI VPS · ULTRA FAST ROUTE",
+      banner: "OWNER: iSMaiL_BuGTi · ISMAIL BUGTI VPS · ULTRA FAST ROUTE",
       tgToken: "",
       tgChatId: "",
       tgNotifyLogin: true,
       tgNotifyQuota: true
     },
     admins: [
-      { name: "ISMAIL BUGTI", role: "SUPER", status: "active" }
+      { name: "iSMaiL_BuGTi", role: "SUPER", status: "active" }
     ],
     services: [
-      { id: "haproxy", name: "HAProxy Router", desc: "Public 80 / 443 Multiplexer", mem: "running 44.12 MB", state: "running", icon: "gear", anim: "spin-slow" },
-      { id: "nginx", name: "Nginx Router & TLS", desc: "ACME & Panel HTTPS", mem: "running 39.05 MB", state: "running", icon: "gear", anim: "spin-slow" },
-      { id: "dropbear", name: "Dropbear SSH", desc: "Direct Tunnel Ports 109 / 143", mem: "running 1.05 MB", state: "running", icon: "gear", anim: "pulse" },
-      { id: "wsproxy", name: "iSMaiL WS-Proxy", desc: "GET /ismail 101 + Real-IP Bridge", mem: "running 13.84 MB", state: "running", icon: "gear", anim: "wave" },
-      { id: "xray", name: "Xray-Core Engine", desc: "VLESS · VMess · Trojan · XHTTP", mem: "running 41.20 MB", state: "running", icon: "bolt", anim: "bolt-live" },
-      { id: "guard", name: "iSMaiL Guard", desc: "GB Quota · Expiry · IP Enforcer", mem: "running 16.10 MB", state: "running", icon: "gear", anim: "pulse" },
-      { id: "tgbot", name: "Telegram Bot", desc: "Full User & Server Control", mem: "-", state: "stopped", icon: "send", anim: "float-y" },
-      { id: "webpanel", name: "iSMaiL Webpanel", desc: "Command Deck", mem: "running 35.18 MB", state: "running", icon: "gear", anim: "spin-slow" }
+      { id: "haproxy", name: "HAProxy Router", desc: "Public 80 / 443 Multiplexer", mem: "running 44.12 MB", state: "running", icon: "gear" },
+      { id: "nginx", name: "Nginx Router & TLS", desc: "ACME & Panel HTTPS", mem: "running 39.05 MB", state: "running", icon: "gear" },
+      { id: "dropbear", name: "Dropbear SSH", desc: "Direct Tunnel Ports 109 / 143", mem: "running 1.05 MB", state: "running", icon: "gear" },
+      { id: "wsproxy", name: "iSMaiL WS-Proxy", desc: "GET /ismail 101 + Real-IP Bridge", mem: "running 13.84 MB", state: "running", icon: "gear" },
+      { id: "xray", name: "Xray-Core Engine", desc: "VLESS · VMess · Trojan · XHTTP", mem: "running 41.20 MB", state: "running", icon: "bolt" },
+      { id: "guard", name: "iSMaiL Guard", desc: "GB Quota · Expiry · IP Enforcer", mem: "running 16.10 MB", state: "running", icon: "gear" },
+      { id: "tgbot", name: "Telegram Bot", desc: "Full User & Server Control", mem: "-", state: "stopped", icon: "send" },
+      { id: "webpanel", name: "iSMaiL Webpanel", desc: "Command Deck", mem: "running 35.18 MB", state: "running", icon: "gear" }
     ],
     sshUsers: [],
     xrayUsers: [],
     logs: [
-      "[CORE] ISMAIL WEBPANEL initialized",
+      "[CORE] ISMAIL WEBPANEL initialized · OWNER: iSMaiL_BuGTi",
       "[SSH] 0 SSH accounts active",
       "[XRAY] 0 Xray accounts active"
     ]
@@ -383,7 +363,7 @@
               <div style="font-size:12px;font-weight:700">${c.label}</div>
               <div class="mono tiny muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.uri}</div>
             </div>
-            <button class="ip-sq-btn" type="button" onclick="copyText('${c.uri}','Config Link')">${ico("copy", "pulse")}</button>
+            <button class="ip-sq-btn" type="button" onclick="copyText('${c.uri}','Config Link')">${ICONS.copy}</button>
           </div>
         `).join("")
       : `<div class="ip-payload">${getSshPayload()}</div>`;
@@ -436,7 +416,7 @@
         ${extraHtml}
 
         <div style="display:flex;gap:8px;margin-top:4px">
-          <button class="btn" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ico("copy", "pulse")} Copy Sub Link</button>
+          <button class="btn" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.copy} Copy Sub Link</button>
           <button class="btn btn-flame" style="flex:1" type="button" onclick="window.location.hash='';location.reload()">Open Panel</button>
         </div>
       </div>
@@ -552,7 +532,7 @@
           <div class="kicker">SUBSCRIPTION LINK</div>
           <h3 style="font-family:var(--font-display);margin:2px 0 0">${key} (${type.toUpperCase()})</h3>
         </div>
-        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
+        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
 
       <div class="sub-hero-stats">
@@ -573,7 +553,7 @@
       <div class="ip-payload">${subUrl}</div>
 
       <div style="display:flex;gap:8px;margin-top:4px">
-        <button class="btn" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ico("copy", "pulse")} Copy Link</button>
+        <button class="btn" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.copy} Copy Link</button>
         <button class="btn btn-flame" style="flex:1" type="button" onclick="closeModal();window.location.hash='#sub/${type}/${encodeURIComponent(key)}';renderSubscriptionPage()">Preview Page</button>
       </div>
     `);
@@ -613,7 +593,7 @@
           <div class="kicker">ACCOUNT INFO</div>
           <h3 style="font-family:var(--font-display);margin:2px 0 0">SSH Account: ${u.user}</h3>
         </div>
-        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
+        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
 
       <div class="ip-info-hero">
@@ -624,15 +604,15 @@
       <div style="border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:8px">
         <div class="ip-kv">
           <span class="ip-kv-k">USERNAME</span>
-          <span class="ip-kv-val-wrap"><b>${u.user}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${u.user}','Username')">${ico("copy", "pulse")}</button></span>
+          <span class="ip-kv-val-wrap"><b>${u.user}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${u.user}','Username')">${ICONS.copy}</button></span>
         </div>
         <div class="ip-kv">
           <span class="ip-kv-k">PASSWORD</span>
-          <span class="ip-kv-val-wrap"><b>${u.pass}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${u.pass}','Password')">${ico("copy", "pulse")}</button></span>
+          <span class="ip-kv-val-wrap"><b>${u.pass}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${u.pass}','Password')">${ICONS.copy}</button></span>
         </div>
         <div class="ip-kv">
           <span class="ip-kv-k">HOST / SNI</span>
-          <span class="ip-kv-val-wrap mono tiny"><b>${host}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${host}','Host')">${ico("copy", "pulse")}</button></span>
+          <span class="ip-kv-val-wrap mono tiny"><b>${host}</b> <button class="ip-sq-btn" type="button" onclick="copyText('${host}','Host')">${ICONS.copy}</button></span>
         </div>
         <div class="ip-kv">
           <span class="ip-kv-k">EXPIRY</span>
@@ -644,12 +624,12 @@
         </div>
         <div class="ip-kv">
           <span class="ip-kv-k">SUB LINK</span>
-          <span class="ip-kv-val-wrap"><button class="btn sm" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ico("link", "pulse")} Copy Sub</button></span>
+          <span class="ip-kv-val-wrap"><button class="btn sm" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.link} Copy Sub</button></span>
         </div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
-        <button class="btn sm" type="button" onclick="resetSshQuota(${idx});openSshInfo(${idx})">${ico("refresh", "spin-slow")} Reset GB</button>
+        <button class="btn sm" type="button" onclick="resetSshQuota(${idx});openSshInfo(${idx})">${ICONS.refresh} Reset GB</button>
         <button class="btn sm" type="button" onclick="renewSshDays(${idx},30);openSshInfo(${idx})">+30 Days</button>
       </div>
 
@@ -665,8 +645,8 @@
       <div class="ip-payload">${payload}</div>
 
       <div style="display:flex;gap:8px;margin-top:4px">
-        <button class="btn" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px" type="button" id="btnCopySshPayload">${ico("copy", "pulse")} Copy Payload</button>
-        <button class="btn btn-flame" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px" type="button" id="btnCopySshFull">${ico("copy", "pulse")} Copy Full Account</button>
+        <button class="btn" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px" type="button" id="btnCopySshPayload">${ICONS.copy} Copy Payload</button>
+        <button class="btn btn-flame" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px" type="button" id="btnCopySshFull">${ICONS.copy} Copy Full Account</button>
       </div>
     `);
 
@@ -689,7 +669,7 @@
             <div class="kicker">SSH PROVISIONER</div>
             <h3 style="font-family:var(--font-display);margin:2px 0 0">${existing ? "Edit SSH Account" : "Create SSH Account"}</h3>
           </div>
-          <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
+          <button class="ip-sq-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
         </div>
 
         <label class="field">
@@ -823,15 +803,15 @@
           <div class="kicker">XRAY URIS, SUB &amp; QR</div>
           <h3 style="font-family:var(--font-display);margin:2px 0 0">${x.name} · ${x.proto}</h3>
         </div>
-        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
+        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
       </div>
 
       <div class="ip-qr-box">${makeQrSvg(active.uri)}</div>
       <div style="text-align:center;font-size:12px;color:#00f5d4;font-weight:700">${active.label}</div>
 
       <div style="display:flex;gap:8px">
-        <button class="btn sm" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ico("link", "pulse")} Copy Sub Link</button>
-        <button class="btn sm" style="flex:1" type="button" onclick="rotateXrayUuid(${idx})">${ico("refresh", "spin-slow")} Rotate UUID</button>
+        <button class="btn sm" style="flex:1" type="button" onclick="copyText('${subUrl}','Subscription Link')">${ICONS.link} Copy Sub Link</button>
+        <button class="btn sm" style="flex:1" type="button" onclick="rotateXrayUuid(${idx})">${ICONS.refresh} Rotate UUID</button>
       </div>
 
       ${configs.map((cfg, i) => `
@@ -841,13 +821,13 @@
             <div class="mono tiny muted" style="word-break:break-all">${cfg.uri.slice(0, 46)}...</div>
           </div>
           <div style="display:flex;gap:6px">
-            <button class="ip-sq-btn" type="button" title="Show QR" onclick="openXrayQr(${idx}, ${i})">${ico("qrGrid", "pulse")}</button>
-            <button class="ip-sq-btn" type="button" title="Copy Link" onclick="copyText('${cfg.uri}', '${x.proto} Link')">${ico("copy", "pulse")}</button>
+            <button class="ip-sq-btn" type="button" title="Show QR" onclick="openXrayQr(${idx}, ${i})">${ICONS.qrGrid}</button>
+            <button class="ip-sq-btn" type="button" title="Copy Link" onclick="copyText('${cfg.uri}', '${x.proto} Link')">${ICONS.copy}</button>
           </div>
         </div>
       `).join("")}
 
-      <button class="ip-full-fire" style="margin-top:4px" type="button" id="copyAllXrayBtn">${ico("copy", "pulse")} Copy All 5 Config Links</button>
+      <button class="ip-full-fire" style="margin-top:4px" type="button" id="copyAllXrayBtn">${ICONS.copy} Copy All 5 Config Links</button>
     `);
 
     $("copyAllXrayBtn").onclick = () => {
@@ -871,7 +851,7 @@
             <div class="kicker">XRAY PROVISIONER</div>
             <h3 style="font-family:var(--font-display);margin:2px 0 0">${existing ? "Edit" : "Create"} ${proto} Client</h3>
           </div>
-          <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
+          <button class="ip-sq-btn" type="button" onclick="closeModal()">${ICONS.x}</button>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -996,13 +976,7 @@
     const svc = state.services.find((s) => s.id === id);
     if (!svc) return;
     openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:flex-start">
-        <div style="display:flex;align-items:center;gap:10px">
-          <span style="width:24px;height:24px" class="live-ico ${svc.anim || "spin-slow"}">${ICONS[svc.icon] || ""}</span>
-          <h3 style="font-family:var(--font-display);margin:0">${svc.name}</h3>
-        </div>
-        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
-      </div>
+      <h3 style="font-family:var(--font-display)">${svc.name}</h3>
       <p class="tiny muted">${svc.desc}</p>
       <div class="ip-banner-box">PID Status: ${svc.state.toUpperCase()} · Memory: ${svc.mem}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
@@ -1037,12 +1011,9 @@
 
   window.openAddAdminModal = () => {
     openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:flex-start">
-        <div>
-          <div class="kicker">ACCESS CONTROL</div>
-          <h3 style="font-family:var(--font-display);margin:2px 0 0">Add Panel Operator</h3>
-        </div>
-        <button class="ip-sq-btn" type="button" onclick="closeModal()">${ico("x", "pulse")}</button>
+      <div>
+        <div class="kicker">ACCESS CONTROL</div>
+        <h3 style="font-family:var(--font-display);margin:2px 0 0">Add Panel Operator</h3>
       </div>
       <label class="field"><span>ADMIN USERNAME</span><input id="admName" placeholder="Enter username" /></label>
       <label class="field">
@@ -1196,8 +1167,8 @@
           <div class="bay-sub">Real-time reactor load, multiplexed 80/443 health &amp; interactive service tiles</div>
         </div>
         <div class="head-actions">
-          <button class="btn-sync" id="syncBtn">${ico("refresh", "spin-slow")} Sync</button>
-          <button class="btn-launcher" id="launcherBtn">${ico("bolt", "bolt-live")} Turbo Boost</button>
+          <button class="btn-sync" id="syncBtn">↻ Sync</button>
+          <button class="btn-launcher" id="launcherBtn">✦ Turbo Boost</button>
         </div>
       `;
 
@@ -1245,28 +1216,28 @@
 
         <section class="ip-core-grid">
           <div class="ip-core-tile" onclick="switchTab('tunnels')">
-            <div class="ip-core-top">${ico("ssh", "wave")}<span>SSH ACCOUNTS</span></div>
+            <div class="ip-core-top">${ICONS.ssh}<span>SSH ACCOUNTS</span></div>
             <div class="ip-core-big" style="color:#00f5d4">${state.sshUsers.length} <span>accounts</span></div>
             <div class="ip-core-sub"><span style="color:#ffbe0b">●</span> ${sshLiveCount} live</div>
             <div class="ip-core-foot" style="color:#d8b4fe">path ${state.settings.wsPath || "/ismail"}</div>
           </div>
 
           <div class="ip-core-tile" onclick="switchTab('forge')">
-            <div class="ip-core-top">${ico("lock", "float-y")}<span>SSL &amp; DOMAIN</span></div>
+            <div class="ip-core-top">${ICONS.lock}<span>SSL &amp; DOMAIN</span></div>
             <div class="ip-core-big" style="color:#ffbe0b">${state.sslDays} <span>days valid</span></div>
             <div class="ip-core-sub"><span style="color:#00f5d4">●</span> TLS Active</div>
             <div class="ip-core-foot" style="color:#67e8f9">${state.settings.host}</div>
           </div>
 
           <div class="ip-core-tile" onclick="switchTab('engine')">
-            <div class="ip-core-top">${ico("gear", "spin-slow")}<span>ACTIVE STACK</span></div>
+            <div class="ip-core-top">${ICONS.gear}<span>ACTIVE STACK</span></div>
             <div class="ip-core-big" style="color:#ec4899">${runningCount} <span>/ ${state.services.length} active</span></div>
             <div class="ip-core-sub">Daemons Online</div>
             <div class="ip-core-foot" style="color:#ffbe0b">80 · 443 · 109 · 143</div>
           </div>
 
           <div class="ip-core-tile" onclick="switchTab('telemetry')">
-            <div class="ip-core-top">${ico("server", "pulse")}<span>VPS INFO</span></div>
+            <div class="ip-core-top">${ICONS.server}<span>VPS INFO</span></div>
             <div class="ip-core-big" style="font-size:1.15rem;color:#38bdf8">${state.vpsIp}</div>
             <div class="ip-core-sub">${state.vpsOs}</div>
             <div class="ip-core-foot" style="color:#00f5d4">${state.vpsUptime}</div>
@@ -1275,7 +1246,7 @@
 
         <section class="ip-stream-card">
           <div class="ip-stream-hdr">
-            <div class="ip-stream-title">${ico("wave", "wave")}<span>LIVE TRAFFIC STREAM</span></div>
+            <div class="ip-stream-title">${ICONS.wave}<span>LIVE TRAFFIC STREAM</span></div>
             <div class="ip-stream-rates">↓ ${state.downBps} B/s · ↑ ${state.upBps} B/s</div>
           </div>
           <canvas id="streamCanvas" class="ip-stream-canvas"></canvas>
@@ -1292,7 +1263,7 @@
                 <div>
                   <div class="svc-top">
                     <span class="svc-name">${s.name}</span>
-                    <span style="width:17px;height:17px" class="live-ico ${s.anim || "spin-slow"}">${ICONS[s.icon] || ""}</span>
+                    <span>${ICONS[s.icon] || ""}</span>
                   </div>
                   <div class="svc-desc">${s.desc}</div>
                 </div>
@@ -1338,11 +1309,11 @@
 
       v.innerHTML = `
         <div class="ip-pill-row">
-          <button class="ip-stat-pill" type="button" onclick="toast('Connected IPs: ${liveTotal}')">${ico("signal", "pulse")} Connected IPs (${liveTotal})</button>
-          <button class="ip-stat-pill" type="button" onclick="toast('Live SSH Users: ${liveTotal}')">${ico("pulse", "pulse")} Live Users (${liveTotal})</button>
+          <button class="ip-stat-pill" type="button" onclick="toast('Connected IPs: ${liveTotal}')">${ICONS.signal} Connected IPs (${liveTotal})</button>
+          <button class="ip-stat-pill" type="button" onclick="toast('Live SSH Users: ${liveTotal}')">${ICONS.pulse} Live Users (${liveTotal})</button>
         </div>
 
-        <button class="ip-full-fire" type="button" onclick="openSshModal()">${ico("bolt", "bolt-live")} + Create SSH Account</button>
+        <button class="ip-full-fire" type="button" onclick="openSshModal()">+ Create SSH Account</button>
 
         <input class="ip-search" id="sshSearchBox" type="search" placeholder="Search SSH account or owner..." value="${state.sshSearch}" />
 
@@ -1391,16 +1362,16 @@
               </div>
 
               <div style="display:flex;gap:8px;margin-bottom:10px">
-                <button class="btn sm" style="flex:1" type="button" onclick="openSubModal('ssh','${u.user}')">${ico("link", "pulse")} Sub Link</button>
-                <button class="btn sm" style="flex:1" type="button" onclick="resetSshQuota(${idx})">${ico("refresh", "spin-slow")} Reset GB</button>
+                <button class="btn sm" style="flex:1" type="button" onclick="openSubModal('ssh','${u.user}')">${ICONS.link} Sub Link</button>
+                <button class="btn sm" style="flex:1" type="button" onclick="resetSshQuota(${idx})">${ICONS.refresh} Reset GB</button>
                 <button class="btn sm" style="flex:1" type="button" onclick="renewSshDays(${idx},30)">+30d</button>
               </div>
 
               <div class="ip-btn-row">
                 <button class="ip-btn-info" type="button" onclick="openSshInfo(${idx})">Info</button>
-                <button class="ip-btn-dis" type="button" onclick="toggleSshUser(${idx})">${ico("power", "pulse")} ${u.status === "ACTIVE" ? "Disable" : "Enable"}</button>
-                <button class="ip-sq-btn" type="button" title="Edit" onclick="openSshModal(${idx})">${ico("edit", "float-y")}</button>
-                <button class="ip-sq-btn" type="button" title="Delete" onclick="deleteSshUser(${idx})">${ico("trash", "pulse")}</button>
+                <button class="ip-btn-dis" type="button" onclick="toggleSshUser(${idx})">${ICONS.power} ${u.status === "ACTIVE" ? "Disable" : "Enable"}</button>
+                <button class="ip-sq-btn" type="button" title="Edit" onclick="openSshModal(${idx})">${ICONS.edit}</button>
+                <button class="ip-sq-btn" type="button" title="Delete" onclick="deleteSshUser(${idx})">${ICONS.trash}</button>
               </div>
             </div>
           `;
@@ -1430,11 +1401,11 @@
 
       v.innerHTML = `
         <div class="ip-pill-row">
-          <button class="ip-stat-pill" type="button" onclick="toast('Connected Xray IPs: ${liveTotal}')">${ico("signal", "pulse")} Connected IPs (${liveTotal})</button>
-          <button class="ip-stat-pill" type="button" onclick="toast('Live Xray Users: ${liveTotal}')">${ico("pulse", "pulse")} Live Users (${liveTotal})</button>
+          <button class="ip-stat-pill" type="button" onclick="toast('Connected Xray IPs: ${liveTotal}')">${ICONS.signal} Connected IPs (${liveTotal})</button>
+          <button class="ip-stat-pill" type="button" onclick="toast('Live Xray Users: ${liveTotal}')">${ICONS.pulse} Live Users (${liveTotal})</button>
         </div>
 
-        <button class="ip-full-fire" type="button" onclick="openXrayModal()">${ico("bolt", "bolt-live")} + Create ${state.xrayProto}</button>
+        <button class="ip-full-fire" type="button" onclick="openXrayModal()">+ Create ${state.xrayProto}</button>
 
         <div class="ip-proto-tabs">
           ${["VLESS", "VMESS", "TROJAN"].map((p) => `
@@ -1465,8 +1436,8 @@
                   <div class="ip-sub-meta">${x.proto} · cap ${x.userLimit === 0 ? "∞" : x.userLimit} Users · exp ${x.expiry}</div>
                   <div class="ip-uuid-row">
                     <span>${x.uuid.slice(0, 22)}...</span>
-                    <button class="ip-sq-btn" style="width:30px;height:30px" type="button" title="Copy UUID" onclick="copyText('${x.uuid}','UUID')">${ico("copy", "pulse")}</button>
-                    <button class="ip-sq-btn" style="width:30px;height:30px" type="button" title="Rotate UUID" onclick="rotateXrayUuid(${idx})">${ico("refresh", "spin-slow")}</button>
+                    <button class="ip-sq-btn" style="width:30px;height:30px" type="button" title="Copy UUID" onclick="copyText('${x.uuid}','UUID')">${ICONS.copy}</button>
+                    <button class="ip-sq-btn" style="width:30px;height:30px" type="button" title="Rotate UUID" onclick="rotateXrayUuid(${idx})">${ICONS.refresh}</button>
                   </div>
                 </div>
               </div>
@@ -1493,15 +1464,15 @@
               </div>
 
               <div style="display:flex;gap:8px;margin-bottom:10px">
-                <button class="btn sm" style="flex:1" type="button" onclick="openSubModal('xray','${x.name}')">${ico("link", "pulse")} Sub Link</button>
-                <button class="btn sm" style="flex:1" type="button" onclick="copyText('${getSubLink("xray", x.name)}','Subscription Link')">${ico("copy", "pulse")} Copy Sub</button>
+                <button class="btn sm" style="flex:1" type="button" onclick="openSubModal('xray','${x.name}')">${ICONS.link} Sub Link</button>
+                <button class="btn sm" style="flex:1" type="button" onclick="copyText('${getSubLink("xray", x.name)}','Subscription Link')">${ICONS.copy} Copy Sub</button>
               </div>
 
               <div class="ip-btn-row">
-                <button class="ip-btn-info" type="button" onclick="openXrayQr(${idx}, 0)">${ico("qrGrid", "pulse")} Links &amp; QR</button>
-                <button class="ip-btn-dis" type="button" onclick="toggleXrayUser(${idx})">${ico("power", "pulse")} ${x.status === "ACTIVE" ? "Disable" : "Enable"}</button>
-                <button class="ip-sq-btn" type="button" title="Edit" onclick="openXrayModal(${idx})">${ico("edit", "float-y")}</button>
-                <button class="ip-sq-btn" type="button" title="Delete" onclick="deleteXrayUser(${idx})">${ico("trash", "pulse")}</button>
+                <button class="ip-btn-info" type="button" onclick="openXrayQr(${idx}, 0)">${ICONS.qrGrid} Links &amp; QR</button>
+                <button class="ip-btn-dis" type="button" onclick="toggleXrayUser(${idx})">${ICONS.power} ${x.status === "ACTIVE" ? "Disable" : "Enable"}</button>
+                <button class="ip-sq-btn" type="button" title="Edit" onclick="openXrayModal(${idx})">${ICONS.edit}</button>
+                <button class="ip-sq-btn" type="button" title="Delete" onclick="deleteXrayUser(${idx})">${ICONS.trash}</button>
               </div>
             </div>
           `;
@@ -1529,19 +1500,16 @@
           <div class="bay-sub">Start, restart, or stop core VPS services</div>
         </div>
         <div class="head-actions">
-          <button class="btn-launcher" type="button" onclick="restartAllServices()">${ico("refresh", "spin-slow")} Restart All Services</button>
+          <button class="btn-launcher" type="button" onclick="restartAllServices()">↻ Restart All Services</button>
         </div>
       `;
       v.innerHTML = `
         <div class="card">
           ${state.services.map((s) => `
             <div class="row-between">
-              <div style="display:flex;align-items:center;gap:10px">
-                <span style="width:20px;height:20px" class="live-ico ${s.anim || "spin-slow"}">${ICONS[s.icon] || ""}</span>
-                <div>
-                  <b>${s.name}</b>
-                  <div class="tiny mono ${s.state === "running" ? "st-run" : "st-stop"}">${s.state} · ${s.mem}</div>
-                </div>
+              <div>
+                <b>${s.name}</b>
+                <div class="tiny mono ${s.state === "running" ? "st-run" : "st-stop"}">${s.state} · ${s.mem}</div>
               </div>
               <div style="display:flex;gap:6px">
                 <button class="btn sm btn-flame" onclick="setSvcState('${s.id}','running')">Restart</button>
@@ -1586,7 +1554,7 @@
           <label class="field"><span>WEBSOCKET PATH</span><input id="cfgPath" value="${state.settings.wsPath}" /></label>
           <label class="field"><span>SSH BANNER</span><input id="cfgBanner" value="${state.settings.banner}" /></label>
           <div style="display:flex;gap:8px;margin-top:4px">
-            <button class="btn" style="flex:1" type="button" id="copyCfgBtn">${ico("copy", "pulse")} Export Config</button>
+            <button class="btn" style="flex:1" type="button" id="copyCfgBtn">Export Config</button>
             <button class="btn btn-flame" style="flex:1" type="button" id="saveCfgBtn">Save Settings</button>
           </div>
         </div>
@@ -1610,7 +1578,7 @@
           <div class="bay-sub">Panel owner &amp; operator accounts</div>
         </div>
         <div class="head-actions">
-          <button class="btn-launcher" type="button" onclick="openAddAdminModal()">${ico("bolt", "bolt-live")} + Add Operator</button>
+          <button class="btn-launcher" type="button" onclick="openAddAdminModal()">+ Add Operator</button>
         </div>
       `;
       v.innerHTML = `
@@ -1653,7 +1621,7 @@
             <input type="checkbox" id="tgQuotaChk" ${state.settings.tgNotifyQuota ? "checked" : ""} />
           </label>
           <div style="display:flex;gap:8px;margin-top:4px">
-            <button class="btn" style="flex:1" type="button" id="testTgBtn">${ico("send", "float-y")} Send Test Alert</button>
+            <button class="btn" style="flex:1" type="button" id="testTgBtn">Send Test Alert</button>
             <button class="btn btn-flame" style="flex:1" type="button" id="saveTgBtn">Save Config</button>
           </div>
         </div>
@@ -1687,7 +1655,7 @@
       `;
       v.innerHTML = `
         <div class="card mono tiny">
-          ${shownLogs.map((l) => `<div style="padding:7px 0;border-bottom:1px solid rgba(168,85,247,.16)">${l}</div>`).join("")}
+          ${shownLogs.map((l) => `<div style="padding:7px 0;border-bottom:1px solid var(--border-subtle)">${l}</div>`).join("")}
         </div>
       `;
     }
