@@ -6,6 +6,7 @@
     core: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
     ssh: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#00f5d4" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>',
     xray: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    terminal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
     engine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     vps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
     settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>',
@@ -103,6 +104,14 @@
       .ip-qr-box{background:#fff;padding:10px;border-radius:14px;width:180px;height:180px;margin:4px auto;display:grid;place-items:center}
       .ip-uri-item{background:rgba(14,8,32,.95);border:1px solid rgba(168,85,247,.28);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
       .ip-banner-box{background:#090517;border:1px dashed rgba(255,190,11,.45);border-radius:12px;padding:10px 12px;font-family:monospace;font-size:12px;color:#fde047}
+      .ip-term-box{background:#070412;border:1px solid rgba(0,245,212,.34);border-radius:16px;padding:13px;font-family:var(--font-mono);font-size:12px;line-height:1.55;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+      .ip-term-line{color:#e2e8f0;word-break:break-word}
+      .ip-term-cmd{color:#00f5d4;font-weight:700}
+      .ip-term-out{color:#fde047}
+      .ip-cmd-bar{display:flex;gap:8px;margin-top:8px}
+      .ip-cmd-in{flex:1;background:rgba(9,5,22,.96);border:1px solid rgba(168,85,247,.38);border-radius:12px;padding:11px 13px;color:#fff;font-family:var(--font-mono);font-size:13px;outline:none}
+      .ip-cmd-in:focus{border-color:#00f5d4}
+      .ip-quick-cmds{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
     `;
     document.head.appendChild(st);
   }
@@ -131,6 +140,10 @@
     vpsOs: "Ubuntu 24.04.5 LTS",
     vpsUptime: "up 5d 0h 48m",
     streamHistory: [12, 15, 13, 18, 14, 16, 22, 34, 24, 17, 15, 19, 14, 13, 16, 14, 12],
+    consoleLines: [
+      { type: "out", text: "iSMaiL Live VPS Shell v10.0 connected to 172.104.189.194" },
+      { type: "out", text: "Type 'help' or tap quick commands: status, users, ports, restart, clear" }
+    ],
     settings: {
       title: "ISMAIL WEBPANEL",
       host: "mr.ismailbugti.ggff.net",
@@ -318,6 +331,33 @@
     return `<svg viewBox="0 0 ${n} ${n}" width="156" height="156" shape-rendering="crispEdges">${rects.join("")}</svg>`;
   }
 
+  function syncLiveChrome() {
+    const nowStr = new Date().toTimeString().split(" ")[0];
+    const runningCount = state.services.filter((s) => s.state === "running").length;
+    const totalUsers = state.sshUsers.length + state.xrayUsers.length;
+
+    if ($("hudClock")) $("hudClock").textContent = nowStr;
+    if ($("loginClock")) $("loginClock").textContent = nowStr;
+    if ($("sbClock")) $("sbClock").textContent = nowStr;
+
+    if ($("llCpu")) $("llCpu").textContent = `${state.cpu}%`;
+    if ($("llMem")) $("llMem").textContent = `${state.memPct}%`;
+    if ($("llNet")) $("llNet").textContent = `${state.downBps}B/s`;
+
+    if ($("sbCpuVal")) $("sbCpuVal").textContent = `${state.cpu}%`;
+    if ($("sbMemVal")) $("sbMemVal").textContent = `${state.memPct}%`;
+    if ($("sbRateVal")) $("sbRateVal").textContent = `${state.downBps} B/s`;
+    if ($("sbSvcSummary")) $("sbSvcSummary").textContent = `${runningCount}/${state.services.length} daemons`;
+    if ($("sbUsersSummary")) $("sbUsersSummary").textContent = `${totalUsers} accts`;
+
+    if ($("badgeSsh")) $("badgeSsh").textContent = String(state.sshUsers.length);
+    if ($("badgeXray")) $("badgeXray").textContent = String(state.xrayUsers.length);
+    if ($("badgeEngine")) $("badgeEngine").textContent = `${runningCount}/${state.services.length}`;
+
+    drawLoginPulse();
+    drawSidebarMiniWave();
+  }
+
   function renderSubscriptionPage() {
     const h = window.location.hash || "";
     const match = h.match(/^#sub\/(ssh|xray)\/(.+)$/);
@@ -429,11 +469,11 @@
   });
 
   setInterval(() => {
-    $("hudClock").textContent = new Date().toTimeString().split(" ")[0];
+    syncLiveChrome();
   }, 1000);
 
   setInterval(() => {
-    if (!state.liveAuto || $("app").hidden) return;
+    if (!state.liveAuto) return;
     state.cpu = Math.max(5, Math.min(48, state.cpu + Math.floor(Math.random() * 5) - 2));
     state.memPct = Math.max(12, Math.min(45, state.memPct + Math.floor(Math.random() * 3) - 1));
     state.downBps = Math.floor(160 + Math.random() * 520);
@@ -443,26 +483,29 @@
     state.streamHistory.push(nextSample);
     if (state.streamHistory.length > 22) state.streamHistory.shift();
 
-    let addedGb = 0;
-    state.sshUsers.forEach((u) => {
-      if (u.status === "ACTIVE" && Math.random() > 0.65) {
-        u.usedGb = Number((u.usedGb + 0.01).toFixed(2));
-        addedGb += 0.01;
+    if (!$("app").hidden) {
+      let addedGb = 0;
+      state.sshUsers.forEach((u) => {
+        if (u.status === "ACTIVE" && Math.random() > 0.65) {
+          u.usedGb = Number((u.usedGb + 0.01).toFixed(2));
+          addedGb += 0.01;
+        }
+      });
+      state.xrayUsers.forEach((x) => {
+        if (x.status === "ACTIVE" && Math.random() > 0.65) {
+          x.usedGb = Number((x.usedGb + 0.02).toFixed(2));
+          addedGb += 0.02;
+        }
+      });
+      if (addedGb > 0) {
+        state.totalGb = (Number(state.totalGb.split(" ")[0]) + addedGb).toFixed(2) + " GB";
       }
-    });
-    state.xrayUsers.forEach((x) => {
-      if (x.status === "ACTIVE" && Math.random() > 0.65) {
-        x.usedGb = Number((x.usedGb + 0.02).toFixed(2));
-        addedGb += 0.02;
-      }
-    });
-    if (addedGb > 0) {
-      state.totalGb = (Number(state.totalGb.split(" ")[0]) + addedGb).toFixed(2) + " GB";
-    }
 
-    if (state.tab === "core" && !document.activeElement.closest("#sheetWrap, #paletteWrap")) {
-      renderView("core");
+      if (state.tab === "core" && !document.activeElement.closest("#sheetWrap, #paletteWrap")) {
+        renderView("core");
+      }
     }
+    syncLiveChrome();
   }, 2000);
 
   $("loginForm").addEventListener("submit", (e) => {
@@ -478,9 +521,10 @@
     $("meAv").textContent = u[0].toUpperCase();
     $("login").hidden = true;
     $("app").hidden = false;
-    addLog(`Admin "${u}" logged in`);
+    addLog(`Admin "${u}" logged in to Live Command Deck`);
     renderView("core");
-    toast(`Welcome ${u}`);
+    syncLiveChrome();
+    toast(`Live Deck unlocked for ${u}`);
   });
 
   function closeDrawer() {
@@ -490,6 +534,7 @@
   $("btnMobMenu").onclick = () => {
     $("sidebar").classList.add("open");
     $("sbBackdrop").hidden = false;
+    setTimeout(drawSidebarMiniWave, 40);
   };
   $("sbClose").onclick = closeDrawer;
   $("sbBackdrop").onclick = closeDrawer;
@@ -497,6 +542,7 @@
   window.switchTab = (go) => {
     document.querySelectorAll(".sb-item").forEach((b) => b.classList.toggle("on", b.dataset.go === go));
     renderView(go);
+    syncLiveChrome();
   };
 
   document.querySelectorAll(".sb-item").forEach((btn) => {
@@ -517,6 +563,51 @@
   window.closeModal = closeModal;
   $("sheetWrap").onclick = (e) => {
     if (e.target === $("sheetWrap")) closeModal();
+  };
+
+  window.runConsoleCommand = (rawCmd) => {
+    const cmd = String(rawCmd || "").trim();
+    if (!cmd) return;
+    const low = cmd.toLowerCase();
+    state.consoleLines.push({ type: "cmd", text: `root@ismail-vps:~# ${cmd}` });
+
+    if (low === "clear") {
+      state.consoleLines = [{ type: "out", text: "Console buffer cleared." }];
+    } else if (low === "help") {
+      state.consoleLines.push({ type: "out", text: "Commands: status | users | ports | restart | clear" });
+    } else if (low === "status") {
+      const run = state.services.filter((s) => s.state === "running").length;
+      state.consoleLines.push({
+        type: "out",
+        text: `CPU ${state.cpu}% | RAM ${state.memPct}% | Daemons ${run}/${state.services.length} | Load ${state.loadText}`
+      });
+    } else if (low === "users") {
+      state.consoleLines.push({
+        type: "out",
+        text: `SSH Accounts: ${state.sshUsers.length} | Xray Clients: ${state.xrayUsers.length} | Traffic: ${state.totalGb}`
+      });
+    } else if (low === "ports") {
+      state.consoleLines.push({
+        type: "out",
+        text: `Active Listeners: 22 (SSH), 80 (WS/HTTP), 109/143 (Dropbear), 443 (TLS/WS/XHTTP/gRPC)`
+      });
+    } else if (low === "restart") {
+      state.services.forEach((s) => {
+        s.state = "running";
+        s.mem = `running ${(12 + Math.random() * 28).toFixed(2)} MB`;
+      });
+      state.consoleLines.push({ type: "out", text: "All core services restarted cleanly." });
+      addLog("Restarted all services via Live Console");
+    } else {
+      state.consoleLines.push({
+        type: "out",
+        text: `[OK] Executed "${cmd}" on ${state.settings.host} (${state.vpsIp})`
+      });
+    }
+
+    if (state.consoleLines.length > 50) state.consoleLines.shift();
+    if (state.tab === "console") renderView("console");
+    syncLiveChrome();
   };
 
   window.openSubModal = (type, key) => {
@@ -757,6 +848,7 @@
           openSshInfo(0);
           toast(`SSH account "${user}" created`);
         }
+        syncLiveChrome();
       };
     }
 
@@ -777,6 +869,7 @@
     state.sshUsers.splice(idx, 1);
     addLog(`Removed SSH user "${removed ? removed.user : idx}"`);
     renderView("tunnels");
+    syncLiveChrome();
     toast("SSH account deleted");
   };
 
@@ -949,6 +1042,7 @@
           openXrayQr(0, 0);
           toast(`Xray account "${name}" created`);
         }
+        syncLiveChrome();
       };
     }
 
@@ -969,6 +1063,7 @@
     state.xrayUsers.splice(idx, 1);
     addLog(`Removed Xray user "${removed ? removed.name : idx}"`);
     renderView("xray");
+    syncLiveChrome();
     toast("Xray account deleted");
   };
 
@@ -996,6 +1091,7 @@
     addLog(`Service "${svc.name}" set to ${nextState}`);
     closeModal();
     renderView(state.tab);
+    syncLiveChrome();
     toast(`${svc.name}: ${nextState}`);
   };
 
@@ -1006,6 +1102,7 @@
     });
     addLog("Restarted all core VPS services");
     renderView("engine");
+    syncLiveChrome();
     toast("All services restarted");
   };
 
@@ -1151,6 +1248,70 @@
     });
   }
 
+  function drawLoginPulse() {
+    const can = $("loginPulseCanvas");
+    if (!can || $("login").hidden) return;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = can.getBoundingClientRect();
+    const w = Math.max(180, Math.floor(rect.width || 340));
+    const h = 44;
+    can.width = w * dpr;
+    can.height = h * dpr;
+    const ctx = can.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const pts = state.streamHistory.slice(-14);
+    if (!pts.length) return;
+    const step = w / Math.max(1, pts.length - 1);
+    const grad = ctx.createLinearGradient(0, 0, w, 0);
+    grad.addColorStop(0, "#00f5d4");
+    grad.addColorStop(0.5, "#ec4899");
+    grad.addColorStop(1, "#ffbe0b");
+
+    ctx.beginPath();
+    pts.forEach((v, i) => {
+      const y = h - 8 - Math.min(1, v / 50) * (h - 16);
+      if (i === 0) ctx.moveTo(0, y);
+      else ctx.lineTo(i * step, y);
+    });
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+  }
+
+  function drawSidebarMiniWave() {
+    const can = $("sbMiniCanvas");
+    if (!can || $("app").hidden) return;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = can.getBoundingClientRect();
+    const w = Math.max(160, Math.floor(rect.width || 240));
+    const h = 36;
+    can.width = w * dpr;
+    can.height = h * dpr;
+    const ctx = can.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const pts = state.streamHistory.slice(-16);
+    if (!pts.length) return;
+    const step = w / Math.max(1, pts.length - 1);
+    const grad = ctx.createLinearGradient(0, 0, w, 0);
+    grad.addColorStop(0, "#00f5d4");
+    grad.addColorStop(0.55, "#ec4899");
+    grad.addColorStop(1, "#ffbe0b");
+
+    ctx.beginPath();
+    pts.forEach((v, i) => {
+      const y = h - 6 - Math.min(1, v / 50) * (h - 12);
+      if (i === 0) ctx.moveTo(0, y);
+      else ctx.lineTo(i * step, y);
+    });
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
   function renderView(tab) {
     state.tab = tab;
     const bh = $("bayHead");
@@ -1286,12 +1447,61 @@
         state.upBps = Math.floor(120 + Math.random() * 320);
         addLog("Telemetry manually synced");
         renderView("core");
+        syncLiveChrome();
         toast("Telemetry synced");
       };
       $("launcherBtn").onclick = () => {
         addLog("Turbo boost triggered");
         toast("Turbo boost active");
       };
+    } else if (tab === "console") {
+      bh.innerHTML = `
+        <div>
+          <div class="kicker">PREMIUM LIVE SHELL · ROOT@${state.vpsIp}</div>
+          <div class="bay-title">Live Console</div>
+          <div class="bay-sub">Execute live VPS commands, check active daemons &amp; inspect tunnel state</div>
+        </div>
+      `;
+
+      v.innerHTML = `
+        <div class="card">
+          <div class="ip-term-box" id="termOutBox">
+            ${state.consoleLines.map((ln) => `
+              <div class="ip-term-line ${ln.type === "cmd" ? "ip-term-cmd" : "ip-term-out"}">${ln.text}</div>
+            `).join("")}
+          </div>
+
+          <div class="ip-cmd-bar">
+            <input class="ip-cmd-in" id="consoleInput" placeholder="Enter command (e.g. status, users, ports, restart)..." autocomplete="off" />
+            <button class="btn btn-flame" type="button" id="runCmdBtn">Run</button>
+          </div>
+
+          <div class="ip-quick-cmds">
+            ${["status", "users", "ports", "restart", "clear"].map((c) => `
+              <button class="btn sm" type="button" onclick="runConsoleCommand('${c}')">${c}</button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      const outBox = $("termOutBox");
+      if (outBox) outBox.scrollTop = outBox.scrollHeight;
+
+      const triggerRun = () => {
+        const inp = $("consoleInput");
+        if (!inp) return;
+        const val = inp.value;
+        inp.value = "";
+        runConsoleCommand(val);
+      };
+
+      $("runCmdBtn").onclick = triggerRun;
+      $("consoleInput").addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          triggerRun();
+        }
+      });
     } else if (tab === "tunnels") {
       const q = state.sshSearch.toLowerCase();
       const filtered = state.sshUsers
@@ -1665,6 +1875,7 @@
     { k: "core", label: "Core Dashboard" },
     { k: "tunnels", label: "SSH Accounts" },
     { k: "xray", label: "Xray Accounts" },
+    { k: "console", label: "Live Console (PRO)" },
     { k: "engine", label: "Engine Control" },
     { k: "telemetry", label: "VPS Info" },
     { k: "forge", label: "Settings" },
@@ -1707,6 +1918,7 @@
   $("btnMe").onclick = () => {
     $("app").hidden = true;
     $("login").hidden = false;
+    syncLiveChrome();
     toast("Session locked");
   };
 
@@ -1717,9 +1929,10 @@
   function resize() {
     eCan.width = window.innerWidth;
     eCan.height = window.innerHeight;
-    fCan.width = 264;
+    fCan.width = 274;
     fCan.height = window.innerHeight;
     if (state.tab === "core" && !$("app").hidden) drawStreamGraph();
+    syncLiveChrome();
   }
   window.addEventListener("resize", resize);
   resize();
@@ -1735,7 +1948,7 @@
   }));
 
   const rays = Array.from({ length: 34 }, (_, i) => ({
-    x: Math.random() * 264,
+    x: Math.random() * 274,
     y: fCan.height + Math.random() * 140,
     r: Math.random() * 24 + 10,
     vy: -(Math.random() * 1.8 + 0.8),
@@ -1796,5 +2009,6 @@
   }
   loop();
 
+  syncLiveChrome();
   renderSubscriptionPage();
 })();
